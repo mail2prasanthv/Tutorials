@@ -1,0 +1,2615 @@
+31. Rules - From One Giant CLAUDE.md to a Clean, Modular System
+
+So far inside this course, we explored about the purpose of CLAUDE.md file.
+
+This is a very important file using which we can give clear
+
+instructions to the Claude Code that it has to follow whenever
+
+an user is interacting with it.
+
+But there'll be some challenges.
+
+If we try to put a lot of information into these CLAUDE.md
+
+file to work on those challenges, we can use rules
+
+concept inside Claude Code.
+
+Before we try to explore about these rules.
+
+Let me take a scenario to understand the problem that we face.
+
+If you try to give instructions by using CLAUDE.md file alone,
+
+let's imagine your CLAUDE.md file has grown into 400 lines.
+
+It has various rules around your react code, API guidelines,
+
+database migration warnings, security policies, and testing conventions.
+
+All these instructions, they are mixed together inside your CLAUDE.md file.
+
+With this kind of setup, there is a problem, which is when
+
+Claude is editing a react component or react related code,
+
+it also going to carry your database migration related
+
+instructions, security related instructions, and the API
+
+guidelines related instructions.
+
+And similarly, when Claude Code is writing a SQL query, it will
+
+carry details around react patterns or security policies
+
+or API guidelines.
+
+If you see here, there is a problem.
+
+The developer cannot remove any of these details because
+
+everything is super important from project perspective.
+
+But if you try to dump all these information into the CLAUDE.md
+
+file, then we are unnecessarily bloating the context with the
+
+irrelevant information.
+
+To solve this problem, we need to leverage rules.
+
+So what are rules?
+
+These are again, simple markdown files, but the advantage of
+
+these rules files is we can mention our instructions,
+
+focusing on a single concept inside a single file.
+
+For example, there'll be a rule file with the name code-style.md
+
+inside these rule file.
+
+We're only going to focus on coding style or coding standards
+
+that Claude Code has to follow.
+
+Whatever rule files that we want to create, they need to be
+
+created under the folder .claude slash rules.
+
+You need to follow this when you want to create the rules
+
+specific to your project.
+
+In case if you want to create the rules that are specific to all
+
+projects, then you need to create the same rules folder inside
+
+your user home directory .claude folder.
+
+But most of the times we will end up creating the rules that
+
+are specific to a given project.
+
+Similarly, we're going to give instructions around testing
+
+by using these testing.md.
+
+There'll be a rule file related to security.
+
+There'll be rule file related to API rules, react rules.
+
+You can create directories like database under this directory.
+
+You can have rules around migration, SQL query standards.
+
+The beauty of these rules is all your instructions, they
+
+are going to be modularized.
+
+So that's a very first advantage.
+
+The second and the major advantage that we're going to
+
+get with the rules is, we can give instructions to the ClaudeCode
+
+to load a rule only if it is working on a specific concept.
+
+Let me explain to you how to do that.
+
+When you are trying to create a rule file, which is a simple
+
+markdown file, you can create two types of rules.
+
+The first one is always loaded rules.
+
+Inside these kinds of rules file, you're going to simply
+
+mention your instructions inside the markdown file.
+
+For example, if there is a rule file with the name code-style.md
+
+here, I'm not going to put any front matter.
+
+I'm going to directly write the body content.
+
+For example, use English for all comments, prefer functional
+
+approach wherever possible, use strict typing everywhere.
+
+Since these are universal instructions that I want Claude Code to follow always,
+
+I'm going to make sure that this rule file is going to load always.
+
+And for that, you just have to make sure there is no front matter
+
+defined inside this md file
+
+there are simply instructions.
+
+Now let's try to understand the other type of rules that we can write.
+
+We can write path scoped rules with the paths front matter.
+
+These kinds of rules will be loaded on demand when Claude Code reads file
+
+matching the specified glob patterns.
+
+For example, this is a rule file content.
+
+First, we need to make sure there is a front matter inside this rule
+
+file by following the syntax inside this front matter,
+
+we need to use paths under these paths,
+
+we can provide multiple paths configurations by
+
+using various rejects patterns.
+
+And after these paths, we can give some instructions.
+
+So these are my instructions around the API design rules.
+
+So these rules will be loaded and will be leveraged by the Claude Code.
+
+If it is working on the files that are matching with this path.
+
+So inside my source folder, there'll be a API folder inside this API folder.
+
+I'm going to have various API related files.
+
+And similarly, there'll be some handlers folder inside this also.
+
+I'm going to have some API related logic.
+
+That's why I have mentioned only these two path patterns,
+
+but there is no limitation.
+
+You can mention any number of path patterns.
+
+So these rule will activate and leveraged by the Claude Code when only if it is
+
+working on files matching those paths.
+
+I hope you're clear.
+
+There are two different advantages that we are getting when we leverage
+
+rules on top of the CLAUDE.md file.
+
+The first one is we don't have to clutter our CLAUDE.md file
+
+with so much of information.
+
+We can separate the instructions based upon different topics into
+
+separate individual rule files.
+
+So that is going to bring modularity, which will be easier to maintain.
+
+On top of that, the second major advantage is, we can make the Claude Code to load a
+
+specific rule based upon some path patterns.
+
+This way we can avoid unnecessarily blotting the context.
+
+For example, let's imagine there is a session where the Claude Code is working
+
+only on the database scripts or database migrations.
+
+In that session, the Claude Code will load only always loaded rules and the rules
+
+that are specific to the database migration, but not the rules related to the API
+
+guidelines or React components.
+
+These are the differences between the CLAUDE.md file approach and rules approach.
+
+The old and the simple way that beginners follow is, they will try to put
+
+everything into the CLAUDE.md file.
+
+So there'll be always 400 or 500 lines, always competing for attention.
+
+Even for the developer to change something inside the CLAUDE.md file, it is going to
+
+be a very complex process because the developer has to understand the entire
+
+CLAUDE.md file content and followed by the changes has to be made.
+
+Whereas with the new way, which is by leveraging rules, the CLAUDE.md file is
+
+going to be simple with 50 lines, and there'll be five different rule files of
+
+50 lines each with these combination based upon our content, only a hundred
+
+lines may be active at any time because we might have loaded only the CLAUDE.md
+
+file content and one relevant rule file.
+
+Off course, this is not a mandatory formula.
+
+You can always load two relevant rule files and one common rule file.
+
+It's up to you how many rule files you want to load into the Claude Code.
+
+So these are the details that you can always mention inside the CLAUDE.md file,
+
+because these are the universal instructions that you want to give to the
+
+Claude Code that it has to follow across all sessions.
+
+But coming to the rules, you need to put instructions around the file type,
+
+specific coding patterns, framework specific guidelines, security rules for
+
+sensitive directories, test writing conventions, migration safety rules,
+
+API design guidelines, and so on.
+
+I know you may have too many questions.
+
+Let's try to see a demo of these rules in the next lecture.
+
+
+
+
+32. Demo - Watch CLAUDE.md Go from Chaos to Clean with Rules
+
+I am going to make the rules related changes inside the same project with the name jobportal-ui.
+
+This is the github repo link that you can find inside my github account.
+
+This is a public repository.
+
+Whatever changes that we have discussed so far inside this course, they will be available
+
+under the main branch.
+
+But the changes that we are going to discuss inside this section, I'm going to push them
+
+into the branch with the name skills.
+
+You may have a question.
+
+Why the name skills? Why not rules?
+
+Inside this section, I'm going to discuss one more major topic with the name skills.
+
+That's why I have kept this name.
+
+Regardless of this branch name, you can find all the code changes that we are going to
+
+make inside this section under this branch.
+
+First, let me go to my CLAUDE.md file.
+
+As you can see, right now, my file has more than 150 lines of instructions.
+
+But in real enterprise applications, this may reach to 500 and 1000 lines as well based
+
+upon the complexity of your project.
+
+We can do a better job here by leveraging rules.
+
+What I'll do is first, I'll go to the top of this file.
+
+And after the repository structure, I'm going to delete all the remaining content.
+
+Let me delete this entire selected content.
+
+As you can see, right now, I have only information about the commands, repository structure.
+
+These are the universal instructions for my project.
+
+Similarly, you need to maintain universal instructions for your project.
+
+These instructions will always be loaded into the Claude Code session.
+
+The remaining instructions, I'll try to feed using the rules concept.
+
+So how to do that?
+
+Under the .claude folder, we need to create a new subfolder with the name rules.
+
+Under that, you can create any number of rules file.
+
+What I'll do is, I'll try to copy a few of the rules that I have created already.
+
+You can find these rules files inside the GitHub repo.
+
+Feel free to clone it or download it and reuse them for your demo purpose.
+
+I'm pasting rules subfolder under the .claude folder.
+
+Under these rules folder, these are all the rule files that I have created.
+
+First, let me open this architecture.md file.
+
+This is a simple rule file here.
+
+I'm not using any paths configuration inside the front matter.
+
+I'm simply using this description and using this description is also optional, but it
+
+is always recommended to provide this description so that your Claude Code understand what is
+
+the purpose of these md file.
+
+If you don't provide this description anyways, it is going to figure out based upon the body
+
+content that we have mentioned after the front matter.
+
+If I delete this front matter, still the rule file is valid from Claude Code perspective.
+
+But as I said, it is always advisable to at least provide the description inside the front matter.
+
+So inside these architecture.md file, I'm trying to provide the architecture details
+
+about my application or project to the Claude Code so that it always construct these instructions
+
+when it is trying to make the changes.
+
+Since these are the universal instructions, I didn't use any paths configuration.
+
+Let's go to the coding standards.
+
+Coding standards are also universal according to me for my application.
+
+That's why these rules also will be always loaded.
+
+Let's go to that data-layer.md file.
+
+So these rules, I want to be loaded only if the Claude Code is working on the files
+
+present under these folders like services, context related folders and data related folders.
+
+Inside these data layer rules, I have provided all the layers that I'm using inside my application
+
+like service layer rules, data layer rules, and how I'm leveraging local storage to store some data.
+
+Next, I have git conventions rule file.
+
+These rules instructions also, they'll be loaded universally without any path restrictions.
+
+Next, I have routing and roles related rules.
+
+Inside this, I have mentioned routing related and roles related rules and instructions.
+
+So that's why I want this rule to be loaded specifically when the Claude Code is working
+
+on these folders and on these files.
+
+It is not mandatory to mention description as a very first instruction.
+
+You can swap paths and description based upon whatever works for you.
+
+I'm not explaining what instructions that I have mentioned inside these rules file because
+
+these are specific to only this project.
+
+I just wanted to teach the rules concept, how it is going to work so that you can take
+
+the same knowledge and build your own rules for your day to day projects.
+
+So once we define these rules folder under the .claude folder, we can try to start a Claude session.
+
+So let me go to the terminal and here I will start Claude.
+
+If there are some issues with the rule files that you have provided, then you're going
+
+to get those warning details from the Claude Code during the startup of the session.
+
+Here you may have a question on how do I confirm which rules are loaded into my session? It's very easy.
+
+We just have to execute a slash command with the name memory.
+
+So this command always going to provide us what are the details that are loaded right
+
+now into the Claude Code memory inside a session.
+
+If I press enter, you'll be able to see there is an auto memory on.
+
+We're going to talk about this in the next lecture.
+
+But if you see the other details right now, the Claude, it loaded some memory or the instructions
+
+from the CLAUDE.md file, the very first CLAUDE.md file.
+
+You can ignore that because it is a file that I have maintained inside the temp folder,
+
+which is a parent folder of this project that is also loaded into the Claude memory.
+
+Next you're going to have project memory, which is very important.
+
+So the project memory will always be loaded from the CLAUDE.md file that you are maintaining
+
+inside your project folder.
+
+If you see after the project memory, this time, the Claude Code, it also loaded some
+
+instructions from three different rule files.
+
+The rule files are architecture.md file, git conventions and coding standards.
+
+So only these three rules files are loaded because under these rules, we have not configured
+
+any path restrictions, whereas other rules like data layer and routing and rules.md file,
+
+those rules, they are not loaded because there are some path restrictions that we have mentioned
+
+in the respective files.
+
+So whatever instructions that we have mentioned inside these routing and data layer rule files,
+
+they will be loaded by the Claude Code when it is working on these paths.
+
+I hope you understand the power of rules always inside your enterprise application setup.
+
+Don't try to completely rely on the CLAUDE.md file to bring some efficiency and modularity
+
+to your instructions.
+
+You can always combine both the CLAUDE.md file and rules files.
+
+
+
+33. Auto Memory - Claude Code's Personal Notebook You Never Have to Write
+
+In the previous lecture, when we ran these memory slash command,
+
+we saw a setting with the name auto memory, which is on by default.
+
+Auto memory is another beautiful concept inside Claude Code.
+
+Let's try to understand more details about this inside this lecture.
+
+Imagine a scenario where you're working with the Claude Code on your
+
+React project or any other project.
+
+You spent more than 20 minutes explaining that your project uses Vite build tool.
+
+Your test related code lives inside this folder.
+
+You preferred a named exports over default exports, and the
+
+dev server runs on port 5173.
+
+During a session, Claude helps you beautifully, and it is going to
+
+clearly understand your instructions.
+
+Next day, when you open a new session, it is going to have zero memory of the
+
+instruction that you have given yesterday.
+
+Off course, you can't keep each and every minute details inside the
+
+CLAUDE.md or inside the rules files.
+
+These are the instructions that you're going to give based upon the problems
+
+that you face during a debugging session or during fixing a defect.
+
+The scenario can be anything, but the problem with this is next day, when you
+
+open a session, Claude has zero memory of yesterday, it's like talking to a
+
+brilliant colleague who gets amnesia every night, and with that, you're back
+
+to square one, re-explaining the same things all over again, if you face the
+
+same problem in the future sessions.
+
+So this used to be the problem in the older versions of Claude Code, but these
+
+days, Claude Code, they have a feature with the name auto-memory.
+
+With auto-memory, Claude Code quietly takes notes for itself as it works with you.
+
+It's going to take a note on how you are giving instructions to build the
+
+application, debugging tricks, your code style preferences, any architecture
+
+decisions that you have taken inside the decisions, it write down all these
+
+instructions silently in the background.
+
+And in the next session, Claude leverages all those learnings that
+
+it had noted down previously.
+
+With auto-memory, we will pick up right where we left off, like continuing a
+
+conversation with a colleague who actually remembers.
+
+Here, you may have a confusion between what is the difference between CLAUDE.md
+
+and the auto-memory feature.
+
+When I say this CLAUDE.md, this includes rules as well.
+
+So who writes the instructions inside the CLAUDE.md?
+
+It is the developer, whereas inside the auto-memory, the Claude itself
+
+will write those instructions.
+
+Behind the scenes, the Claude Code, it's going to maintain a file with the name
+
+memory.md inside this file,
+
+it is going to write all the learnings that it identified based
+
+upon your multiple interactions.
+
+Inside CLAUDE.md, usually we're going to write all the rules and instructions
+
+that Claude Code should follow in each and every session.
+
+Whereas inside auto-memory, the Claude Code, it is going to write
+
+its own learnings and observations.
+
+Usually whatever we write inside the CLAUDE.md, we can share it with
+
+the other team members by using it.
+
+But the auto-memory, it is specific to your local machine because the
+
+problems faced by the developers, they are going to be unique.
+
+Their style of coding will be unique.
+
+Their personal preferences will be unique.
+
+That's why whatever Claude writes inside the auto-memory, they are going to stay
+
+inside your local machine and will not be shared with the other team members.
+
+If you ask me for an analogy for these two approaches, I would say CLAUDE.md
+
+is like textbook for students.
+
+Whereas auto-memory is like student's personal notebook.
+
+Inside Claude Code, we are going to have two memory systems.
+
+The first one is like textbook.
+
+Into this textbook, we need to write.
+
+It contains rules, conversations, you do this way, instructions.
+
+These are the example instructions that we maintain inside the CLAUDE.md.
+
+Since this is a textbook, this can be shared with other developers as well.
+
+But coming to the auto-memory, it is like student's personal notebook.
+
+Like I said before, Claude write it for itself as it works with you.
+
+Like build command for this project is pnpm build.
+
+The user preferences, custom hook over render props for share logic, all
+
+these kinds of instructions that you have given will be noted down into the auto-memory.
+
+It's stored locally on your machine.
+
+Now let's try to understand how this auto-memory works under the hood.
+
+By default, it is going to be on.
+
+You don't have to install or flip any switch to enable the auto-memory.
+
+And by default, Claude Code will store these auto-memory details
+
+inside a file called memory.md.
+
+Under the projects, there'll be the project name and under this project
+
+name, there'll be a memory folder.
+
+Under this memory folder, a markdown file will be created with the name memory.md.
+
+And the beauty of this auto-memory is, the Claude Code will not try to dump
+
+everything into this memory.md.
+
+Here also, it is going to maintain the details in a clean and modular way.
+
+For example, if Claude Code understands some debugging techniques that you
+
+follow, those will be written inside this debugging.md and this file will be
+
+referenced inside the memory.md file.
+
+The project path is derived from your git repository.
+
+So all branches, work trees, and the sub-directories within the same
+
+repo share one memory directory.
+
+Think of it like one notebook per project, not per branch.
+
+In case if you are outside a GitHub repo, or in case if you have not initialized
+
+a git inside your repo, under such scenarios, Claude uses the project
+
+to root directory name.
+
+During the middle of the sessions, based upon the learnings, the Claude is going
+
+to update its learnings inside this file.
+
+And at that point of time, you can see some visual cues also inside the Claude
+
+session, something like writing memory, recalled memory.
+
+When Claude says writing memory in between the session, that means it is trying to
+
+save something it learned inside these auto-memory.
+
+In case, if it is trying to read some instructions from the auto-memory, then
+
+you'll see some messages like recalled memory.
+
+To control the behavior of these auto-memory, you can leverage the memory slash command.
+
+This command is like a control panel for all the things around memory in Claude Code.
+
+You just have to type these command inside a session, which is going to bring
+
+you an interactive selector that shows all CLAUDE.md files currently loaded
+
+into your session, the auto-memory toggle switch, using which you can
+
+enable or disable the auto-memory.
+
+And you're also going to have a link to open the auto-memory folder.
+
+So you can browse what Claude actually saved into its memory.
+
+We're going to see that demo in few minutes.
+
+You can always give instructions to the Claude as well, to make a note about a
+
+given instruction into its memory.
+
+For example, you can give instructions like, remember that we use pnpm not npm for build.
+
+So based upon the instruction that you are giving, the Claude will either try to
+
+save it into the CLAUDE.md or into its auto-memory.
+
+The decision will be with the Claude Code, but if you want, you can be more specific as well.
+
+For example, you can give an instruction and along with the instruction, you can
+
+specifically tell to the Claude Code, save this instruction into the CLAUDE.md or into
+
+your auto-memory.
+
+Otherwise you can give to the Claude Code and behind the scenes, based upon its own
+
+understanding, Claude will decide whether to save a details into a session memory or
+
+into the CLAUDE.md or into the auto-memory.
+
+Inside Claude Code, there will be always three memory layers.
+
+The first layer is CLAUDE.md file.
+
+So whatever instructions that you provide, they will be loaded every time into the session.
+
+So this is like a company handbook every employee must follow.
+
+The next layer is auto-memory or memory.md.
+
+This is like a developer's personal sticky notes on their monitor.
+
+The third layer is session memory.
+
+This is like the last conversation context, like remembering where you left off in a meeting.
+
+We discussed in the previous lecture on how to resume a session conversation by using
+
+continue and resume commands.
+
+The strongest setup of Claude Code will leverage all these three memories.
+
+The details inside the CLAUDE.md provides authoritative rules, whereas auto-memory
+
+captures what Claude learns while working.
+
+And inside the session memory, Claude Code will maintain recent conversation details.
+
+These are the settings that you can play while you are working with auto-memory.
+
+In order to disable or enable auto-memory, you can use the slash command using which
+
+you can toggle the auto-memory.
+
+In case, if you prefer setting style inside the settings.json file that is present inside
+
+your project or inside your user home directory, there, you can mention this key
+
+saying that auto-memory enable.
+
+And to this, if you provide false, then the auto-memory is going to be disabled.
+
+Whereas with the true, it is going to be enabled.
+
+You can also control the auto-memory by using a environment variable.
+
+The environment variable name is CLAUDE_CODE_DISABLE_AUTO_MEMORY.
+
+.
+
+To this, you can pass the values like one and zero.
+
+Environment variables approach is perfect for CI-CD pipelines where you don't want
+
+Claude accumulating notes about your build environment.
+
+We discussed previously, by default Claude Code, it is going to save the auto-memory
+
+inside the memory folder under your project folder that is being maintained
+
+inside your user home directory.
+
+But you can customize that by using this key inside your settings.json file.
+
+To this key, you can pass whatever directory where you would like ClaudeCode
+
+to save its auto-memory.
+
+You can pass this key and to this, you can pass the path of the directory
+
+where you would like Claude Code to save all its auto-memory details.
+
+While working with auto-memory, you have to be aware about one limitation.
+
+Only the first 200 lines of memory.md are loaded at the
+
+beginning of each conversation.
+
+Let's imagine you are using Claude Code from many years and over the period of
+
+time, Claude Code saved a lot of details inside this memory.md.
+
+So if those details stretch beyond 200 lines, then whatever saved beyond 200
+
+lines will not be leveraged by the Claude Code while starting a new conversation.
+
+That's why to keep things efficient, Claude shift detailed information into
+
+separate topic based files, like what we have done by using rules.
+
+These 200 line limit applies only to the memory.md, but the instructions that we
+
+have defined under the CLAUDE.md, they are always loaded regardless of size,
+
+though keeping them shorter always helps improving accuracy and consistency.
+
+Topic specific files like debugging.md, patterns.md are not loaded by default.
+
+Claude access them only when needed using its file reading capabilities.
+
+This is going to work very similar to rules concept that we have discussed
+
+previously, but you don't have to worry about creating these files individually.
+
+It will be the Claude Code that maintains this auto-memory behind the scenes.
+
+But I recommend you regularly, at least once a month visiting these auto-memory
+
+folder and see what instructions that Claude Code saves.
+
+If you want, you can edit them, delete them based upon your requirements.
+
+During a session, Claude can read from and write into memory files.
+
+When you see messages like writing memory or recalled memory, it means
+
+Claude is actively interacting with the files located under your auto-memory folder.
+
+These are all the theory details around the auto-memory.
+
+Let's try to see a demo around these auto-memory in the next lecture.
+
+
+
+
+34. Demo - Watching Claude Build Its Own Memory in Real Time
+
+To check on the auto-memory feature, you have to run the memory slash command and with that
+
+you are going to see an interactive UI like this.
+
+At the very first, you are going to have a control to toggle the auto-memory to off and on.
+
+By default, it is going to be on.
+
+I recommend you not to disable this auto-memory.
+
+Next inside this window, you're going to have the details of all the memories right now
+
+that are being used inside your session by the Claude Code.
+
+So the first will be the project memory, which will be gained from the CLAUDE.md file
+
+present inside your project.
+
+Next we're going to have all the rules related memory that are loaded based upon the rules
+
+that we have written.
+
+Next we are going to have user memory.
+
+This user memory will be built based upon the content that we have inside the CLAUDE.md
+
+file present inside a user home directory.
+
+In case if there is no CLAUDE.md file in the user home directory, then this user memory will be empty.
+
+Next we have auto-memory as well.
+
+To see this auto-memory folder, we can press enter by selecting this option.
+
+As soon as we press enter, it is going to open the folder where the auto-memory is being maintained.
+
+Right now this auto-memory is empty because I have not interacted much with the Claude
+
+Code inside this project.
+
+Let's navigate to the parent directory.
+
+Inside this project folder, I'm going to have all the session related files.
+
+I also have memory related folder as well.
+
+As of now, we know auto-memory is empty.
+
+Let's try to give some instructions so that it will start save into this auto-memory.
+
+I'm going to press escape here to come out of this memory window.
+
+This time I'm going to give a prompt saying that note that we use tabs for indentation, not spaces.
+
+If I press enter, you will see Claude is thinking about these and it is trying to search memories.
+
+If there is any details around these instruction, if not, it is going to write into the memory.
+
+So it is trying to write into memories.
+
+Let me press control O to see the details.
+
+As you can see inside these detail logs, initially the Claude Code, it search for a file with
+
+the name memory.md.
+
+If it is present at this location, since it is not there, it has written some new memory
+
+details under these memory folder.
+
+Now we can go to the memory folder.
+
+This time there is a memory.md file.
+
+Let me open the same.
+
+The content that we have inside this file is, it is simply referring to the other md
+
+file that it has created.
+
+It also has some high level description saying that use tabs, not spaces for all code indentation.
+
+Now let's open this file.
+
+Here it has some front matter with the name, description and type as feedback.
+
+Use tabs, not spaces. Why?
+
+Because the user explicitly stated this is projects convention.
+
+I hope you are clear on how this auto memory works.
+
+The more you interact with the Claude Code during your day to day work, the more auto
+
+memory is going to be pile up over the period of time.
+
+There is a limitation.
+
+As of today, only the first 200 lines content present inside the memory.md file will be
+
+loaded into the session.
+
+Once the auto memory is updated towards the end, Claude Code is also gave a confirmation
+
+that it make a note about our instruction.
+
+Let me get out of this detailed transcript by pressing control O.
+
+As a developer, you don't have to do anything specific around the auto memory.
+
+By default it is enabled and based upon the instructions that you are giving, always this
+
+auto memory is going to be updated.
+
+But in case if you have a scenario where you want to give specific instructions proactively
+
+to the Claude Code, then give such instructions inside a session by giving instructions like
+
+save these or please make a note and see where it is storing.
+
+As long as it is getting stored inside the auto memory, then you should be good and those
+
+instructions will be followed across sessions by the Claude Code.
+
+
+
+35. Skills - The Expertise Claude Loads Only When It Needs It
+
+So far in this course, we have covered CLAUDE.md, rules, and auto-memory, and together they
+
+give Claude a solid understanding of your project, your coding standards, your conventions, your
+
+architecture decisions.
+
+But here is a question I want you to think about.
+
+Let's say you have a react UI based application.
+
+You have set up beautiful rules, one for component patterns, one for testing conventions, one
+
+for API design, Claude Code follows them nicely.
+
+But now one fine morning, you say, Claude generate me a PowerPoint presentation summarizing the
+
+architecture of this app, or maybe Claude take the CSV file, clean it up and produce an Excel
+
+report with the charts.
+
+Now tell me, do those tasks have anything to do with your react coding standards?
+
+No, that's a completely different kind of expertise.
+
+You're not asking Claude to write code, you're asking it to create a document or process
+
+data or follow a specialized workflow.
+
+So where does that expertise come from?
+
+You could stuff PowerPoint presentation instructions into your CLAUDE.md file, or you can give the
+
+instructions directly inside your prompt.
+
+But think about what that means.
+
+Every single session, you need to re-enter the same prompt again, or if you are maintaining
+
+that inside the CLAUDE.md file, Claude load those instructions.
+
+Even when you are just building a react component and have zero intentions of creating a presentation,
+
+those tokens are sitting in the context window, eating space, adding noise, contributing nothing.
+
+And that is a fundamental limitation of CLAUDE.md and rules.
+
+They're always on.
+
+Everything you put there gets loaded at the start of every session, whether it's relevant or not.
+
+It's like carrying an entire encyclopedia in your backpack every day, even though you
+
+need only one chapter.
+
+To solve these kinds of problems, we have an advanced concept in the Claude Code.
+
+The concept name is skills.
+
+Skills solve these problems with a brilliant, simple idea.
+
+Load expertise only when it's needed.
+
+Let me give you an analogy.
+
+Think of a hospital.
+
+Every doctor in that hospital follows same general rules, washing their hands, maintaining
+
+patient records, following the dress code.
+
+Those are your CLAUDE.md and rules.
+
+They apply everywhere, all the time to everyone.
+
+But when a patient needs heart surgery, you don't call every doctor in the building.
+
+You call the cardiologist, a specialist with a deep focused expertise.
+
+That cardiologist walk in, brings their specialized knowledge, performs the surgery and leaves.
+
+The general physician does not need to carry their cardiac surgery knowledge in their head every day.
+
+They just need to know when to call the specialist.
+
+That's exactly how skills work in Claude Code.
+
+Here you may have a question, which is, but then in the previous lecture, we discussed
+
+about rules and we also understand that we can leverage rules conditionally based upon
+
+the path configurations.
+
+Yes, it's correct.
+
+But if you're working on general tasks, like generating a PowerPoint presentation or processing
+
+some data file for these kinds of general requirements, we cannot really leverage the
+
+path configurations because these general tasks, they will not work on any coding files.
+
+That's why rules cannot completely solve the problem that skills are trying to solve.
+
+I know you have too many questions.
+
+Let's try to discuss about these skills in detail.
+
+Inside this slide, I have given another scenario to explain you the limitations of CLAUDE.md file.
+
+As you know, using CLAUDE.md file, we can dump all our project rules, coding conventions
+
+and preferences.
+
+But there is a problem when we are using CLAUDE.md, it is like carrying entire toolbox everywhere you go.
+
+You're going to fix a leaky tab.
+
+You're still carrying the chainsaw welding kit and the paint brushes.
+
+That's what CLAUDE.md does.
+
+It always blots Claude context window every single time, whether it is needed or not.
+
+And we know context window tokens are expensive real estate whenever we're working with Claude Code.
+
+So this problem can be solved by skills.
+
+Skills that are going to work completely different.
+
+Think of them like apps in your phone.
+
+Your phone does not load every app into memory at startup.
+
+It just knows what apps are installed by reading their names and descriptions.
+
+When you tap on one of the app icon, then only it is going to fully load.
+
+Skills follows the same pattern.
+
+Claude always sees a lightweight YAML description, like an app icon with a label.
+
+So it knows what skills are available.
+
+But the full instructions, templates and scripts inside the skill, those will be loaded only
+
+when Claude Code decides they are actually relevant to what you are asking or to what
+
+you are working.
+
+Anthropic people, they call this as progressive disclosure.
+
+The first menu will be displayed, whereas the meal will be served only when ordered.
+
+Here I have given a representation on how this progressive disclosure works inside your project.
+
+You can define any number of skills and each of the skill, they are going to carry some
+
+metadata information like their name and description.
+
+And these metadata information we're going to maintain inside the skill front matter.
+
+Whereas in the body of the skill file, we are going to have detailed instructions about that skill.
+
+During the startup of any session, what Claude Code it is going to do is, it is only going
+
+to read the skill metadata details, their name and description.
+
+So if there is a scenario arrives inside a Claude session, the Claude Code, it will try
+
+to decide, is there any requirement for me to invoke a specific skill?
+
+If yes, then only it is going to fully load the skill related instructions, scripts and
+
+other related files.
+
+We're going to see an example that is going to be more clear for you.
+
+But before that, let's try to understand the definition of skill.
+
+If anyone asks you what are skills, you can simply answer them.
+
+Skills help expand what Claude Code can do.
+
+By creating a skill.md file with the specific instructions, you can add new capabilities
+
+to Claude's toolkit.
+
+Claude will automatically use these skills when they are relevant, or you can run them
+
+manually using commands like slash skill name.
+
+Just like how we are invoking various slash commands like slash memory.
+
+In the similar lines, when we define our own skill, we should be able to invoke that skill
+
+by invoking the respective skill related command.
+
+When I say new capabilities here, they are related to any task.
+
+We know Claude Code majorly developed to make code changes or to develop projects from scratch.
+
+Outside coding related activities, the Claude Code, it is also capable of handling various
+
+kinds of activities like generating PowerPoints, processing data, or connecting to some other
+
+capabilities by using MCP servers.
+
+Those kinds of new capabilities we can build by using skills.
+
+If you're not following skills concept, what is going to happen is if you have a requirement
+
+to generate a PowerPoint presentation very frequently, first, you are going to get started
+
+by giving a detailed prompt to the Claude Code.
+
+Maybe after two days, if you have the same requirement, this time you may give the same
+
+prompt or you may end up developing a different prompt.
+
+And with that, you're going to have inconsistent output every time you're trying to generate a presentation.
+
+To overcome these kinds of inconsistency problems, we can create a skill and we can use the same
+
+skill again and again to generate the output whenever we want.
+
+And that is going to bring a consistency behavior on the output that gets generated
+
+by the Claude Code.
+
+So these skills are not specific to Claude Code.
+
+Inside industry, there is an open source standard called agent skills.
+
+Based upon these agent skills only, these Claude Code skills are developed.
+
+On top of these agent skills, Claude Code adds extra features such as better control over
+
+when skills run, support for sub-agents and the ability to inject some context dynamically
+
+during execution.
+
+We're going to discuss about all of them in detail.
+
+But before that, let's try to theoretically understand how to create these skills.
+
+Just like rules under the .claude folder, we need to create a sub folder with the name skills.
+
+If you want to create skills at the user level, then you need to create this folder inside
+
+the home directory.
+
+Otherwise, if you are looking to create the skills that are specific to your project,
+
+then under the .claude folder, you can create the folder with the name skills.
+
+Let's imagine I want to create a skill with the name, analyze issue, and this skill expects
+
+an issue number.
+
+So the main goal of this issue is whenever I invoke this skill, I want the Claude Code
+
+to understand the defect or the issue raised by someone.
+
+It has to go to the GitHub and read the issue details.
+
+Once it understands the issue, I want it to generate a technical specification document
+
+with all the details around the defect.
+
+When I say all the details, it should include the details around the issue.
+
+What are the possible solutions to fix that?
+
+So I'm going to give clear instructions as part of this skill to the Claude Code on how
+
+it has to generate that specification document related to the issue.
+
+To create this kind of skill, as part of the very first step, I need to create a directory
+
+matching with the name of the skill.
+
+The name that I want to give for my skill is analyze-issue.
+
+Using the same name, I have to create a subdirectory under the skills folder.
+
+Once this folder is created, under the same, I need to create a markdown file with the name skill.md.
+
+Inside this md file only, I'm going to have instructions around this skill.
+
+At the very top, we're going to define a front matter.
+
+Inside this front matter, we're going to have name of the skill, which will become the slash command.
+
+If you're not providing this name, then whatever your folder name, the same will be considered
+
+as a skill name and the slash command name.
+
+After name, we should also provide description.
+
+This helps Claude Code to understand when it has to automatically load a given skill.
+
+After this front matter, we need to provide all our instructions under the body by using
+
+markdown format.
+
+Once this skill.md file is created, as part of that, step three, we can start testing the skill.
+
+So how to do that?
+
+There are two ways.
+
+The first one, we can let the Claude Code to automatically leverage our skill based upon
+
+the prompt provided by the user.
+
+Here I'm giving a prompt saying that analyze the issue 1, 2, 3.
+
+So based upon this prompt, Claude know that there is a skill that it has loaded during
+
+the startup by just loading the metadata information like name and description.
+
+After seeing this prompt inside a session, Claude will decide, okay, since there is a
+
+skill available for these tasks, I need to load that entire skill.
+
+I need to understand the instructions and by following those instructions, I need to
+
+execute a given task.
+
+That's how skill they are going to be loaded by Claude based upon the demand from the user.
+
+Otherwise, the user also has an option to invoke the skill manually.
+
+They just have to invoke the slash command, which is nothing but the skill name followed
+
+by they can provide the arguments that skill is expecting.
+
+Here I'm providing 1, 2, 3, which is the issue number.
+
+No matter how skills are getting triggered, Claude Code will follow the instructions inside
+
+the skill.md file.
+
+For example, it will analyze the issue 1, 2, 3 and generate a technical specification
+
+document about the proposed fixes.
+
+I hope you are clear with the introduction of skills.
+
+From the next lecture, let's see the demo of these skills.
+
+
+
+36. Inside the Skills Docs - Everything You Need Before Building Your First Skill
+The skills that we're going to develop inside Claude Code, they
+
+are inspired from agent skills.
+
+So what are these agent skills?
+
+They are simple open format for giving agents new
+
+capabilities and expertise.
+
+For now, throughout this section, we're going to
+
+focus on building skills.
+
+What are these skills?
+
+Skills are nothing but extra capabilities or new capabilities
+
+that we give to Claude Code.
+
+In the coming sections, when we are discussing about agents and
+
+sub-agents, at that point of time, I'm going to explain you how we
+
+can give a specific set of skills to a given sub-agent or agent, so
+
+that the agent can work autonomously by using various skills that we provide.
+
+For example, you may try to build an agent, which solves a query
+
+around the domain of your application.
+
+If your application is a vast application, like a banking application
+
+or an insurance application, under these kinds of vast applications,
+
+we are going to have various domains like clients, fraud
+
+detection, payments, endorsements.
+
+For each of these domains, you can build a skill focusing
+
+on a specific domain knowledge.
+
+And all these domain specific skills, you can tag to a sub-agent or an agent
+
+so that any question that comes towards that agent, it can understand
+
+what is that domain of the question.
+
+And accordingly, it can leverage a specific domain skill and
+
+give the answer to an end user.
+
+Before these agent skills introduced as an open standard, every product
+
+like Claude Code, they used to build the extra capabilities with
+
+their own names and standards.
+
+To overcome this inconsistency between multiple products, these
+
+agent skills came as a standard.
+
+If you scroll down, you'll be able to see right now, these agent skills
+
+are adopted by all these tools and companies like cursor, GitHub
+
+Copilot, Gemini CLI, similarly we have Claude Code, majority of the
+
+AI products, they adopted agent skills.
+
+By using these skills, we can enable domain expertise, we can add new
+
+capabilities, we can handle repeatable workflows, we can reuse the same
+
+skills across different skill compatible agent products.
+
+Now, let me go to the official documentation of Claude Code.
+
+In this documentation, I'm going to click on this build with Claude Code.
+
+And inside this page, there is a link with the name extend Claude with skills.
+
+This page has a lot of good information around the skills.
+
+Let's try to understand on a high level.
+
+Once you're done with this section, I request you to read each and every
+
+concept mentioned in this page.
+
+As I said before, Claude Code skills follow the agent skills open standard,
+
+which works across multiple AI tools.
+
+On top of these agent skills, Claude Code extends the standard with additional
+
+features like invocation control, sub-agent execution, and dynamic context injection.
+
+We're going to talk about these concepts in few minutes.
+
+Claude Code also provides some bundled skills.
+
+There are skill names like batch, claude-api, debug, loop, simplify.
+
+All these skills are inbuilt provided by the Claude Code.
+
+For example, there is a debug skill.
+
+To this skill, we can pass a description, which is optional.
+
+When you invoke this skill or command, it is going to troubleshoot your current
+
+Claude Code session by reading the session debug log, optionally describe
+
+the issue to focus the analysis.
+
+We also have simplify skill.
+
+To this also, we can give some optional prompt.
+
+When we invoke this skill, the Claude Code, it is going to review your recently
+
+changed files for code reuse, quality and efficiency issues, then fix them.
+
+Behind the scenes, this skill, it is going to spawns three review agents in parallel,
+
+aggregate their findings and applies fixes.
+
+You can pass text to focus on specific concerns.
+
+For example, you can invoke the simplify skill or command and provide some optional
+
+input, like focus on memory efficiency.
+
+Anytime you try to build your own custom skill, first to check if there is any
+
+bundled skills are available inside the Claude Code, you can always find
+
+them inside the official documentation.
+
+For example, from your Claude session, you can always invoke these skills like simplify.
+
+So this is a skill which can be invoked by simplify command.
+
+It is going to help you review changed code for reuse, quality and efficiency.
+
+Now let's try to understand how to build our own custom skill.
+
+So to get started with our custom skill, as we discussed, we need to create a
+
+sub-directory with the name skills along with the skill name folder.
+
+Next, we need to write skill.md.
+
+Here they have given an example of a skill.
+
+The skill name is explain-code.
+
+Under this MD file first, they have given name.
+
+The name should always match with the folder name.
+
+If you're not providing this name field and value, the folder name will become
+
+the skill name and command name.
+
+Next we have description.
+
+So this description is very important.
+
+So during the startup of a session, only this metadata information that we have
+
+configured under the front matter will be loaded by the Claude Code.
+
+So the description that they have mentioned is explains code with visual
+
+diagrams and analogies used when explaining how code works, teaching about a code
+
+base, or when the user asks, how does this work?
+
+Under the payload, there are detailed instructions mentioned when explaining
+
+code always include start with a analogy, draw a diagram, walk through the code,
+
+highlight a gotcha, keep explanations conversational, for example, complex
+
+concepts use multiple analogies.
+
+So to test this skill, we just have to ask a question like, how does this code work?
+
+Otherwise you can directly invoke that skill manually by using the command
+
+explain-code and to this, we can pass the code that we want Claude Code to explain.
+
+Here, the advantage with this custom skill is if you ask the same question
+
+without this custom skill, every time you ask this kind of question, you're going
+
+to get different kinds of output or response, the Claude Code may not use any
+
+analogy, it may not draw any diagram.
+
+It may not walk through the code step-by-step, but if you have a custom
+
+skill like this, always you're going to get a consistent output in a consistent
+
+format based upon the instructions that you have provided.
+
+The skill can be related to anything.
+
+It can be related to the code, or it can be related to PDF generation, or it can be
+
+related to PowerPoint generation, or it can be related to data processing, but using
+
+skills, you just have to define your instructions and based upon your
+
+instructions, the Claude is going to do the job for you.
+
+So these are the places where skills live.
+
+Most of the times we will end up maintaining the skills under the project.
+
+If you're looking at the user level scope, you need to maintain under
+
+the home directory of the user.
+
+If you keep scrolling down further, you are going to have a table explaining
+
+what are the fields that are supported by the skills.
+
+At the very first, we need to mention the name inside the front matter.
+
+So this is not required display name for the skill.
+
+If omitted uses the directory name as a skill name.
+
+Next we have description.
+
+This is a recommended using this.
+
+We can explain what skill does and when to use it.
+
+Next we have augment hint.
+
+This is an optional.
+
+Using this field, we can show some hints during the auto-complete
+
+to indicate expected augments.
+
+For example, issue number or file name or format.
+
+The next field is disable model invocation.
+
+This is optional.
+
+When this is set to true, we are preventing Claude Code from
+
+automatically loading this skill.
+
+Even though a user prompt is related to this skill, the Claude Code will not invoke
+
+the skill behind the scenes because the model invocation is disabled by this setting.
+
+Next we have user invocable as well.
+
+By default, this will have a true value, but if we set this to false, then user
+
+cannot manually invoke a skill by using the slash command.
+
+Next we have allowed tools.
+
+By using these allowed tools, we can define what are the list of tools that ClaudeCode
+
+can use while it is completing a task by using a given skill.
+
+Next we can define which model that Claude Code can use.
+
+Next we have context.
+
+To this context, we can set a value fork.
+
+When we set this value to fork, whatever task that we are trying to achieve by using
+
+the skill, it will run in a forked sub-agent context.
+
+That means the task will not be executed completely in the main conversation context.
+
+It will be executed behind the scenes in a separate sub-agent context.
+
+So when we set this context as fork, we can also configure agent.
+
+To this agent, we can provide various values.
+
+I'm going to explain those values in few minutes.
+
+Next we have hooks.
+
+Hooks is an another advanced topic, which we are going to explore in the coming
+
+sections, we can scope a given set of hooks to a skill lifecycle.
+
+So these are all the fields that we can use inside the front matter, because by the
+
+time you watch these videos, there might be new fields added, or few of
+
+them might have deleted.
+
+Next under the payload or under the body of the skill file, we can give our own
+
+instructions by using markdown format.
+
+While giving those instructions, you can use certain string substitutions.
+
+The first one is $arguments.
+
+So whatever user passed as an input when invoking a given skill, those details, we
+
+can dynamically inject into the body or into the instructions of the
+
+skill by using these placeholder.
+
+In case if the user is passing multiple arguments as an input, we can refer them
+
+by using 0, 1, 2 as highlighted here.
+
+Otherwise we can simply use the shorthand as well.
+
+$n means argument n will be replaced dynamically inside the instructions.
+
+There are some Claude Code provided placeholder values as well.
+
+For example, if you are looking to place the session ID value inside your
+
+instructions, then you can use these ${CLAUDE_SESSION_ID}.
+
+We also have another variable with the name
+
+CLAUDE_SKILL_DIRECTORY.
+
+This is the same directory that contains the skills skill.md file.
+
+So here they have given some examples on using the substitutions here.
+
+They have developed a simple skill.
+
+The skill name is session-logger with this description after the front matter
+
+inside the payload or inside the body of the skill.md, they have this instruction.
+
+Log the following to the logs folder with a log file name by referring
+
+to the value CLAUDE_SESSION_ID.
+
+So inside the log file, what they're trying to log, they're simply logging
+
+the arguments that users send to a given skill.
+
+By using all this knowledge, let's try to create our own
+
+custom skill in the next lecture.
+
+
+
+
+37. Demo - Creating a Custom Skill That Claude Loads on Demand
+
+To get started with the skills, under this .claude folder, we need to create a subfolder
+
+with the name skills.
+
+Under this folder, again I have to create a subdirectory with the skill name.
+
+This is my skill name, analyze-issue.
+
+Under this folder, we need to create a new file with the name skill.md.
+
+To view this file, I'm going to paste some content.
+
+You can find this inside the github repo.
+
+So first, let's try to understand what do I have under the front matter.
+
+So this is the skill name, description.
+
+The description is, fetch a github issue, explore the repository and generate an implementation
+
+ready technical specification file.
+
+And this is my argument hint.
+
+And I have mentioned user invocable as true, disable model invocation as false.
+
+So these are the default values anyway.
+
+But in case if you don't want the user to manually invoke, you need to set this to false.
+
+And similarly, if you want to stop the Claude Code to invoke the skill, you can set true here.
+
+And these are the list of tools that I want to allow while this skill is being executed.
+
+The tools are Read, Grep, Glob
+
+Next after the front matter, I have the body or the actual instructions.
+
+First, I'm trying to inject some dynamic context.
+
+Let's try to understand what is this dynamic context. Inside your skill document
+
+Whenever you are using these exclamatory mark, just like how we are using the same symbol
+
+for entering into the bash mode inside a Claude Code session.
+
+Very similarly, if you are mentioning a bash command after these exclamatory symbol with
+
+these, you are telling to the Claude Code before you try to start solving a problem
+
+by using this skill, first make sure that you are executing these commands by using
+
+the bash mode, whatever output that these commands provide, those will be injected as
+
+the dynamic context, which means by the time this skill is getting processed by the ClaudeCode
+
+during the pre-process phase, all these bash commands will be executed.
+
+For example, git remote get-url origin will execute.
+
+If I execute this command, we know it is going to give the remote repository URL.
+
+The same will be feed as a dynamic context under these repository remote.
+
+So instead of having these bash command, by the time this skill is feed to the Claude Code,
+
+the actual output will be placed.
+
+Similarly, I'm trying to feed a current branch by executing these command and we're also
+
+injecting the issue details by executing these gh command.
+
+So using the gh issue view command, I'm trying to fetch the title, body labels, assignees,
+
+comments, state, milestone of an issue.
+
+Since to this command, I need to pass the issue number, I can get that issue number
+
+from the arguments that the end user passed.
+
+So how to read that?
+
+We just have to mention dollar arguments.
+
+So the advantage with these dynamic context is by the time the skill is executed, these
+
+bash commands will be executed and the output from these commands will be placed inside
+
+the skill instructions.
+
+With that, what is going to happen?
+
+We are going to save some tokens.
+
+Instead of we forcing the Claude Code to figure out these commands and fetch these details,
+
+we are directly feeding those details as a dynamic context.
+
+So this section name, you can keep anything.
+
+It can be dynamic context, or it can be dynamic values, but this concept, we call it as dynamic context.
+
+Next, I'm trying to give some role to my skill.
+
+So under this role, I'm mentioning you are a senior software engineer performing deep
+
+technical analysis, base decision strictly on repository evidence and issue discussion,
+
+avoid assumptions that are not supported by code or issue context.
+
+I'm also giving some objective.
+
+So the objective is investigate so-and-so GitHub issue end-to-end and produce a practical
+
+implementation ready technical specification saved as a markdown file.
+
+After the objective, I'm giving a workflow by using various phases.
+
+During the phase one, it should gather issue details.
+
+Here I'm giving a clear instruction.
+
+The issue data is already injected above via dynamic context.
+
+Use it directly.
+
+Don't rerun the gh issue view command.
+
+Next under the phase two, it is going to explore the code base by using all these instructions.
+
+And as part of the phase three, it is going to create technical specification document
+
+and that document will be saved under the specs folder with the file name as issue-issuenumber-spec.md.
+
+In case if this specs folder is not present, it is going to create by using these make
+
+directory command.
+
+After writing, output only in the file path, provide a 3-4 line executive summary.
+
+Don't print the full spec content.
+
+I'm also giving some spec template that my skill can leverage.
+
+First it should give some issue overview, title should come from GitHub, description
+
+from GitHub, labels, priority, next problem analysis, proposed solution, step-by-step
+
+implementation, verification strategy, unit test, integration test, manual checks, files
+
+to modify, new files to create, existing utilities to leverage, acceptance criteria, out of scope.
+
+And towards the end, I'm also giving some behavior guidelines, context to safety rules,
+
+complexity rule.
+
+So these are the instructions that I'm giving.
+
+Feel free to change them based upon your own requirements.
+
+So once the skill.md file is created, we need to re-initialize the session.
+
+First, we need to exit from the existing session, followed by, if you try to run the
+
+claude command, a new session is going to start.
+
+This time, you will be able to see there is a skill or command available with the name analyze-issue.
+
+When we are invoking this command, it is providing an argument hint that you need to provide
+
+the issue number.
+
+So inside my GitHub repo, we have some issues.
+
+All these issues are already closed.
+
+Let me go to this closed.
+
+What I'll do is, I will give one of the issue number, which is this one.
+
+So the issue number is nine.
+
+The same I'm going to mention here.
+
+If I press enter, it is going to do all those analysis and give me a specification document.
+
+So it is asking me to execute all the commands that I have defined under the dynamic context.
+
+So let me give approval.
+
+Once all the commands are executed, the Claude Code is started working on the actual task
+
+that we have given.
+
+So the task details are present inside the skill.md file.
+
+So let's wait for this to complete.
+
+Finally it is asking for my approval to create this file under the specs folder.
+
+Let me approve this.
+
+And this is the summary that Claude Code has given for this activity.
+
+Let's open the spec that got generated by the Claude Code.
+
+There is a specs folder.
+
+Under this, I have issue-9-spec.md.
+
+Let me open this and try to read by using this preview mode.
+
+So these are the issue details.
+
+This is the title, description, label, priority, state.
+
+The state is closed, already fixed in PR 10.
+
+These are the problem analysis.
+
+This is the root cause.
+
+This is the proposed solution.
+
+This is the step-by-step implementation, verification strategy, unit test, integration test, file
+
+to modify, new files to create, existing utilities to leverage, acceptance criteria, out of scope.
+
+So this is a very good skill.
+
+I would say that you can use on your day to day tasks, before you directly try to fix
+
+a issue with the Claude Code, you can leverage this skill and ask it to work on the plan
+
+and provide a specification document.
+
+Once this document is generated and you are satisfied with the output, you can provide
+
+the same specification document and ask the Claude Code to fix the issue.
+
+So far in this lecture, we invoke the skill manually, but as I said before, Claude Code
+
+is also capable of invoking the skill based upon the prompt.
+
+Let me show you that as well.
+
+I will go to the terminal.
+
+This time I will mention the prompt as analyze the issue 5.
+
+This time I'm giving different issue.
+
+Let me press enter.
+
+Based upon this question, the Claude Code decided to use analyze issue skill.
+
+That's why it is asking my permission to use this skill or not.
+
+Let me approve this.
+
+So this time also you're going to get very similar kind of output.
+
+After a few seconds, another spec document is created with the issue number 5.
+
+I hope you are clear on how to develop your own custom skill and leverage the same in
+
+your day to day tasks.
+
+
+
+38. context fork - Run Your Skills in an Isolated Subagent
+
+This time, let's try to understand on how to run skills in a sub-agent.
+
+Inside the front matter, if you mention context as fork, then it is going to make your skill
+
+to run in isolation.
+
+The skill content becomes the prompt that drives the sub-agent.
+
+It won't have access to your conversation history.
+
+So if you scroll down here, they have given some example as well.
+
+The skill name is deep research.
+
+The description is research a topic thoroughly.
+
+The context they have mentioned as fork, along with this context as fork, we should also
+
+mention the agent type as well.
+
+So this skill runs research in a fork to explore agent.
+
+The skill content becomes the task and the agent provides read-only tools optimized for
+
+code base exploration.
+
+So under this agent, there are only some valid values that you can provide.
+
+If you can scroll down here, they have provided that list.
+
+The valid values are explore, plan and general purpose.
+
+You can also create your own custom agents, which we are going to explore in the coming sections.
+
+If you're not mentioning these agent field, then by default, general purpose will be considered
+
+whenever you have mentioned this context as fork.
+
+So under this skill body, they have mentioned these instructions, research so-and-so topic
+
+thoroughly, find relevant files using glob and grep, read and analyze the code, summarize
+
+findings with the specific file references.
+
+So when this skill runs, a new isolated context is going to be created.
+
+The sub-agent receives the skill content as its prompt, saying that research so-and-so
+
+topic thoroughly, along with the instructions that we have mentioned here.
+
+The agent field determines the execution environment like model, tools and permissions.
+
+The results are going to be summarized and returned to your main conversation.
+
+The main advantage that we get with this style of skill is your main context will never be
+
+bloated with unnecessary skills execution.
+
+Since only the output from the skill will be provided to the main conversation, only
+
+such details will be maintained in the context window of the main conversation session.
+
+Let's try to build our own custom skill by using this context and agent.
+
+Under the skills folder, I'm going to create another sub-folder with the name feature-guide.
+
+This is my skill name.
+
+Under this folder, I need to create a new file with the name skill.md.
+
+Into this skill file, I'm pasting some content.
+
+You can get these from GitHub repo.
+
+So if you try to understand this time, I have mentioned context as fork and agent as explore.
+
+So the purpose of this skill is explain how a specific job portal feature works end to
+
+end from UI component to context to service to data layer.
+
+And this is the argument hint, user invocable is true, disable model invocation is false.
+
+Under the role, I have mentioned you are a senior developer who knows the job portal
+
+codebase inside out.
+
+Your job is to explain how a feature works end to end from what user sees in the UI down
+
+to how data flows through context, services, and local storage.
+
+Be precise, reference actual file paths and function names, avoid generic explanations.
+
+So these are the objectives.
+
+These are the feature inventory.
+
+We have some public features, job seeker features, employer features, admin features, and coming
+
+to the workflow.
+
+Under the phase one, I have mentioned, identify the feature scope followed by trace the data flow.
+
+And inside the phase three, I'm mentioning produce the explanation while it is producing
+
+the explanation.
+
+I'm asking to provide a structured explanation using this following format.
+
+So first feature name, what it does, what is a user flow, key files, data flow diagram,
+
+state and storage, how to extend.
+
+Towards the end, I also provided some behavior guidelines.
+
+The way that you define your skill instructions is up to you.
+
+You don't have to follow this workflow style.
+
+You don't have to follow this role.
+
+So it's up to you what you want to give instructions, but please make sure that front matter is
+
+having all the details based upon the official documentation.
+
+Once the skill is created, we can try to restart the Claude session followed by I should
+
+be able to invoke the skill which is feature-guide while invoking the skill I can
+
+mention some feature for example, explain me about admin functionalities, if I press
+
+enter the Claude Code, it is going to leverage the feature-guide skill and whatever analysis
+
+right now it is happening.
+
+Those will be executed as a separate context by using a sub agent.
+
+After a few seconds, I got the output.
+
+This time the output is printed directly inside the terminal because under the skill, I have
+
+not given any instructions to save the output in a document.
+
+So let's try to understand these content.
+
+What I can do is, I can open the Claude Code and I'll try to open the current session.
+
+So here I can select the session.
+
+Let me scroll up so that we can see all this detail clearly.
+
+Let me maximize this as well.
+
+So first I have the feature name, which is admin functionalities, what it does, what
+
+is the user flow.
+
+Next we have key files, data flow diagram, followed by state and storage.
+
+How to extend key implementation details.
+
+So if you see the content output is built based upon the instructions that I have given
+
+inside the skill file.
+
+In your day to day activities, you might be doing a lot of repetitive tasks in your day to day work.
+
+Try to identify such tasks and try to develop a skill corresponding to that repetitive task.
+
+For example, most of the developers, they attend scrum meeting daily and they provide their status.
+
+You can build a skill, which is going to check the git logs and identify what are the files
+
+that you have made.
+
+And accordingly, it can try to build a status for you.
+
+The same you can leverage inside your status meetings.
+
+So this is one of the common scenario that I can think of right now, but there can be
+
+a number of scenarios that you can try to solve by using your own custom skills.
+
+Before closing this lecture, let me share more details around skills.
+
+Whenever you're building a skill, we know under the skill folder, first, you're going
+
+to mention the directory, which is matching with your skill name here.
+
+I forgot to mention that, but I'm going to update this slide.
+
+Under your skill folder, you should create a mandatory file with the name skill.md.
+
+Apart from these, you can also create a scripts folder inside the scripts folder.
+
+You can maintain all the Python scripts and bash scripts.
+
+The purpose of these scripts is you can also execute some scripts as part of your skill.
+
+So whenever you are invoking a specific skill, a given executable code or script will be executed.
+
+This is helpful, especially for deterministic tasks.
+
+Next, we can also have a reference folder.
+
+Under this folder, we can maintain documentation, API guidelines, which can be referenced inside the skill.md.
+
+Next, we can also have assets folder where we can maintain all the templates, images.
+
+Using these templates only, we can give instructions to the Claude Code on how it has to generate
+
+a document or a PowerPoint.
+
+As of now, inside the two skills that we have developed so far, I have mentioned that templates
+
+directly inside the skill.md file, but if required, you can maintain them inside the
+
+templates folder and refer them in your skill.md file.
+
+If you look at this structure, this is elegant because it mirrors how a human expert thinks.
+
+You have your general approach followed by your specialized knowledge under the references,
+
+your tools under the scripts, and your raw materials under the assets.
+
+The progressive disclosure keep things efficient for skills management.
+
+Now let's try to understand the differences between the CLAUDE.md and skills.
+
+We know the purpose of CLAUDE.md is very simple.
+
+It stores long-term guidance that should be applied consistently across chats.
+
+It is best suited for team standards, coding preferences, recurring project rules.
+
+For example, I can give these instructions inside my CLAUDE.md file.
+
+Whereas by using skill, we are going to provide task specific knowledge.
+
+The skills are best suitable for repeatable procedures, domain playbooks, internal documentation.
+
+This is one example.
+
+For example, a release skill that walks through version bumping, changelog updates, tagging
+
+and publishing artifacts.
+
+Coming to the context usage, when we are using CLAUDE.md at the beginning of every session,
+
+it will be loaded entirely into the context.
+
+That's why the context usage is high because we are going to load entire file content into
+
+the session context window.
+
+With skills, the context usage will be very low because we are only going to load
+
+the skills metadata like name and description during the startup of the session.
+
+Let's imagine the entire content of the skill will be loaded into the context window only
+
+when a given skill is being invoked.
+
+Let's imagine your project has a hundred different skills and during the startup, only
+
+the metadata information about these hundred skills will be loaded.
+
+And during your session, if you end up using only two skills, those two skills details
+
+only will be loaded entirely into the context window.
+
+Are you seeing how much of context usage you are trying to avoid with the skills?
+
+That's why wherever possible for repeatable tasks or procedures, always leverage skills.
+
+Don't try to put everything into your CLAUDE.md file.
+
+This slide help you to visualize on how the context window is going to work for Claude and skills.
+
+When a session starts, the full content of CLAUDE.md file will be loaded and the same
+
+will be used for every prompt.
+
+Whereas for the skills, only the metadata information like name, description will be loaded.
+
+The full content will be loaded into the context window only when a specific skill
+
+is being used by the Claude Code.
+
+Skills marked with the disable model invocation as true for such kind of skills, they're not
+
+going to be loaded into the context unless explicitly invoked using a command.
+
+What I mean here is for a skill, if you mark these setting as true, then even the metadata
+
+details of that skill will not be loaded during the session start.
+
+Next I have a final slide explaining you the difference between CLAUDE.md, rules and skills.
+
+I know a lot of people, they have confusion around these three topics.
+
+That's why I have represented each and every detail around their differences in this table.
+
+Using CLAUDE.md and rules, we are going to tell Claude on how it should behave.
+
+They set the context, the guardrails, the coding standards, Claude reads them passively
+
+and follows them while doing whatever task you have asked.
+
+But coming to the skills, by using them, we're going to tell to the Claude how it has to handle
+
+a specific task.
+
+There are step-by-step playbooks for particular operations.
+
+They are active, not passive.
+
+They define a specific workflow.
+
+The purpose of the CLAUDE.md is general project context, whereas by using rules, we can define
+
+file scope to guidelines, but with the skills, we can define task specific workflows.
+
+We can treat CLAUDE.md as onboarding document, whereas rules as coding standards handbook.
+
+Coming to the skills, it will be like a playbook that will be used by the Claude Code when a
+
+specific task is being executed.
+
+We already know about this CLAUDE.md will be loaded always for every session.
+
+Coming to the rules, it will be always or when a file pattern matches, but for the skills,
+
+it will be loaded into the context only when the task matches or user invokes manually
+
+by using the skill name.
+
+The knowledge maintained inside the Claude and rules will be leveraged by the Claude Code automatically.
+
+Whereas for the skill, it has to be either manually invoked by the user or Claude Code
+
+by using auto discovery mechanism.
+
+Unless these two operations are happening, the skill details will not be loaded into the context.
+
+Coming to the structure CLAUDE.md file, it will be a single file, whereas rules, it will
+
+be a single file in a directory, but for the skill, it will be a directory with the skill.md
+
+along with the supporting files.
+
+The priority for CLAUDE.md will be always high, the same for rules, whereas for the skills,
+
+it will be lower until triggered.
+
+But once it is triggered, the priority will become high.
+
+The token cost, which is the most important one for CLAUDE.md file, it always going to
+
+consume more tokens.
+
+For rules, it will be like always or on demand based upon the file pattern matches.
+
+For the skills, the token cost will always be less because it will be loaded into the
+
+context when needed.
+39. Slash Commands to Smart Skills - Claude Code's Quiet Evolution
+
+
+Lecture thumbnail
+9:52 / 9:56
+Before skills concept introduced inside Claude Code, there used to be a concept with the name commands.
+
+A command is simply a markdown file containing natural language instructions.
+
+We're going to save it in a special directory and the Claude Code automatically recognize
+
+it as a slash command.
+
+For example, just like how we create a skills folder in the similar lines, we should create
+
+the commands folder under the dot claude folder.
+
+Inside this commands folder, we can create any number of markdown files with the various instructions.
+
+Each of the markdown file name will become the slash command.
+
+For example, for this file, the corresponding slash command will be review.
+
+So whenever an user invoking the slash command, the instructions mentioned inside the review.md
+
+file will be leveraged to solve a given problem or to complete a given task.
+
+But as I said, this commands is a legacy approach.
+
+Skills are next generation of commands while commands were always user initiated.
+
+By using slash command, skills introduce a fundamentally different concept.
+
+Claude Code can discover and invoke them automatically when the task matches the skill description.
+
+This is the main difference between skill and command.
+
+A command can only be invoked manually, whereas skill can be invoked to both by Claude Code and manually.
+
+And we can also control that behavior of the invocation as well by using certain fields
+
+that we have discussed in the previous lectures.
+
+Unlike commands, which are going to leverage single markdown files, a skill is a directory
+
+with skill.md file as an entry point, along with the optional supporting files.
+
+You may have a question, which is, are commands deprecated?
+
+Yes, commands are officially deprecated in favor of skills.
+
+So this is the official statement from the Claude Code documentation.
+
+Custom commands have been merged into skills.
+
+A file at .claude/commands/review.md and a skill at claude/skills/review/skill.md both creates
+
+review slash command and work the same way.
+
+The existing command files, they keep working, but anyone who are trying to build new capabilities,
+
+the recommendation is to leverage the skill because they provide many advanced and optional features.
+
+Right now, Claude Code is supporting these commands as well, but in future, there is
+
+a very good chance that they may remove these command support.
+
+For now, the existing commands will work.
+
+If you have a skill with the same name as command, the skill will always take precedence.
+
+New work should always use skills.
+
+The community is also migrating from commands to skills.
+
+So these are the differences between the commands and skill.
+
+As you can see, the commands, they lack certain advanced features.
+
+They don't support multiple files like templates, scripts, examples, references.
+
+They should be always invoked by user.
+
+They don't support Claude auto discovery.
+
+They also don't support sub-agent invocation.
+
+Here you might be wondering, then why are you discussing about commands?
+
+The reason is very simple.
+
+Even today, some enterprise projects, they are still leveraging commands because they
+
+are developed before skills are introduced.
+
+Why skills are introduced?
+
+There is a very good reason.
+
+Before skills are introduced, every vendor or every AI product, they used to have their
+
+own name and their own format to add new capabilities.
+
+For Claude, they used to have a name called command.
+
+Similarly, other vendors, they are going to have different name.
+
+So since it brings a lot of inconsistency across various AI products, what few good
+
+people inside the industry, they have done is they introduced a concept called agent skills.
+
+We already discussed about agent skills.
+
+And that's why right now, if you go to any of the AI product, including Claude Code, everyone
+
+uses skills concept to add new capabilities into their own products.
+
+So since there is a very good reason, you may end up working in some legacy code base,
+
+which are using commands.
+
+That's why I'm trying to give this information.
+
+I don't want you to be under the impression that commands are better compared to skills.
+
+If given a chance, always try to migrate from commands to skills.
+
+Let me show you a small demo around commands as well, though I don't recommend you developing
+
+a command from scratch, but still I want to show you some demo so that this commands concept
+
+will also be clear for you.
+
+First under the .claude folder, we need to create a sub folder with the name commands
+
+inside these folder.
+
+I'm going to create a file with the name investigate-change.md.
+
+Using this custom command, I want to solve an interesting problem.
+
+In real enterprise applications, many times we scratch our head, understanding who introduced
+
+a given bug or who made the given set of code changes inside a file that contains thousands of lines.
+
+Ideally to investigate in these kinds of scenarios, developers, they leverage git blame or they
+
+are going to check the history of a file manually.
+
+But instead of following those manual approach, I want to use this command, which is going
+
+to help me to understand who introduced a bug or who introduced a change, why they have
+
+made, what is the context scenario that forced them to make that change.
+
+All these details I want to understand.
+
+That's why inside these empty file, let me paste some content.
+
+You can get this content from the GitHub repo.
+
+The commands, they don't follow any structure like skills.
+
+You can simply mention all your instructions.
+
+Front matter is not mandatory.
+
+It's up to you how you want to define your empty file.
+
+Let me open the preview mode of this file.
+
+I'm telling to the Claude Code, you are a git forensic investigator.
+
+Given a file path, a code snippet, a function name, or a line range, trace the complete
+
+change history, identify the author, date, commit changes, and the context behind every change.
+
+Generate a clear, actionable investigation report.
+
+When invoking these commands, user can pass arguments.
+
+These arguments can be anything.
+
+It can be a file path with a line range, a function or a method name, a code snippet,
+
+a combination of them.
+
+If input is ambiguous, make your best determination and proceed.
+
+Mention your interpretation at the top of the report.
+
+Under the step one, I'm telling to validate the git repository, followed by resolve the target.
+
+Next, under the step three, I'm telling to run the git blame analysis.
+
+As part of the step four, I'm requesting Claude Code to build the change timeline.
+
+And under the step five, I'm telling to identify key authors and ownership.
+
+Next, I'm asking it to analyze the commit message for context.
+
+And at last, I'm requesting to generate the report.
+
+So while it is generating the report, I'm requesting it to save it into the file.
+
+So this will be the template that it has to follow.
+
+And as part of the step eight, I'm also asking to have some terminal summary as well.
+
+These are the important guidelines that Claude Code has to use.
+
+Now I have my command ready.
+
+I can go and exit from my existing session followed by I will start a brand new session.
+
+Now I should be able to invoke the investigate-change command to this.
+
+I need to pass what is the change that I want to investigate.
+
+Let me first open a file with the name footer.jsx.
+
+Inside this file, we know as part of an issue previously in the previous sections, we fixed
+
+a lot of issues, especially around the hover text.
+
+I want to understand who made the changes around this contact link.
+
+So this is present from line number 171 to 182.
+
+Inside the prompt, I can mention my file name, which is Footer.jsx followed by I can
+
+mention colon and the line numbers.
+
+The line numbers are 171-182.
+
+If I press enter, the investigation will start and after a few seconds, we are going to get the report.
+
+Here I want to give a tip in case if you want to have a quick side question without interrupting
+
+the Claude's current work, you can always use the slash command, which is btw, btw means between.
+
+Finally, after a minute, the file is generated.
+
+We can open the same.
+
+The file name will be change-investigation-report.
+
+Let me try to open this file using preview mode so that we can see what do we have inside this file.
+
+So this is the target and this is the investigation done.
+
+It has only one unique author, total commits on files are 5, 4 are non-merge, this is the
+
+date, this is the last modified date.
+
+So these are the author breakdown details.
+
+Both author names share the same email.
+
+This is the same person using different git user.name values.
+
+Next we have changed timeline along with the commit IDs, line by line blame details.
+
+We also have linked tickets and references.
+
+The fix is made as part of the issue 10 by using this commit ID on this date with this commit subject.
+
+So these are the insights.
+
+So do you see how easy my job right now, anytime if I want to understand who introduced a given
+
+defect or a given code.
+
+The same I can achieve using skill as well, but I have developed these by using commands
+
+just because I want to show you a demo around commands as well.

@@ -1,0 +1,3342 @@
+20. Terminal, Bot, or Pipeline? Three Ways Claude Code Meets GitHub
+Welcome to the new section.
+
+In this section, we will see how to make our lives a lot easier by integrating cloud code with GitHub.
+
+In real enterprise development, almost every team uses Git along with a platform like GitHub.
+
+And once you connect cloud code to GitHub, you can automate a lot of your daily tasks.
+
+We will see plenty of demos along the way.
+
+Now let's imagine a scenario.
+
+You are a developer on a team at a Fortune 500 company.
+
+It's Monday morning, you open GitHub and there it is a wall of issues, pull requests waiting
+
+for review, a bug reported on last Friday that nobody touched, and three new tasks your
+
+tech lead just assigned to you.
+
+Does this sound familiar?
+
+Many of the developers who work in real enterprise applications, they will definitely be in this
+
+kind of situations very frequently.
+
+Now what if I told you that you don't have to handle all of that alone anymore?
+
+What if there were a developer on your team who never sleeps, never takes a coffee break
+
+and never says, I will get to it tomorrow.
+
+Someone who could pick up your GitHub issues, respond to code reviews, and even open pull
+
+requests for you.
+
+That's exactly what cloud code can do when you connect it to GitHub.
+
+And no, I'm not talking about basic autocomplete or a chatbot that just gives you suggestions.
+
+I'm talking about cloud code actually doing the work.
+
+You assign it a GitHub issue, and it reads the issue, understands the code base, writes
+
+a code, creates a branch, opens a pull request, and even responds to review comments.
+
+It's like having a teammate who is incredibly fast, surprisingly smart, and available 24 by 7.
+
+Of course, you are still the one who will be in charge.
+
+Cloud does the heavy lifting, but you review the work before anything gets merged into
+
+the main branch.
+
+GitHub is one of the places where cloud code really shines.
+
+In this section, we will explore the main ways cloud code integrates with GitHub.
+
+And there are three of them.
+
+You might have noticed that I changed the background of the slides.
+
+I do that every now and then so you don't get bored looking at the same slides again and again.
+
+The first approach of integrating cloud code with GitHub is right from your terminal on
+
+your local machine.
+
+The same terminal you have been using to talk to cloud code can also handle your Git work.
+
+Just tell cloud code what you want in plain English, and it runs the right Git or GitHub
+
+commands for you, whether that's pushing your code or working on a defect.
+
+Think of it as pair programming with someone who never forgets Git syntax.
+
+Even if you're not a Git expert, you can simply describe what you want, and cloud code takes
+
+care of the commands.
+
+The second is remotely through GitHub Actions.
+
+GitHub Actions basically lets you automate workflows and build CI CD pipelines.
+
+Using the same GitHub Actions, cloud lives inside your repo as a bot.
+
+You simply tag at cloud in a pull request or an issue and cloud code responds to your prompt.
+
+It can review code, fix bugs, or implement features automatically.
+
+The third is headless mode.
+
+You have already seen the hyphen p flag.
+
+It runs cloud code with a single prompt, prints the result, and exits with no interactive session.
+
+That makes it perfect for build scripts, CI CD pipelines, and batch processing.
+
+So here's a quick way to remember the three.
+
+The terminal runs on your machine.
+
+You trigger it by typing a prompt, and it's best for your day-to-day Git work.
+
+Whereas GitHub Actions run on GitHub servers.
+
+You trigger it by tagging at cloud in an issue or pull request, and it's best for team
+
+workflows and reviews.
+
+Headless mode runs inside your scripts and pipelines.
+
+A script or pipeline step triggers it, and it's best for automation and batch jobs.
+
+Now coming back to our same busy Monday morning scenario.
+
+The bug nobody touched, you can fix from your terminal.
+
+The pull request waiting for review, you can hand it to cloud.
+
+And the checks you run again and again, headless mode can run inside your pipeline.
+
+This wall of work suddenly does not look so scary, right?
+
+We will explore each of these approaches in detail throughout this section.
+
+I hope you are excited.
+
+Thank you, and I'll catch you in the next one.
+
+
+
+21. Demo of JobPortal UI application
+
+To show you that demo of Claude Code and GitHub integration, I have taken a complex application.
+
+So this is my application with the name jobportal-ui.
+
+So whatever code right now I have at this initial stage, I'm going to upload to this lecture.
+
+If you want to follow the same exercises that I'm going to explain, please make sure you
+
+have downloaded this application inside your local system as well.
+
+I built this application by using Claude Code itself.
+
+But these kinds of complex applications, they can't build with a single prompt.
+
+That's why I'm not giving you any prompt.
+
+I spent more than one day and iterated multiple times to make it perfect.
+
+Off course, this application is not production ready because for this application, there is no backend.
+
+There is no database.
+
+Everything we are trying to store inside the browser or inside the memory of the UI application.
+
+Once you download this code, you will see there is a PDF document, which is going to
+
+guide you on how to set up this application.
+
+So let me open this.
+
+Since this is a React and JavaScript application, first, we need to make sure Node is installed
+
+inside our local systems.
+
+And once the installation is completed, you need to run node -v command, which is going
+
+to display you the version that you have installed.
+
+That gives a confirmation to you whether the installation is completed or not.
+
+Followed by you need to open the project that you have downloaded using Visual Studio Code.
+
+So as you can see here, I have opened the same inside my Visual Studio Code.
+
+Let me open my terminal.
+
+Inside my terminal, I need to execute a command npm install.
+
+So this will make sure to download all the required JavaScript libraries into your local
+
+system so that this application can work without any issues.
+
+All the libraries, they'll be downloaded into a folder called node_modules.
+
+I'm trying to delete this so that you can see how this installation is going to help us.
+
+If I run this command, based upon the dependencies that I have defined inside this package.json
+
+file, all those packages and libraries will be downloaded into this node_modules.
+
+Once our dependencies are installed, we need to run this npm run dev command, which is
+
+going to start my application at the port 5173.
+
+And to stop this application, you need to use Control+C inside the terminal.
+
+So here, let me clean my terminal and execute the command npm run dev.
+
+And this is going to start my application at the port 5173.
+
+Let me navigate into this URL.
+
+As you can see, this is my job portal UI application.
+
+It has both light mode and dark mode, feel free to toggle the theme based upon your preferences.
+
+So if you can scroll down by using this website, any job applicant, they can apply for a job.
+
+So these are all the jobs right now we have inside this job portal application.
+
+There are in total thousand jobs and all these jobs, they are posted by all these companies.
+
+So if I click on these, any of these company, I will be landed onto this company details page.
+
+And here I can see all the company details and all the jobs posted by a given company.
+
+I can navigate to a specific job.
+
+And here, in order to apply to this job, I need to log in into this application.
+
+So there is a signup page and login page.
+
+If you click on this login page, yeah, you're going to see some demo credentials.
+
+This application can be used by three different types of users.
+
+The first one is employer.
+
+Employer can post new jobs, where a job seeker can apply the existing jobs that are posted
+
+inside the job portal.
+
+This website also supports a admin role user.
+
+Basically the admin, when he logins, he should be able to create a brand new companies and
+
+to that company, he can associate an employer and admin also can see all the messages sent
+
+by the job seekers by using the contact us space here.
+
+So if someone is facing some issue, they're going to navigate to this contact us page
+
+and they can send their query or issue details.
+
+And whatever details are being submitted into this page, they will be displayed under
+
+the admin so that the admin can coordinate with the respective team and get the issue
+
+fixed as soon as possible.
+
+So let's go to the login.
+
+And here, if I try to log in as an admin user, this is the menu that the user can see.
+
+There'll be a company management where he can see the list of companies that are already
+
+listed inside this website.
+
+The admin can edit or delete the existing company details.
+
+Admin can also add a brand new company.
+
+Similarly, there are some employer management page using which an admin can assign a employer
+
+role to a given user.
+
+And the admin can also assign a company to a employer role user.
+
+You don't have to know everything about this application.
+
+I'm just trying to give a quick glimpse of this application.
+
+So there is a contact messages page where the admin can see the list of messages submitted by the users.
+
+There is a sign out button using which the admin can sign out.
+
+Now if you go to the demo credentials and here, if you select the employer, this time
+
+you're going to log in as an employer under the employer.
+
+This is the menu.
+
+The employer can post new jobs or he can see the list of job posting done by a given company.
+
+Next, if you log out and log in again, this time I'll try to log in as a job seeker for the job seeker.
+
+This is the menu under this menu, we're going to have some profile details where the user
+
+can update his picture, email details, phone number, biography, along with the resume.
+
+In your case, you may not see all these values.
+
+So please make sure you have entered all these details and upload your picture and resume
+
+so that your profile completeness will show as 100%.
+
+Once a profile is completed, the user can apply to a job or he can save a job.
+
+You will see some defects here.
+
+All these defects are intentionally created so that we can solve them by using Claude Code.
+
+So now I logged in as a job seeker, I can go to the homepage and here it is showing
+
+me and it is saying that I should complete my profile, but my profile is already completed.
+
+Let me click on this update profile.
+
+Now if I go to the homepage, everything looks good.
+
+The error is not showing right now.
+
+Let's open any of these jobs.
+
+For example, I'll open this Microsoft job and here I can either save the job or apply the job.
+
+If I click on the save job, this time you will see under the saved jobs, I have two
+
+jobs being listed.
+
+Let me go to the homepage and here this time I will select one Spotify job.
+
+I'll try to click on this apply now, which will show this pop-up.
+
+Let me click on this. Yes. Apply.
+
+And with that, the application is submitted for the Spotify job as well.
+
+So I can withdraw the job or I can see the job details as well.
+
+So this is a very simple application that I tried to build by using Claude Code throughout this course.
+
+We'll try to leverage this application to see various demos.
+
+By the time you come to the next lecture, please make sure you have set up this application
+
+inside your local system as well.
+
+Otherwise you can take any of your own application as well.
+
+The same you can use to practice all the exercises that I'm going to show you throughout this section.
+22. Zero to GitHub - Let Claude Code Init, Commit & Push for You
+
+I will try to create new terminal here inside the first terminal, my job portal UI application will run.
+
+Whereas by using the second terminal session, I will try to interact with the Claude Code.
+
+Before you get started with any of the exercises that we're going to discuss about Git and
+
+GitHub, please make sure that you have installed Git and GitHub CLI inside your local system.
+
+Once both of them are installed, you should also make sure that you have created an account
+
+inside the GitHub and using the same account, you should log in inside your local system
+
+as well by using GitHub CLI.
+
+I'm not explaining all these installation steps around the Git and GitHub because they
+
+are out of the scope of this course.
+
+So to make sure that everything is set up inside your local system around the GitHub,
+
+you have to run a command with the name gh auth status.
+
+So this is going to show you whether you are right now using your GitHub account inside
+
+your local system.
+
+As you can see, I got this output saying that logged in into github.com account EasyBytes.
+
+This is my account username, and this is an active account.
+
+All the Git operations, they will be executed by using the SSH protocol.
+
+This is the token that I have provided.
+
+Please make sure you are also getting these kind of details inside your local system.
+
+Otherwise you can't complete all the exercises that we're going to discuss.
+
+The very first operation that I'm going to do by using Claude Code is, I will try to initialize
+
+Git inside this UI project.
+
+As of now, this project is not being tracked by any versioning system like Git.
+
+So to initialize that, what I'll do is, instead of running the Git command manually, I'm going
+
+to give instructions to the Claude.
+
+So first, let me start a new session with the Claude followed by, I will give a prompt
+
+saying that, initialize the Git inside this repo.
+
+As soon as I press enter, the Claude Code will start working on it.
+
+After few seconds, it is asking me to execute a command, git init, which is going to initialize
+
+Git inside my project folder.
+
+As you can see, even if someone don't know to execute this command, they can give their
+
+instructions by using plain English and accordingly, the Claude Code is going to do its job.
+
+Let me press yes to proceed.
+
+After few seconds, I got an output that so-and-so bash command is executed successfully.
+
+And that's why this time a .git folder might have created inside our project.
+
+We can confirm that by going to the folder location where this project is present.
+
+This is my folder location, and there is a .git hidden folder created behind the scenes.
+
+So whenever you see this folder inside a project folder, then it's a confirmation to us that
+
+so-and-so project is being tracked by a versioning system like Git and GitHub.
+
+I can also confirm whether the Git is tracking this project or not by executing git status command.
+
+So to execute this command, I will enter into the bash mode by using ! mark followed by,
+
+I will execute the command git status.
+
+So if I execute this command, the Git, it is going to give me this kind of output like
+
+these are all the untracked files.
+
+Right now, these files are only present inside my local system, and I didn't commit them as well.
+
+So as a next step, I will try to commit them into a GitHub repository for this.
+
+I can try to execute the GitHub commands directly, or if I don't know the GitHub commands, I
+
+can give instructions, something like commit and push all the changes into a remote repo.
+
+So this remote repo is very important.
+
+Otherwise the commit will happen only into my local repository.
+
+So let me press enter, and this is going to take some time to get processed.
+
+So let's wait for this to complete.
+
+Behind the scenes, the Claude Code, it ran this command, git remote -v.
+
+For this command, no output came.
+
+That's why Claude Code concluded, no remote is configured.
+
+Please provide the remote repository URL so I can add it and push.
+
+For this, I can respond saying that I don't have any, please create one.
+
+Now Claude Code is trying to run this gh auth status to know my username.
+
+Let me approve this command.
+
+It detected that I logged in into my GitHub account by using the username eazybytes.
+
+And the account also is active.
+
+So now it is trying to create a remote repo by using this command.
+
+So gh is a GitHub CLI command.
+
+You need to make sure GitHub CLI is installed inside your local system.
+
+So this is the complete command.
+
+So let me approve this by pressing enter.
+
+It encountered some problem.
+
+So it figured out how to overcome that problem.
+
+Let me approve again.
+
+So this time, first, it committed all the changes into my local followed by, it is trying
+
+to create remote repo.
+
+If I approve this command, all my code will be pushed into a remote repo.
+
+So this is my remote repo URL.
+
+I can take this and I can try to access inside the browser.
+
+So under my ezbytes account, this repo is created.
+
+The project name itself as considered as repo name.
+
+Otherwise I should have given my own repo name as well to the Claude Code.
+
+Just one minute back, all these changes are committed.
+
+If I go to the settings, let's see what is the type of this repository.
+
+If I scroll down, scroll down, scroll down and at the danger zone, I'm able to see the
+
+visibility of my repository.
+
+So the repository is currently public.
+
+That means anyone should be able to access my repository.
+
+So please make sure your repository also public, otherwise whatever exercises that we are going
+
+to do in the coming lectures, it may not work and you may have to buy some premium plan
+
+on the GitHub to execute some GitHub actions or workflows.
+
+So once this branch is created, you can check all the code, whether it is pushed.
+
+Yes, all the code is pushed, but I don't see the PDF document.
+
+So these are documents that we have inside our source code.
+
+Let's ask the same question to the Claude Code.
+
+Why PDF file not pushed into GitHub repo?
+
+This is my question.
+
+Let's see if it is able to figure out the problem.
+
+So it is saying I missed it when staging the files.
+
+Let me add and push it now.
+
+Let me approve this time, even the PDF should have pushed into my remote repo.
+
+So here, if I refresh this page, I'm able to see a PDF document under the contributors.
+
+We have two users.
+
+One is my own username EazyBytes and the other one is ClaudeBot.
+
+So let me make sure there are no items missed by the Claude Code by running these bash command git status.
+
+So there is nothing to commit.
+
+Working tree is clean.
+
+Inside the next lecture, let's see some demo on how we can fix some defects by using Claude Code
+
+and GitHub from our local terminal.
+23. From Commit to Pull Request in One Command - commit & commit-push-pr
+As we discussed in the previous lecture,
+
+Claude can run the actual git and gh commands
+
+behind the scenes based upon the instructions that we give.
+
+These are the sample prompt messages
+
+that you can give to the Claude Code.
+
+For example, instead of running git status command,
+
+we can give a simple prompt saying that,
+
+show me a summary of all uncommitted changes.
+
+We can also instruct Claude Code to commit
+
+and push the changes with a descriptive message.
+
+With this command, Claude itself will figure out
+
+what should be the ideal git commit message
+
+and the same will be used and the code will be pushed.
+
+This way, there are unlimited possibilities
+
+on how you can use Claude Code inside your git operations.
+
+But before you try to use Claude Code
+
+for your git related operations,
+
+as a good practice, please always make sure
+
+that your CLAUDE.md file is updated
+
+with the clear instructions
+
+on how your GitHub related operations should be executed.
+
+For example, you can give instructions
+
+about your repository structure,
+
+what are the important folders, purpose of them,
+
+so that Claude will know where to look
+
+whenever you are asking some questions
+
+around the git operations.
+
+You can give some git conventions
+
+that Claude Code should follow
+
+when it is trying to create some feature branches
+
+or when it is trying to commit your changes.
+
+You can give some common commands
+
+like on how it can run tests, linters,
+
+or build scripts inside your project.
+
+You can give some coding standards that it has to follow
+
+while it is trying to make the code changes
+
+so that when Claude Code creates, commits, PRs,
+
+or reviews code, it reads this file
+
+and follows your team's convention automatically.
+
+It is like onboarding a new developer
+
+who reads the team handbook before writing any code.
+
+Let me update my CLAUDE.md file as well
+
+so that you will have some kind of reference
+
+on what kind of details we need to provide
+
+around git inside this file.
+
+So as of now, this CLAUDE.md file
+
+has instructions only around my application.
+
+So what I'll do is just above this architecture,
+
+I will define some git related instructions as well.
+
+I'm going to copy this content.
+
+You can find the same file inside my GitHub repo.
+
+So whatever code changes that we are going to discuss
+
+around the job portal UI,
+
+you can find under this remote GitHub repo.
+
+You need to look for the username eazybytes,
+
+and under that, you need to look for the repository name
+
+with the name job-portal-ui.
+
+Since this is a public repo,
+
+you should be able to access without any problem.
+
+If you try to understand what I have added,
+
+first, I have given instructions on the repository structure.
+
+This is my folder structure.
+
+I have given instructions under each folder
+
+what kind of content is present.
+
+Next, I'm giving instructions around where to look.
+
+For example, if the Claude Code is trying to add a new page,
+
+it has to go to this folder.
+
+If it is trying to register new route,
+
+it has to go to this file.
+
+After these instructions,
+
+I have given git conventions as well.
+
+While it is trying to create a branch,
+
+it has to follow these branch naming convention.
+
+If it is trying to create a branch for a enhancement,
+
+then it has to create a branch with the prefix as feature,
+
+and after this prefix,
+
+it has to provide the feature description as well.
+
+In case for the defects, the prefix has to be fix,
+
+whereas for the documentation updates,
+
+the prefix has to be docs.
+
+So always we are telling
+
+whenever it is trying to create a branch,
+
+branch off from main for all new work,
+
+keep branches short-lived,
+
+open a PR when ready,
+
+delete the branches after merging.
+
+Coming to the commit messages,
+
+these are the standards that I'm trying to provide.
+
+If it is related to the feature,
+
+the commit should have a prefix with the name feature,
+
+similarly fix, docs, chore, refactor, style, and so on.
+
+These are the instructions,
+
+use always present tense, lowercase,
+
+no period at the end,
+
+keep the subject line under 72 characters,
+
+add a body for non-obvious changes.
+
+Coming to the pull request,
+
+while it is trying to create them,
+
+it has to follow the standards.
+
+Next, these are the coding standards.
+
+After the coding standards,
+
+I have given some naming conventions
+
+and eslint standards as well.
+
+This should be a very good start for you to get started,
+
+but feel free to optimize this further
+
+based upon your project requirements.
+
+Now, as you can see,
+
+I have made a change inside this file.
+
+If I try to execute a command git status,
+
+you will see in the output,
+
+there is a file changed with the name CLAUDE.md.
+
+I can give a instruction here saying that,
+
+commit and push the changes with a descriptive message.
+
+But every time giving this kind of prompt message
+
+is a kind of inconvenience for me.
+
+That's why what I'll do is I look for any commands
+
+that I can invoke to trigger the commit process. So by default,
+
+we're not going to have any commands around commit
+
+or pushing the code,
+
+but what we can do is we can try to install a plugin.
+
+First, you need to execute a slash command
+
+with the name plugins,
+
+which is going to show you list of plugins
+
+that we can install.
+
+If I press enter,
+
+it is going to show me what are the plugins right now
+
+I have to install followed by in the next tab,
+
+I can see what are the plugins that are installed.
+
+Next, I have marketplaces
+
+from where we can install the plugins. So as of now,
+
+there is only a single marketplace
+
+with the name claude-plugins-official. So by default,
+
+we're always going to have this marketplace,
+
+but in case if you want to download a plugin
+
+from some other non-official marketplace,
+
+you can add the details of that marketplace
+
+by using this option.
+
+For now, I'll go with the official plugins only.
+
+Let me go to the discover.
+
+Here, I need to look for a plugin with the name
+
+commit-commands.
+
+So let me select these and install.
+
+So to install this,
+
+I just have to press enter
+
+and here it is going to ask me
+
+whether you want to install this plugin
+
+for user scope, project or local scope.
+
+Let me go with the project scope.
+
+After selecting this, if I press enter,
+
+the plugin will be installed.
+
+I can confirm whether the plugin is installed or not
+
+by going to the .claude folder.
+
+So right now a .claude folder is created.
+
+Under this folder, there is a settings.json. If I open this,
+
+you will see this commit-commands plugin
+
+from the claude-plugins-official marketplace is enabled.
+
+So that's why there is a true value here.
+
+So once this plugin is installed,
+
+you just have to execute this command, reload plugins,
+
+or you can also restart your Claude session.
+
+For now, I will try to execute this command,
+
+which is going to reload the plugins.
+
+Now I can invoke few of the custom commands
+
+that this plugin is exposing.
+
+To check what are those commands,
+
+first, I need to type commit-commands,
+
+which is the plugin name.
+
+Under this, as of now, the Claude team,
+
+they are providing only three different commands,
+
+commit, clean-gone, commit-push-pr.
+
+I'm assuming in the future versions,
+
+they're going to add more and more commands.
+
+So let's try to understand
+
+what is the purpose of these three commands.
+
+The first one, commit, by using these,
+
+we can create a git commit.
+
+Instead of telling the Claude Code every time
+
+by using a prompt, we can give this ready-made command.
+
+So when you are using this commit command,
+
+it is only going to commit the changes
+
+into your local repo.
+
+The changes will not be pushed into the remote repository.
+
+If you want the changes to be pushed
+
+into the remote repository as well,
+
+then you need to use commit-push-pr.
+
+This command, what it is going to do is,
+
+it will commit your changes
+
+by building a descriptive commit message,
+
+followed by it is going to push your changes
+
+into the GitHub repo.
+
+While it is pushing into the remote repo,
+
+it will not directly push into the main branch.
+
+Instead, it is going to open a pull request,
+
+which is the standard that every developer
+
+has to follow inside industry.
+
+We also have clean-gone command,
+
+which is going to clean up all git branches
+
+that marked as gone.
+
+When a branch will be marked as gone?
+
+When a given branch is deleted
+
+inside the remote repo as well.
+
+Under such scenarios,
+
+that branch will be marked as gone
+
+inside our local repo as well.
+
+So if you run this clean-gone command,
+
+all such branches will be deleted
+
+from your local repo as well.
+
+What I can do is,
+
+I will try to execute the command, commit-push-pr.
+
+When we invoke this command,
+
+a commit will happen,
+
+the changes will be pushed,
+
+and a PR request will be opened as well.
+
+Let me press enter.
+
+Claude Code will try to understand
+
+what are the changes right now that I have.
+
+So it identified,
+
+there are some changes inside my CLAUDE.md file.
+
+That's why it is trying to create a branch
+
+with the name docs/explain-claude-md.
+
+.
+
+If you see the branch naming convention,
+
+it is coming from our CLAUDE.md instructions.
+
+So let me give approval for this.
+
+Once the branch is created,
+
+and push the changes into that branch.
+
+the GitHub switched into the new branch
+
+Once the changes are pushed,
+
+it eventually raised a pull request as well.
+
+This is my pull request.
+
+Let me go to that remote repo.
+
+Here, if I try to refresh this page,
+
+this time you will see,
+
+I'm going to have a new branch created
+
+with the name docs/explain-claude-md.
+
+.
+
+Under this branch,
+
+all my changes might have pushed.
+
+So this is the change that right now committed,
+
+but I don't see .claude folder
+
+and settings.json pushed here.
+
+Let me ask Claude to push them as well.
+
+I'm giving a prompt here.
+
+Why you ignored .claude folder? Let's see.
+
+So Claude is asking for my approval.
+
+Let me approve this.
+
+This folder changes also pushed into the feature branch
+
+and will be included in the PR.
+
+Yeah, let me refresh this page.
+
+This time you will see there is a .claude folder
+
+along with the settings.json.
+
+Claude is also following my standards
+
+around the commit message.
+
+So for these, it has considered the prefix as chore.
+
+Next for the CLAUDE.md,
+
+it has considered the prefix as docs.
+
+Let me go to the pull request.
+
+Here I have a PR ready for my review.
+
+If I click on this,
+
+this is a PR request automatically created
+
+by my Claude Code.
+
+So this PR, I can send to my team lead
+
+or anyone who wants to review my work.
+
+In my case, I don't have any team lead.
+
+What I'll do is,
+
+I will review the changes that are done by the Claude Code.
+
+So under the settings.json, this is a change
+
+and inside the CLAUDE.md, these are the changes.
+
+Now what I can do,
+
+I can either click on this submit review
+
+by providing my comments
+
+or I can directly approve this pull request.
+
+Let me go back to pull request.
+
+And here, there is an option for me, merge pull request.
+
+So when merging, I am giving instruction
+
+to squash and merge.
+
+So let me select this second option
+
+and click on this button.
+
+So these are the commit messages,
+
+confirm squash and merge.
+
+And with this, now my changes will be merged
+
+into my main branch as well.
+
+So under the main branch, the .claude folder came
+
+and CLAUDE.md also updated just now.
+
+Now I have this leftover feature branch.
+
+What I can do is,
+
+I can ask Claude to remove the feature branch
+
+and switch back to the main.
+
+As of now, inside my local system,
+
+the git is pointing to this branch.
+
+So let me give instructions saying that,
+
+I'm done with the PR review
+
+and merge the changes into main.
+
+Go ahead and delete the branch
+
+docs/explain-claude-md,
+
+both in remote and local.
+
+So if I press enter, the branch will be deleted.
+
+Let me give approval for the bash commands to execute.
+
+I got a confirmation from Claude Code saying that,
+
+branch deleted from both local and remote.
+
+You are now on main with the latest merged changes.
+
+Inside remote repo as well here,
+
+if I try to refresh this page and look for the branches,
+
+I have only main branch.
+24. Bug Found? Let Claude Code Fix It - Issue to PR in Minutes
+Inside the previous lectures, we explored on how to leverage Claude Code for basic Git operations.
+
+But let's see how it is going to fit into the real software development workflow.
+
+Imagine you are a developer, you came to work in the morning and a new bug has been assigned
+
+to you in GitHub.
+
+Instead of manually investigating the codebase, can Claude Code act like your AI teammate and
+
+fix the issue from start to finish?
+
+Let's find out the same inside this lecture.
+
+Here is the application we are working on.
+
+At first glance, everything looks fine.
+
+But if I scroll down towards the end, inside the footer, we will notice a small usability issue.
+
+For example, if I hover on to this cookie policy, there is no tooltip or hover text
+
+is being displayed.
+
+In an ideal enterprise application, we should display some tooltip with explanation about
+
+our cookie policy so that the end user can decide whether to use our application based
+
+upon our cookie policy.
+
+Let's imagine a scenario that QA team identified this defect and raised an issue inside GitHub.
+
+The same is assigned on your name.
+
+For our testing purpose, I'll try to create the issue manually.
+
+So I have to go to this issue.
+
+Here I'm going to raise a new issue by providing title and description along with a defective screenshot.
+
+These are the details that I provided behind the scenes.
+
+As soon as a issue is created, we are going to get an issue number.
+
+So if I go to these issues, the number to this issue is 2.
+
+The same I'm going to assign to myself.
+
+Now let's try to take help from Claude Code to fix the issue related to cookie policy.
+
+First I'll make sure I'm on to the main branch.
+
+So if I execute git branch command, it is going to give me that there is only a single
+
+branch and my local workspace is pointing to the main branch itself.
+
+I'm also going to run git pull to make sure I have the latest changes inside my local workspace.
+
+As a very first step, I'm going to provide this prompt saying that read git issue number 2.
+
+If you want a fix with a tooltip, which is in sync with the website design style, investigate
+
+the code base and tell me the root cause, which file, which method and why it fails.
+
+Check whether the same pattern exists anywhere else.
+
+Do not edit any files yet.
+
+As a best practice, never ever ask Claude Code to directly fix a bug.
+
+So first we need to enter into the plan mode and make sure that Claude Code prepares a good plan.
+
+And once we are good with all the plan and the changes that it is proposing, then we
+
+can ask it to make the changes.
+
+I'm trying to enter the plan mode by pressing shift tab.
+
+If I submit this prompt, we know what is going to happen behind the scenes.
+
+Claude Code will try to read the issue details from the GitHub repo.
+
+Once it fetches the context details, it will explore my code base and propose me a plan.
+
+As you can see here, it is trying to execute this GitHub command, which is gh-issue.
+
+And behind the scenes, it also started a background agent to investigate the cookie policy tooltip issue.
+
+So once that background agent finishes its exploring and provide the results to the main
+
+agent, then the actual plan will be prepared.
+
+So let's wait for this background agent to finish its task.
+
+Meanwhile, if you want to work on any other task, you can happily continue on that.
+
+In my scenario, I'm going to wait for the output to come.
+
+Once the explore background agent provided the results, my main agent, it also started
+
+one more background agent for the planning.
+
+At the bottom, you can see there is a sub-agent running.
+
+After a few seconds, I got the response from Claude Code.
+
+Let me maximize this so that you can see it properly.
+
+So this is the plan that my Claude Code prepares.
+
+So it has all the details like what are the code changes that it is going to make, why it fails.
+
+It also observed the same pattern for other links like privacy policy, terms of service,
+
+contact us links.
+
+Inside our application, we have total four links.
+
+All these four links have the same issue.
+
+The same is identified by the Claude Code as well.
+
+That's why it is asking me whether the same fix needs to be done for all the remaining
+
+three places or it has to be done only for the cookie policy.
+
+For now, I'll go for only the cookie policy because I want to use other demos to fix the
+
+remaining links related issues.
+
+I'm selecting the second option.
+
+After that, it is again asking me a question.
+
+How do you want the fix?
+
+The very first option is tooltip only.
+
+To keep links as is, no href, just add the hover tooltip with explanatory text.
+
+The second option is also add real pages by using routing.
+
+With the second option, if the user clicks on the link, it will navigate to some other
+
+cookies related page where there will be details around the cookie policy.
+
+I don't want to have a separate page.
+
+That's why I will go with the very first option, which is tooltip only.
+
+Now based upon my answers, the plan is going to be prepared.
+
+In your scenario, you may get different response, different plan, different questions based
+
+upon your Claude Code behavior, because we know at the end of the day, LLM models, they
+
+are non-deterministic in nature.
+
+So that's why don't worry if you're seeing a different behavior, different questions.
+
+As long as the Claude Code is able to identify the problem and propose a solution, we should be good.
+
+Finally, after a few seconds, the plan is ready.
+
+In an ideal scenario, the developer has to review the plan along with the code changes
+
+that the Claude Code is proposing.
+
+If the developer has any feedback, he or she can work with the Claude Code to further tune the plan.
+
+And once the plan is good, the developer can start making the code changes by taking the
+
+help of Claude Code.
+
+So from the plan mode, right now, I will switch to auto mode and I'm going to give this prompt,
+
+which is the plan looks good to me.
+
+Now create a branch of the latest main and implement the fix following the conventions in CLAUDE.md.
+
+Do not start the application.
+
+Do not test the changes and do not hit any endpoint.
+
+I will validate manually in the browser.
+
+Do not commit, push or open a PR until I explicitly say so.
+
+So with this prompt, I'm clearly giving instructions.
+
+You go ahead and make the code changes.
+
+I will take care of the testing.
+
+If you're not giving these kinds of instructions, the Claude Code also will try to do the testing
+
+by itself by installing a lot of dependencies.
+
+I don't want that to happen for this small defect.
+
+I'm also giving instructions to the Claude Code.
+
+Don't try to commit or push or rise a PR directly.
+
+I'm going to do the testing manually.
+
+Once I feel the changes are good, then only I'm going to give instructions to the Claude Code.
+
+I recommend you also following the same in your software development workflows.
+
+Unless you satisfied with the fix, don't ever try to push the changes into the GitHub repo.
+
+Sometimes after the plan is completed, the Claude Code is going to ask a question whether
+
+you are good with the plan and can I go ahead and make the changes by using auto mode or edit mode.
+
+Don't try to go with that flow because you are not going to get a chance to provide this prompt.
+
+So I recommend you pressing escape there and giving this prompt specifically or in that
+
+question, you can also select an option where you can give your own prompt.
+
+Let me submit this prompt and let's see what magic Claude Code is going to do.
+
+Since we are inside the auto mode, most of the file edits and any commands execution
+
+should be taken care automatically.
+
+After a few minutes, the Claude Code made required code changes.
+
+I can look at the code changes by going into this source control window here, you'll be
+
+able to see a new branch is created with this name fix forward slash footer legal link tool tips.
+
+And this is the file where the changes are made by Claude Code.
+
+I can validate if everything looks good by looking at the differences between the previous
+
+version and the current version.
+
+The developer can also test the scenario inside the browser manually to make sure everything
+
+is looking good.
+
+We can confirm whether we are onto the new branch.
+
+If I execute a command, which is git branch, it is going to show me on which branch right
+
+now my workspace is pointing.
+
+So right now I'm into this branch with the cookie policy tooltip fix applied uncommitted.
+
+Inside the browser, I'm going to refresh this application followed by I will navigate to footer.
+
+Now if I hover onto this cookie policy, a good looking tooltip is being displayed.
+
+This time I'm going to give a prompt saying that the fix is validated.
+
+Commit with a conventional commit message, push the branch and open a PR.
+
+PR body should cover root cause, the fix and other standard details.
+
+Do not merge it directly into the main branch.
+
+For this prompt, the PR will be raised by the Claude Code.
+
+So let's wait for this to complete.
+
+First the new branch is pushed into the remote repo along with the code changes followed
+
+by it opened a brand new PR with the number 3.
+
+We can validate the same inside the GitHub repo as well.
+
+Here you will be able to see a new branch is introduced.
+
+If I go to the PRs, there is a PR raised by the Claude Code with all the summary and other details.
+
+So this PR I can assign to my team lead who can do the actual code review.
+
+If the lead feels that the fix is good along with the test results, the lead can merge
+
+the PR into the main branch.
+
+Let's imagine I'm the lead to myself.
+
+So that's why I'm going to assign this PR to myself, followed by towards the end, after
+
+reviewing all these PR details, I'm going to select an option squash and merge from this menu.
+
+With that, the PR changes will be merged into the main branch as well.
+
+So now my PR is closed.
+
+I can also confirm the same by going to the main branch inside the main branch.
+
+As you can see, just now there is a commit happened with these comments.
+
+If I open these here, I will be able to see the changes that are merged as part of the PR.
+
+Once the code changes are merged into the main branch, we can delete the other branch
+
+that is created as part of the defect to fix.
+
+So under this pull request, we are going to have an option to delete the new branch as well.
+
+I need to go to these closed.
+
+So when we close the PR automatically, the issue is also closed.
+
+If you go to the issues here, you will be able to see the issue is marked as closed.
+
+Let me go to the pull request and open the pull request related to the cookie policy
+
+here towards the bottom.
+
+We have an option of deleting the branch with this name.
+
+I'm going to click on the same now to the Claude Code.
+
+I'm going to give this prompt saying that the PR is merged and the remote branch was
+
+deleted on GitHub.
+
+Switch to main and pull the latest with the prune.
+
+Then delete the local branch.
+
+Show me the git branch hyphen a and git log hyphen 3 so I can confirm the state is clean.
+
+So to this prompt, what Claude Code is going to do is first it is going to delete the branch
+
+inside local as well, followed by it will pull all the latest changes into the main.
+
+Next it is going to point my workspace to the main branch to confirm whether all this
+
+happened or not.
+
+I asked the Claude Code to show me the output as well.
+
+As you can see for the git branch hyphen a command, this is the output that I got, which
+
+gave me confirmation that my local workspace is pointing to the main branch.
+
+And these are the three last git commits happened inside my main branch.
+
+The latest one is related to the cookie policy link.
+
+This gives a hundred percent confirmation to me that my local workspace is pointing
+
+to main with the latest changes.
+
+I can test the application one more time by refreshing the page and inside the footer,
+
+if I hover on to this cookie policy, I'm able to see the same behavior.
+
+Think about what just happened.
+
+We didn't ask Claude Code to simply generate a code snippet.
+
+It understood a GitHub issue, analyzed an unfamiliar codebase, proposed a solution,
+
+implemented the fix, created a feature branch, opened a pull request and helped us complete
+
+the entire development workflow.
+
+And this is just one example.
+
+The very same workflow can be used to implement the new features, review pull requests, write
+
+tests, refactoring existing code, or even automate repetitive development tasks.
+
+This is what makes Claude Code much more than a coding assistant.
+
+It's an AI teammate that integrates naturally into a modern software development lifecycle.
+
+Today this lecture, we saw a very basic demo of Claude Code, but in the coming lectures,
+
+I'm going to show you many other advanced demos as well, where you can fix that defect
+
+directly inside the remote GitHub repo by using Claude Bot.
+25. Git Worktrees Unlocked - Run Multiple Claude Code Sessions in Parallel
+Let's take an example where you logged in into your work on Monday.
+
+As soon as you logged in, you saw that your lead assigned you some 10 different defects
+
+or 10 different enhancement user stories.
+
+We know how our Mondays they are going to be.
+
+We're going to have enough backlog work, but still a lot of new work assigned to you.
+
+Let's try to understand if Claude Code can help us in this kind of scenarios.
+
+By taking the advantage of git worktrees concept, we can make Claude Code run parallelly
+
+in multiple sessions, focusing on multiple defects or multiple enhancements.
+
+If we go with the traditional approach, we have to run everything inside the same folder
+
+that can cause file conflicts, mixed changes, confusion between branches.
+
+That's where git worktrees, they're going to help us to avoid these kinds of problems.
+
+So what is a git worktree?
+
+A worktree creates a separate branch with a separate working folder from the same repository.
+
+Usually if you try to create a branch by using simple git concept, it is going to work inside
+
+the same working folder, whereas with the worktree, multiple working folders will be
+
+created with your code.
+
+Since you are having multiple working folders, you can have multiple Claude sessions that
+
+can work independently.
+
+So each worktree, it is going to have its own files, its own code, its own branch, shares
+
+the same git history and remote repo.
+
+To start a Claude session by using worktrees, you just have to use this CLI flag, --worktree
+
+and you can give a name to your branch.
+
+If you're not providing any name, a random branch name will be created and leveraged
+
+by the Claude Code.
+
+So when you run this command, a new folder is going to be created, a new branch is going
+
+to be created automatically and Claude Code starts inside that isolated workspace.
+
+So this way you can execute this command multiple times to start multiple parallel sessions.
+
+I can start one session focusing on a feature request around the caching.
+
+Similarly, I can start another session focusing on a bug fix around the performance.
+
+Each session runs independently, has its own working directory, uses its own branch.
+
+So you just have to understand what is happening in these multiple sessions.
+
+This way you can work parallelly at a time on multiple issues or on multiple enhancements.
+
+So where are these worktree folders that are going to be stored?
+
+When you try to start a Claude session by using Claude--worktree, the worktree folders, they're
+
+going to be created under the .claude folder.
+
+Under this .claude folder, there'll be worktrees and under these worktrees, we are going to
+
+have new folders with your branch name.
+
+You can also create worktrees during a Claude Code session as well.
+
+You just have to give instructions using plain English, like start a worktree, work in a
+
+worktree and with that Claude Code will try to create a separate git worktree and start
+
+working in that folder.
+
+Let's see the demo of these git worktrees by using Claude Code.
+
+Behind the scenes, what I have done is I have created two different new issues or two defects,
+
+just like how we fix the issue around this cookie policy.
+
+In the similar lines, I also want to fix the issue around these terms of service and privacy policy.
+
+As of now, when we hover on these text or on these links, nothing is being displayed
+
+to the end user.
+
+To fix these two issues, I have created two different issues, one focusing the privacy
+
+policy and the other one focusing on the terms of service.
+
+So this is the issue number five and this is the issue number four.
+
+From my terminal, what I'll do is, first I'll try to log out from the existing Claude session,
+
+followed by I'll try to start a new session by using Claude --worktree and the branch
+
+name that I'm going to give it as fix/terms-of-service-tooltip.
+
+Let me press enter.
+
+So this is one session.
+
+In the similar lines, I'm going to create one more session as well.
+
+But before that, let's validate if there is worktree created with this folder name.
+
+So under the .claude folder, there is a worktrees folder and these worktrees, I'm able to see
+
+a new folder and into this folder, all the existing code from the main branch is copied.
+
+Let me create a new terminal.
+
+Here I'm going to create a new Claude session by using worktree itself.
+
+This time I'll give the branch name as fix/privacy-policy-tooltip.
+
+With this, now I have two different sessions running in parallel.
+
+In the very first session, where I'm trying to fix the terms of service, I'll try to give
+
+the instructions to the Claude Code to work on this issue number four.
+
+So let me give the prompt as fix the issue.
+
+Similar prompt, I'm going to give inside another session.
+
+The prompt is fix the issue.
+
+I just have to keep jumping between these two terminals to understand what is happening.
+
+So here it is trying to understand what is the problem and it is trying to read the Footer.jsx
+
+and it is suggesting me a fix.
+
+Let me approve this and I'm going to approve all the edits inside this session.
+
+Now let me jump back to the other session.
+
+Here it's trying to read the issue details.
+
+Let me approve this by selecting the second option.
+
+Let's go to the other terminal.
+
+So here the changes are done inside my branch.
+
+Let's go to the other terminal.
+
+Here still the work is going on.
+
+Meanwhile, what we can do is for the issue number four, we can ask the Claude Code to
+
+raise the pull request.
+
+So I can say, I'm good with the fix, continue with the next steps.
+
+Let's go to the other session.
+
+Here it is trying to update the file.
+
+Let's wait for this to complete here also.
+
+The change is completed.
+
+I can say the fix looks good.
+
+Continue with the next steps.
+
+Usually in an ideal enterprise environment, the developer has to give this instruction
+
+only after testing the changes suggested by the Claude Code.
+
+So in my scenario, let's assume that I tested behind the scenes and everything is working fine.
+
+I'm requesting Claude Code to continue with the next step.
+
+What is the next step?
+
+It will be obviously raising the pull request.
+
+So I have to approve this.
+
+Let me go to the other session here.
+
+It is asking me for some approval.
+
+Let me approve it.
+
+So finally, a PR request is created for the issue number four.
+
+Let's see what is happening at the issue number five.
+
+For the issue number five, a pull request is created with the number six.
+
+Now I can go to my pull request.
+
+Here there are two different pull requests.
+
+Let me open one of them.
+
+Let's imagine my team lead received this pull request and my team lead also want to use
+
+Claude Code to review the pull request that I have raised.
+
+What my team lead can do is the lead can start a Claude Code session and review followed by
+
+approve the pull request.
+
+So let me ask the Claude Code to review the PR seven.
+
+Let's see what is going to happen right now.
+
+The PR is being reviewed by the Claude Code.
+
+It gave some judgment saying that ready to merge the fix is minimal, correct, consistent
+
+with the established pattern.
+
+So by looking at this, the team lead also is going to get some confidence.
+
+Now let's assume that team lead is merging, approving the pull request.
+
+So this will go into my main branch and with that, the issue will automatically get closed.
+
+Let's go to the other pull request inside this PR also, the team lead can review the
+
+changes and approve the pull request.
+
+Once all the pull requests are approved and code changes are moved to the main branch,
+
+the developer can log out from the worktree sessions.
+
+So here I can simply type exit command while exiting from the worktree sessions.
+
+The developer is going to get this option, keep worktree or remove worktree.
+
+Usually remove worktree is the better option because all changes and commits will be lost
+
+and the worktree folders also will get removed.
+
+Let me go with the second option.
+
+I'll go to the other session and here also I'm going to run the exit command.
+
+Let me select remove worktree option.
+
+So once the two sessions are closed under the worktrees, you can see there are no directories
+
+corresponding to the worktree branches that are created previously, but inside the remote
+
+repo, I'm still seeing these worktrees.
+
+So as of today, we have to manually delete these worktrees, but I think it will be a
+
+good enhancement to the Claude Code team to automatically delete the remote worktree
+
+branches as well.
+
+I can give instruction to Claude Code saying that remove all worktree branches in remote as well.
+
+So this is going to take care of deleting all the worktree branches.
+
+Let's wait for this to complete.
+
+So it identified two remote worktree branches.
+
+So it is asking for my approval. I will say yes.
+
+Let me approve this request.
+
+After a few seconds, both remote branches also deleted.
+
+We can confirm the same by refreshing this page.
+
+As of now, I have only one main branch.
+
+Now to validate if everything is working, what I'll do is first, I'll try to execute
+
+git pull command to fetch all the changes from main branch into my local repo, followed
+
+by inside my application, I'll try to refresh this page and inside the footer, this time
+
+if I hold on to the privacy policy and terms of service, I'm able to see some text, which
+
+helps the end user to understand more details about the respective sections.
+
+I hope you're clear on how to leverage git worktrees with the Claude Code to make your
+
+life easy, especially on Mondays to avoid those Monday blues.
+
+You can use Claude Code with worktrees to improve your productivity and save yourself
+
+from backlog work.
+26. Setting Up the @claude Bot - GitHub Actions Integration Made Easy
+So far, we have seen the demos of integration between Claude Code and gate from our local system.
+
+That means whatever interactions or the demos that we saw, all those happen from our local system.
+
+A developer has to start a Claude session and they have to understand the issue and they have to give
+
+a prompt and accordingly Claude Code is going to work.
+
+But there is a better and powerful option as well available.
+
+We can make Claude Code to stay right inside our GitHub remote repository as a bot.
+
+And that is going to open up a lot many options.
+
+When a Claude bot is running inside our remote GitHub repository, it can answer questions about our
+
+code, architecture and design decisions directly inside the GitHub itself.
+
+It can work with GitHub issues, read them, implement solutions and create PRs directly inside the GitHub repository.
+
+That means we can consider this Claude bot as one of the developer who is working directly inside our
+
+remote repository so that we can avoid a burden of assigning a issue to that developer.
+
+The Claude itself can work automatically on the issues that are created and it can automatically raise a PR request.
+
+And once the PR request is reviewed and approved, the code changes will be merged directly into the main.
+
+Anyone can bring this Claude bot into an action directly from the remote GitHub repository.
+
+For example, let's imagine there is a scrum master or there is a product owner who is trying to look
+
+at the GitHub issue.
+
+From within the GitHub issue itself, the product owner or scrum master, they can mention at Claude
+
+inside the comments and give instructions like,
+
+explain me this issue, what is the severity of this issue?
+
+How many hours it's going to take to fix this issue?
+
+Or they can directly ask the Claude to fix the issue.
+
+So when this Claude bot is installed inside a remote repository, any person, regardless of their
+
+technical knowledge, they can make Claude Code to work on the issues or on the enhancements.
+
+So this is the process that someone has to follow to make this Claude bot work on a specific issue or on a PR.
+
+So someone tags at Claude in a pull request or inside a issue as a comment.
+
+For example, Claude review this PR or Claude fix this bug.
+
+And with that, as soon as someone mentioned this at Claude, GitHub actions is going to wakes up
+
+because there'll be a workflow file detects the mention and starts a GitHub action job.
+
+Once the action started the Claude Code, it is going to read the entire code base CLAUDE.md file.
+
+It will read any comments present inside the PR or inside the issue.
+
+Once it gathers all the required context, the Claude will start working on the issue.
+
+It might review the code or leave comments or implement a fix and push comments or create a new PR
+
+based upon the instructions that we give.
+
+So whatever work that is being happening, it is going to directly appear on the GitHub.
+
+We'll be able to see Claude's response as a comment, a code review or a new PR.
+
+So it is going to behave like any other team member.
+
+When we see this inside action, everything is going to be super clear for you.
+
+So to integrate these Claude bot into our GitHub actions, we need to follow a setup.
+
+The first one is from our local Claude session.
+
+We need to invoke these command install GitHub app.
+
+This command, it is going to show you some prompts.
+
+It is going to ask you to install the Claude GitHub app inside your repository.
+
+Once that installation is completed, it is going to create a PR with the workflow file.
+
+So these workflow files are nothing but GitHub actions files.
+
+We can merge these workflow files into the main branch.
+
+And since these workflow files are going to leverage Claude Code, we need to make sure that there is
+
+a Anthropic API key is configured as a GitHub secret.
+
+Once a PR is merged into the main branch, we can go to any of the issue or any of the pull request
+
+and try to tag Claude by using add to Claude.
+
+Once the tagging of the Claude bot is completed, we will be able to see Claude Code in action.
+
+Let's try to complete these installations so that from the next lecture, we can see these Claude bot
+
+in action right inside our GitHub remote repository.
+
+From my Claude Code session, I'm going to invoke the command install GitHub hyphen app.
+
+So this is going to set up Claude GitHub actions for a repository.
+
+Let me press enter here.
+
+Claude Code is going to give me an option whether we want to use the current repository or some other repository.
+
+I want to go with the current repository.
+
+As soon as I press enter, a browser session is going to open.
+
+So please make sure inside this browser that you are already logged in into your GitHub account.
+
+So here it is asking me to install these Claude GitHub app.
+
+Let me install this.
+
+While installation, I have an option to install this app inside all the repositories of my GitHub
+
+account are only selected repositories.
+
+I'll go with the select repositories only.
+
+The repository name is jobportal-ui.
+
+Next, let me click on this install and authorize.
+
+Once the app is installed inside our GitHub repo, we are going to be redirected to the Claude AI settings page.
+
+We can close this window and go back to our terminal.
+
+Inside the terminal, it is saying once we install the app inside the repository, we need to press enter.
+
+So let me press enter.
+
+Now we need to make sure to select a Git workflows to install.
+
+So this is going to create a workflow file in our repository for each one we select.
+
+As of today, by default, Claude Code is providing these two workflow files.
+
+The first one is when someone tag at Claude inside issues and PR comments.
+
+So the workflow is going to be triggered.
+
+The second one is going to be invoked when someone rises a new pull request.
+
+As soon as the new PR is created, the automated code review is going to be happen based upon the
+
+workflow instructions present inside this file.
+
+So by default, both of them, they are going to be selected.
+
+You just have to press enter to confirm.
+
+Next Claude Code, it is going to give you an option on how we want to integrate the GitHub with our Claude Code.
+
+Whether we want to create a long-lived token with our Claude subscription or a new API key.
+
+For now, I'll go with the very first option and that is going to take me back to the browser.
+
+And here, once I logged into my Claude account, I need to authorize for a new access token to get created.
+
+I can close this window.
+
+Once a token is created, the Claude Code terminal session, it is going to open the browser inside this browser.
+
+As you can see, it is trying to create a new pull request.
+
+As part of this new pull request, it is trying to create a new branch.
+
+And under this branch, it has added the workflow files that are required to integrate Claude bot into
+
+our GitHub repository.
+
+Let me click on this create pull request.
+
+Once the pull request is created, we can see what are the files that are created by the Claude Code.
+
+So these are the two workflow files that are created and these will be created under the .github workflows folder.
+
+So here the next steps are also listed.
+
+A pre-filled PR page has been created.
+
+Install the Claude Code GitHub if you have not already.
+
+Merge the PR to enable Claude PR assistance.
+
+I can merge these into my main branch.
+
+Let me go to conversation and here I have an option to squash and merge.
+
+As soon as the merge is completed, I should be able to see the two files inside my main branch as well.
+
+So let me go to the main branch.
+
+Yes, I'm inside the main branch.
+
+I'm going to click on these GitHub workflows.
+
+So these are the two GitHub actions workflow files that are created by the Claude Code.
+
+Let's try to understand what are these files and how we can test them from the next lecture.
+
+I hope you are clear with the setup.
+
+If you are facing some issues, please refer to the official documentation of Claude Code.
+
+
+
+27. Two Workflow Files That Power @claude - A Line-by-Line Breakdown
+Let me pull these latest code changes into my local repo.
+
+So here I will simply run git pull command,
+
+which will pull the changes into my system.
+
+So here I got a .github folder under this, I have two different files.
+
+Let's try to review them and try to understand what are those. First,
+
+I'm going to open claude.yml.
+
+Let's try to understand this in detail. Inside GitHub,
+
+there is a concept called GitHub actions. By using those GitHub actions,
+
+any action that we are doing inside the GitHub repo,
+
+it can be pushing the code changes or creating an issue or creating a
+
+PR request. Regardless of whatever action that we create,
+
+we can define what should happen based upon that act.
+
+Those action definitions we are going to define inside the workflow files.
+
+One such workflow file is this claude.yml.
+
+So it is a standard to maintain all these workflow files under
+
+this .github workflow folder.
+
+So let's try to understand what do we have inside this workflow file. First,
+
+there is a name has been given to this. The name is Claude Code.
+
+We can have any name. After the name, by using this on,
+
+they're trying to mention what the actions that should
+
+trigger these workflow. There are multiple conditions defined.
+
+So the first condition says whenever someone commented in an issue,
+
+so the type is mentioned as created.
+
+Similarly, if someone commented inside a PR request,
+
+these first two are related to the comments.
+
+Whereas the third one is related to that issue.
+
+If an issue is opened or assigned,
+
+or if a pull request review is submitted.
+
+So in all these conditions, these jobs, they're going to be executed.
+
+The first job name is Claude. The job name can be anything,
+
+but here they have considered Claude. So under this job,
+
+they are doing some checks.
+
+These are all the checks that they're doing by using the OR condition.
+
+If github.even.name is equal to issue comment.
+
+That means if someone commented in an issue and that
+
+comment contains at Claude.
+
+So whatever comment that someone commented inside that body,
+
+if there is a text matching with @Claude,
+
+then these job is going to match. Similarly,
+
+they are trying to check pull request to review comment.
+
+If it contains @Claude and inside the pull request to review as well,
+
+if it contains @Claude and while creating the issue,
+
+if the issue body or issue title, if it contains @Claude,
+
+in all these scenarios,
+
+the job is going to be executed in an Linux virtual machine.
+
+So whatever jobs that are going to be triggered based upon the workflow
+
+definition that we have defined,
+
+all those jobs will be executed inside a Linux virtual machine.
+
+So these are the concepts related to GitHub actions,
+
+but I'm trying to share as much as I can with the limited time that I have to
+
+test these GitHub actions.
+
+Please make sure your repository is public because on a public repo,
+
+we should be able to execute GitHub actions without any premium plan.
+
+But if it is a private repo,
+
+obviously you have to buy a premium plan from the GitHub, not from the Claude.
+
+These are all the concepts of GitHub to avoid all those unnecessary payments.
+
+You can simply make your repo as public repo.
+
+So when the job is running inside and Linux virtual machine,
+
+we're trying to provide these permissions. So what are those permissions?
+
+It can read the content of the GitHub repo.
+
+It can read the pull request. It can read the issue details.
+
+It can read and write the ID token.
+
+So whatever job that right now is going to execute inside a Linux virtual
+
+machine, it is going to leverage Claude Code as well. To trigger the Claude Code,
+
+obviously we need some token that is issued by the Claude Code.
+
+The same we are going to feed into this workflow.
+
+So for the token to work properly, we need to provide these right permissions.
+
+And for the actions, I'm providing the permission as read.
+
+So this is required for Claude to read CI results on the PRs.
+
+So under the job, we have various steps.
+
+The very first step is inside the virtual machine.
+
+This repository will be checked out by using these GitHub actions with a
+
+fetch depth as one. With the fetch depth one,
+
+only the latest commit will be fetched.
+
+Next after the checkout of the repository is completed,
+
+the next step is to run the Claude Code.
+
+This is the ID and it is going to use this GitHub action.
+
+So this GitHub action is developed by Anthropic.
+
+So previously, if you see for these actions is present,
+
+this is developed by GitHub team itself. This one, which I have highlighted,
+
+it is developed and maintained by the Anthropic team.
+
+And this is the action name. When this action is being executed,
+
+we want to pass the token that is issued by the Claude Code.
+
+When we install the Claude app inside our GitHub repo,
+
+it might have set up a token as well. We can confirm the same.
+
+If you go to the settings under these settings, if you scroll down,
+
+there is a secrets and variables. If you can open these,
+
+there is actions under these actions,
+
+you'll be able to see there is a token created with the name
+
+CLAUDE_CODE_OAUTH_TOKEN.
+
+The same OAUTH token we want to use inside our GitHub action flow.
+
+So how to feed that? By using this with,
+
+we need to mention this key and whatever value that we have defined
+
+inside the secret, we are trying to read that by using this syntax.
+
+So inside the secrets,
+
+there is a secret with this key and whatever value that it holds,
+
+we are trying to pass that to this key.
+
+When this action executed behind the scenes,
+
+it is going to leverage this oauth token so that it can read and pass on the
+
+same to the Claude Code whenever it is starting a Claude Code session.
+
+So to this Claude Code,
+
+we are providing some additional permissions like actions read.
+
+So during these step two, which is the run Claude Code,
+
+a new Claude Code session will be started based upon the oauth token that we are passing.
+
+And whatever question asked by the user inside the GitHub repo
+
+issues or inside the comments by tagging @Claude,
+
+the same question will be forwarded to these Claude session that is going to be
+
+created at this step. In case, if you want to make your prompt more customized,
+
+you can uncomment these prompt just under these Claude Code oauth token.
+
+We can invoke prompt and to this prompt,
+
+we can send whatever prompt that we want to send.
+
+So here they have given some example as well.
+
+So what is the prompt that they're trying to send?
+
+Update the pull request describing to include a summary of changes,
+
+this kind of custom prompt we can send.
+
+We're going to see the demo of custom prompt in the coming lectures.
+
+But now I'm fine sending whatever prompt that the end users send directly to
+
+the Claude Code session. So this is fine. This should work,
+
+but based upon the questions that the user asks,
+
+sometimes the Claude Code may want to comment directly inside the
+
+issue or inside the PR request to give such rights.
+
+What I'm going to do is against to these pull request and issues,
+
+I'm going to elevate the permissions instead of read.
+
+I'm going to mention right so that Claude can give responses
+
+directly inside the pull request and issues by providing its own comments.
+
+So please make sure you're also doing this so that you can also see all the
+
+demos that I'm going to show you in a few minutes.
+
+So these are very first file.
+
+The purpose of these Claude.yaml workflow is it is going to be triggered.
+
+If someone mentioned @Claude in any of these places and accordingly,
+
+it is going to start a new Claude Code session based upon the Oauth token and
+
+based upon the prompt that we provide. Once the job is completed,
+
+the Claude Code can respond saying that I have done so-and-so now let's see
+
+what is the purpose of the second workflow file.
+
+We have a file with the name claude-code-review.yaml.
+
+So this file is again, a workflow file.
+
+The name is Claude Code review and this workflow will be
+
+triggered whenever someone creates a pull request.
+
+So whenever someone either creates or synchronize or marks a PR
+
+request with ready for review or reopened a PR request in all those
+
+scenarios, this workflow is going to be triggered.
+
+And this workflow, we have this job with the name claude-review.
+
+And this is also going to run inside a Linux virtual machine.
+
+Inside this job, we have these steps.
+
+First, it is trying to check out the entire repository code followed by it
+
+is going to run the second step.
+
+As part of the second step, we are using the Anthropic provided Claude Code action.
+
+And to these, we are passing the oauth token along with the oauth token.
+
+This time we're also passing the plugin marketplace URL.
+
+And from these marketplace URL, we are telling to install a specific
+
+plugin with the name code-review.
+
+Once this plugin is installed inside the Claude Code session,
+
+I'm trying to trigger a prompt.
+
+What is that prompt?
+
+From the prompt, I'm triggering a slash command with the name code-review.
+
+This slash command is available from the plugin that we just now installed.
+
+To this slash command, I'm also passing what is the GitHub repository URL.
+
+What is a pull request number.
+
+And based upon these prompt, my Claude know what it has to do.
+
+So basically what it is going to do is it is going to follow the instructions
+
+that they have mentioned against to this command code-review.
+
+If you go to these URL, this is the place where all the plugins are maintained.
+
+Let's go to the plugins and this plugins, we are trying to install code-review.
+
+Inside this plugins folder, we need to go to the commands.
+
+And this is the command that is going to be triggered from our prompt.
+
+If you open these empty file here, they have given instructions on how the
+
+Claude it has to react when someone triggered the slash command.
+
+So these are the instructions provide a code-review for the given pull request.
+
+You are allowed to use all these tools and it has to follow all these steps.
+
+First, it has to launch a haiku agent to check if any of the following are true.
+
+The pull request is closed.
+
+The pull request is a draft.
+
+The pull request does not need code review.
+
+If any condition is true, stop and do not proceed.
+
+Otherwise it can launch a haiku agent to run a list of file paths, not their
+
+contents for all relevant CLAUDE.md files, including the root CLAUDE.md file or any
+
+CLAUDE.md file in directories containing files modified by the pull request.
+
+Once the CLAUDE.md files are pulled, it is asking to launch a sonnet agent to
+
+review the pull request and return a summary of the changes.
+
+As part of the fourth step, it is telling Claude to launch four agents in parallel
+
+to independently review the changes.
+
+Each agent should return the list of issues.
+
+So these are the agents and their job.
+
+Please pause this video and try to understand what instructions that
+
+they have given inside these md files.
+
+So based upon these instructions, when we are invoking these slash
+
+command from our workflow, the Claude Code is going to do its job and provide
+
+the response back here also.
+
+We need to make some changes to make it work end to end.
+
+When I'm exploring this workflow, there are some issues identified due to which
+
+the PR review is happening properly, but the Claude Code, it is not able to
+
+communicate its findings back inside the PR as a comment to fix all these issues.
+
+What we have to do is we have to add a few more changes here, just like how
+
+we are passing Claude Code oauth token.
+
+Similarly, we need to pass two other values.
+
+The first one is GitHub token.
+
+Whenever a GitHub action is being executed behind the scenes, the GitHub is going to
+
+create a token specific to that workflow.
+
+The same token I'm trying to read and feed to these variable GitHub underscore token.
+
+The purpose on why we are trying to pass the GitHub token to the Claude Code is
+
+unless we pass this GitHub token, the Claude Code cannot communicate
+
+it progress back to the GitHub.
+
+So that's why we need to pass this token and we need to mention track progress as
+
+true so that the progress can be communicated by the Claude Code to us.
+
+When we see the demo, you're going to get a clarity on how this progress is
+
+going to be communicated back to us.
+
+Next, we should also update the pull request permissions to write.
+
+Let me update the same two issues as well, because once the PR review is
+
+completed, we want the Claude Code to communicate back what are its findings
+
+and how it is going to communicate by putting its comments inside the
+
+pull request or inside the issues.
+
+So that's why I need to elevate these permissions.
+
+So these are the only changes that we have to do inside this file.
+
+Please make sure you're also doing these changes.
+
+Otherwise you're not going to get the expected output.
+
+You can also enhance further these workflows.
+
+For example, as of now, this workflow is going to be triggered as soon as a pull
+
+request is created or synchronized or reopened or ready for review.
+
+You can add a few more conditions as well, saying that if the pull request
+
+is raised only for the file paths present inside these directories, you
+
+can also add more conditions.
+
+Like if the pull request is raised by external contributor or a new
+
+developer or first time contributor, you have complete flexibility on
+
+when these jobs should be triggered.
+
+So all these are GitHub actions concept.
+
+If something is not clear, don't worry.
+
+But the important piece that you need to understand is when the job is started
+
+and the steps are being executed inside a Linux virtual machine.
+
+So this is the step where Claude is going to come into picture.
+
+Once the code is checkout, we are trying to start a Claude Code session to
+
+understand our code and respond based upon the prompt that we have.
+
+So here, if you see, we are trying to send a prompt by invoking the prompt,
+
+but in the other workflow, we're not sending any prompt manually.
+
+So whatever user passes as a comment, the same will be directly
+
+feed as a prompt inside this workflow.
+
+I hope you are clear with the code changes inside these two files.
+
+As a next step, what I have to do, I have to push the changes that I have
+
+done so far inside my local system into the remote main branch.
+
+So let me do that very quickly.
+
+I'm not going to take any help from the Claude.
+
+I will straight away run the commands like git status.
+
+So these are the two files that are changed inside my system.
+
+Let me execute git add . to stash all these files.
+
+Followed by, I'm going to execute git commit-m under the commit message,
+
+I will mention chore Claude workflow updates.
+
+Let me execute this command followed by I'm going to execute git push command.
+
+So this is going to push the changes directly into my main branch.
+
+In case if you're not familiar with these commands, you can take help
+
+from Claude Code as well to push the changes into the main.
+
+I can validate if the main has these latest changes.
+
+Yes, the changes are committed just now into this folder.
+
+Let's see this workflow in action inside the next lecture.
+
+28. Tag It, Fix It, Review It - @claude Bot Demo on a Real Repo
+I'm super excited to show you this demo.
+
+This time, I'll try to consider one more defect that I have inside my footer.
+
+So far we have fixed the footer hover issue for privacy policy, terms of service and cookie policy.
+
+In the similar way, I want to fix the issue for the contact us as well.
+
+When users click on this link, they will be navigated into this page, but I want to display
+
+that help text as soon as they hover onto these contact us.
+
+So that's the defect.
+
+Let me go to the GitHub repo and I'll go to the issues and click on this new issue.
+
+Let me fill the title and description.
+
+This is my title and description and I'm also attaching a image inside the footer when the
+
+user hovers on contact us, no text being displayed.
+
+User click on this link to navigate to the contact page where a message can be sent to
+
+the admin about the problem they are facing.
+
+So we need to display some help text around this when user hover.
+
+This is the description that I'm trying to provide.
+
+As soon as I click on this create, an issue is going to be created. We know that.
+
+But for the Claude Code to act on this issue, we need to tag the Claude bot by using @claude
+
+I can mention @claude directly inside the title or inside the description, which
+
+will automatically make Claude to work on this defect.
+
+But in a typical enterprise application, how it is going to work is someone from QA team,
+
+they're going to create the issue or the defect.
+
+And some other developer or product owner or scrum master, what they can do is, inside
+
+the comments of the issue, they can type @claude followed by hyphen Fix this.
+
+So whatever I'm providing as a comment here, this will be provided as a prompt to the workflow
+
+that we have developed.
+
+So let me comment as soon as I commented, since I tagged the Claude bot first, it is
+
+going to react with this emoji.
+
+That means it saw this comment and it is trying to react based upon the workflow that we have defined.
+
+So after a few seconds, you'll be able to see Claude Code is sending a progress to us.
+
+Claude Code is working.
+
+I will analyze these and get back to you.
+
+So this is a progress.
+
+As you can see, the Claude Code is trying to communicate the progress back to us.
+
+As and when it is making some progress, it is updating these details.
+
+All these magic is happening based upon the changes that we have defined inside the workflow.
+
+If you go to the main branch under these workflows, we have claude.yaml.
+
+So this workflow, it detected @claude inside the issue comment.
+
+Since these condition matches, all these steps are being executed.
+
+So first, the entire code is going to be checked out, followed by the Claude Code.
+
+It is going to start a new session and process the prompt that I have provided.
+
+Let's go back to our issue.
+
+So after a few seconds, I'm able to see all the steps are completed and it created a branch
+
+with these naming convention.
+
+This time, if you see it is not following my naming conventions that I have defined
+
+inside the CLAUDE.md file, because I didn't mention anything around the CLAUDE.md file.
+
+That's why it didn't put much efforts in understanding my CLAUDE.md file and following the naming conventions.
+
+So if you want the naming conventions to be followed inside the comment, you can mention
+
+something like, please follow the guidelines mentioned inside the CLAUDE.md file.
+
+But we should be fine with these branch names.
+
+This is the branch name.
+
+And if I go to these branch, I should be able to see the changes that are committed.
+
+So just now there is a commit happen.
+
+If I click on these commits, I'll be able to see there is a commit done by the GitHub actions bot.
+
+If I click on this link, I'll be able to see what are the file changes that are done
+
+by the Claude bot.
+
+So in an ideal setup, what the developer they have to do is, they have to pull these branch
+
+into their local system, or they can deploy the code present inside these branch into
+
+a development environment.
+
+And once they feel that fix is correct, they need to click on this create PR.
+
+So as soon as I click on this link, a PR is going to be created.
+
+But when the PR is created, we have another workflow which will get triggered automatically.
+
+What is that workflow?
+
+It is the claude-code-review.yml.
+
+So as soon as a pull request is opened, these jobs are going to be executed.
+
+And based upon these jobs, the pull request will be automatically reviewed by the Claude Code.
+
+Let's click on this create PR.
+
+So this is the title, this is the description.
+
+If I click on this create pull request, automatically the Claude Code will start working on the review
+
+of this PR request.
+
+And whatever review findings that Claude Code is going to share as a comment inside this
+
+PR request, they're going to develop the team leads and the senior developers to take the
+
+decision in a very quick time.
+
+They can do their own review.
+
+Apart from that, right now they have some comments from Claude Code.
+
+So Claude Code also can do some good job in finding any of the issues.
+
+So now Claude Code started working on the progress is being communicated back to us.
+
+First it gathered context and read the changed files.
+
+Next it is going to review the changes.
+
+After review, it is going to post the review feedback.
+
+So we need to wait for a few seconds here.
+
+So after a few seconds, the comments are posted.
+
+So these are code review comments from the Claude Code.
+
+The change correctly adds a missing tooltip to the contact as link, achieving full consistency
+
+across all footer policy slash contact links.
+
+So this is the source code added.
+
+These are the positive observations.
+
+These are the minor pre-existing issue not introduced by this PR.
+
+It is also providing a link to fix this existing issue.
+
+Overall, it gave a judgment saying that the PR change itself is clean and correct, ready to merge
+
+So as a team lead, I can read these to understand what is the feedback from Claude Code, and
+
+I can do my own review.
+
+And at last, if I'm fine with the PR request, I can click on this crash and merge, which
+
+will merge the changes into the main branch.
+
+Once the changes are merged into main branch to test in my local, if the fix is correct
+
+or not, what I have to do, I just have to run git pull command to pull the changes from
+
+remote to local.
+
+Let me go to the browser, inside the browser, I'm going to refresh this page.
+
+And in the footer, if I hover on to this contact as a tooltip is being displayed.
+
+So the tooltip is have a question and need assistance, reach out to our support team
+
+through the contact page.
+
+You can send us a message about any issue you are facing and we'll get back to you
+
+as soon as possible.
+
+This is perfect, right?
+
+Are you seeing the power of Claude Code this way, regardless of how many PR requests are
+
+being raised or how many issues are being raised inside your GitHub repository.
+
+You can make Claude Code to work continuously 24 by seven.
+
+So these are typical enterprise setup on how they leverage Claude Code.
+
+Not always developers are going to use inside their local system.
+
+They can integrate with their enterprise tools like GitHub, Slack, Zera, based upon their
+
+project requirements.
+
+Before I try to close this lecture, let me explain you on how we can pass the prompt.
+
+So as of now, inside the claude-code-review.yml, by using these prompt field, we are trying
+
+to invoke these code review slash command, but sometimes we may want to provide our own custom prompt.
+
+In those kinds of scenarios, you don't have to provide these plugin marketplace and plugins.
+
+You can remove them and inside the prompt, instead of using these code review, you can
+
+mention something like this.
+
+So under the prompt, you can mention what is your repo, what is the PR number, and
+
+you can give your own instructions saying that please review this pull request and provide
+
+feedback on code quality, potential bugs, performance consideration, security concerns, test coverage.
+
+And here I have given clear instructions to use the repositories CLAUDE.md for guidance
+
+on style and conventions, be constructive and helpful in your feedback.
+
+And use gh pr comment with your bash tool to leave your review as a comment on the PR.
+
+So this is how I can send my own prompt as well.
+
+I will check in these into the GitHub repo in a commented form so that you can have this as a reference.
+
+But before that, let me bring back the previous changes.
+
+I'll keep these prompt as it is, but before this prompt, I will mention the other prompt
+
+and this entire prompt.
+
+I'm going to comment it by typing hash.
+
+I need to mention this hash in all the places.
+
+I'm going to do that and check in this file for your reference.
+
+Just like how we are passing our own custom prompt inside the GitHub workflow.
+
+Very similarly, wherever required, we can use the headless mode of the Claude Code, especially
+
+inside the CI/CD pipelines and inside the scripts as well.
+
+We already discussed about this headless mode long back.
+
+I'll give example here.
+
+After the Claude, if you mention hyphen p along with your prompt, that is called headless mode.
+
+This kind of headless mode you can use inside your CI/CD pipelines.
+
+If you are a DevOps person who knows the advanced concepts on how to set up CI/CD pipelines and
+
+writing GitHub action workflows, feel free to leverage these headless mode.
+
+I'm not showing you any demo around this headless mode because the way it works is very similar
+
+to whatever demos that we saw previously.
+
+The only change will be on how we are invoking the Claude session.
+
+So with the hyphen p flag, we are telling to the Claude Code to start the session using
+
+headless mode and exit from the session as soon as the prompt is processed.
+
+29. The Status Line - Turn Your Terminal Into a Claude Code Dashboard
+Many times, when we are deep in a Claude Code session, multiple questions will be running
+
+behind the scenes.
+
+The questions are like how much context I have used in my session so far?
+
+How much has this session cost so far?
+
+What branch I am right now working on?
+
+Every time you want an answer for this kind of questions, you're going to break the flow
+
+by typing a command, reading the output and get back to the work inside Claude Code.
+
+To overcome this kind of anxiety that we are going to have while we are working with
+
+the Claude Code, we can build a customizable status line.
+
+Using status line inside Claude Code, we can see the important information that we want
+
+to know always at the bottom of the Claude Code session.
+
+In simple words, status line is a persistent strip at the bottom of the Claude Code that
+
+shows whatever you want always visible without lifting a finger.
+
+We can think of it like the dashboard in our car.
+
+We are not going to ask every time, how fast am I going?
+
+We just glance down, all the details like speed, fuel, RPM, all three will be visible to us.
+
+The same applies for the status line as well.
+
+We decide what shows up there and Claude Code just runs our script and prints whatever we tell.
+
+We can create this status line by using two different approaches.
+
+The very first one is by using the status line slash command.
+
+When we are using this approach, we don't have to write the script manually.
+
+Instead, we can request the Claude Code to write the status line script.
+
+For example here, after mentioning the slash command, I'm giving a prompt saying that show
+
+me model name and context percentage with a progress bar inside my status line.
+
+So based upon these prompts, behind the scenes, the Claude Code is going to work on building
+
+a required script for my status line bar.
+
+In case if you want to create your own script with your own hands, you can do that as well.
+
+Under the settings.json, you have to create this kind of configuration where first we
+
+have to mention status line followed by the type we had to mention it as command.
+
+And next to the command, we need to mention the path of the script that we have created.
+
+When we are following this very first approach behind the scenes, anyway, Claude Code is going
+
+to make this kind of configurations.
+
+But with the manual approach, we are going to do all of these with our own hands.
+
+I'll show you the demo around both these approaches in a few minutes.
+
+But before that, let's try to understand how this status line works behind the scenes.
+
+To whatever script that we are going to define to this script, the Claude Code always going
+
+to send some important information in the JSON format by using standard input.
+
+So these JSON will have all the important details like model that I'm right now using,
+
+what is the cost of the session, context to percentage that we have used so far, what
+
+is the current git directory, what is the current session ID, and all other important details.
+
+So based upon the information that I have inside my JSON that I receive using standard
+
+input, my script, it has to read it, picks what it cares about, and formats it based
+
+upon user requirements.
+
+So these scripts, they can be developed by using bash, Python, Node.js, PowerShell, or
+
+whatever scripting language you like.
+
+Based upon the logic that we write inside the script, the corresponding status line
+
+text will be extracted out and printed onto the stdout, which is standard output.
+
+And from this standard output, the Claude Code will take the status line output and displays
+
+at the bottom of the screen.
+
+So this is what is going to happen.
+
+Let's see some demos so that it's going to be very clear for you.
+
+Right now I'm inside a new Claude Code session.
+
+Here I'm giving a prompt, which is forward slash status line after the slash command.
+
+I'm giving a prompt saying that show model name and context percentage with a status bar.
+
+Apart from this prompt, I'm also going to mention, make sure to develop the status line
+
+logic inside my project directory.
+
+Otherwise it may create inside my user directory.
+
+I want to avoid that.
+
+So based upon my prompt, the Claude Code is going to do the required work behind the scenes.
+
+Let's wait for this to complete.
+
+After a few seconds, my Claude Code is trying to create this shell script for the same.
+
+It is asking for my permission.
+
+Let me approve this.
+
+Once this script is created, it is also trying to update my settings.json.
+
+Let me approve this as well.
+
+Finally, I got an output.
+
+Your status line is now configured.
+
+As soon as these changes are done, if you see in the down, I'm able to see my status bar.
+
+So what I requested.
+
+So I requested my Claude Code to always display the model right now that I'm using along with
+
+the percentage of context that I have used so far inside this session.
+
+In case if I try to switch to some other model by selecting Opus here, you will be able to
+
+see right now the status bar it is showing Opus model name.
+
+So this is the easiest approach to set up your status line where you ask the Claude Code
+
+to set up the status line for you.
+
+Behind the scenes, it has made required changes.
+
+For example, it has developed the script inside my project directory with the name statusline.sh.
+
+But the settings.json related configurations, it has done inside my user directory because
+
+my prompt is not very clear to it.
+
+That's why if I open the settings.json, which is inside my user directory, it has done the
+
+required changes here.
+
+So if I scroll down after the status line, it has mentioned type as command and this is
+
+the command path where it has mentioned the complete path details of my statusline.sh.
+
+Maybe you can try to change the prompt saying that please make sure to update the settings.json
+
+inside the project directory itself.
+
+Anyway, we're going to develop our own status line in a few minutes.
+
+What I can do is, I can get rid of these configurations inside my user home directory settings.json.
+
+Now let's see what do we have inside the statusline.sh.
+
+So these are all the shell script that has developed by Claude Code.
+
+So first it is trying to read all the input received from the Claude Code from the JSON
+
+input that it receives.
+
+It is trying to fetch the field names like model.display_name, context_window.used_percentage.
+
+So based upon the values present inside these fields, it is trying to execute all this logic
+
+and eventually whatever we are trying to print out to the standard output, the same will be
+
+displayed on the Claude Code status bar.
+
+So here you may have a question.
+
+How do I know what are the fields that are going to be sent by the Claude Code? It's very easy.
+
+You just have to come to the official Claude Code documentation here under the configuration.
+
+If you click on this customize status line inside this page, you will be able to see multiple
+
+examples on how you can set up your own status line.
+
+And if you keep scrolling down, there is some information as well on what kind of data that
+
+will be sent by the Claude Code.
+
+These are all the fields and their description.
+
+Feel free to explore them and configure them based upon your requirements.
+
+Now, let me try to build a status line this time with a manual process.
+
+The manual process is very simple.
+
+First, we need to create our own script.
+
+For example, what I can do is, I can get rid of these files created by Claude Code previously.
+
+Now, under these .claude folder, I'm going to create a new file with the name statusline-command.sh
+
+So these are approaches that I'm using for my Mac operating system.
+
+For Windows, the shell scripts may not work by default.
+
+For the shell script to work, you may have to install git bash.
+
+Please refer to the official documentation to know more details around the Windows operating system setup.
+
+I'm pasting few lines of code here.
+
+You can get this code from GitHub repo as well.
+
+As you can see, I'm trying to read various details like display name, current directory.
+
+What is the total cost in USD for my session?
+
+What is the used percentage?
+
+What is the total duration of my session?
+
+Along with this, I'm also trying to display some git branch details as well in my status bar.
+
+So many times we as developers, we have a confusion in which git branch right now my Claude Code is working.
+
+To clarify that question, I'm trying to display some git branch related details as well.
+
+You don't have to understand this shell script point by point.
+
+In case if you want to understand every detail about the code present inside the shell script,
+
+please provide the same to the Claude Code and ask it to explain you line by line.
+
+Just to save some time, I'm not explaining this entire shell script.
+
+Once the shell script is ready, as a next step, we have to go to the settings.json file.
+
+In case if you want to push the status line settings to the GitHub, then this is the correct file to make the changes.
+
+So here after the enable plugins, I need to look for status line.
+
+Under this status line, I need to mention type as command and to this command, I need to pass this enter value.
+
+After the bash, I'm providing the path of my script file.
+
+So after making these changes, if you go to the Claude Code session, this time you will be able to
+
+see more details are being displayed.
+
+First, it is trying to show me what is the model name followed by what is my current working directory?
+
+What is my git branch?
+
+What is the percentage of my session context that I have used?
+
+What is the total cost of my session so far from how many minutes my session is running?
+
+All these are important to me.
+
+That's why I have configured them using status line.
+
+Whatever session cost that you see in dollars, this is the value that get calculated in your local
+
+system based upon the tokens consumption.
+
+But if you are into a plans like pro or max of Claude Code, these charges will not applicable for you
+
+because your billing is different.
+
+This is applicable for someone who is trying to use the Claude Code by paying them based upon the token consumption.
+
+But still, it is always helpful to understand how much of the cost that we are creating on the Claude
+
+Code side based upon the session that we are working.
+
+In case, if these numbers are scaring to you, you can remove this dollar related information from your status line.
+
+Usually the status line data will be refreshed automatically based upon certain events of the Claude Code.
+
+If you see, as of now, I'm not doing anything and that's why the status line also is not getting updated.
+
+But in case, if you want your status line to be updated after every few seconds, you can achieve that as well.
+
+You just have to go to your status line configurations.
+
+You need to look for refresh interval.
+
+And to this, if you mention two, then for every two seconds, your status line is going to be updated.
+
+As you can see, my timer is being updated here, but please be very careful with these refresh interval.
+
+Based upon these refresh interval, your shell script will be executed continuously and that may
+
+bring some performance problems inside your system.
+
+For my scenario, I don't have this requirement.
+
+Let me remove this so that the status line bar will be updated based upon the events of Claude Code.
+
+Inside the industry, there are many open source GitHub repositories where they are going to help you
+
+in building good Claude Code status line.
+
+So this is one such repository name.
+
+So this link has so many stars.
+
+If you try to read the readme document of this repo, here they are allowing you to configure the
+
+status line by using some simple navigation.
+
+You just have to install this package followed by based upon what you are trying to configure in the
+
+terminal and accordingly your status line is going to be displayed.
+
+So feel free to explore these in case if you want to build some beautiful status lines in your local system.
+
+For Windows operating system users, there is a separate section with the name Windows configuration.
+
+Please refer to these documentation to configure status line in your Windows laptop.
+
+30. Before We Continue… Let's Laugh at Some Claude Code Memes
+
+All right, we have been coding, configuring and debugging for a while now, your brain
+
+has probably processed more yml, git commands and workflow files than it signed up for today.
+
+So let's take a quick fun break.
+
+You know, every great technology eventually earns its own set of memes.
+
+That's how you know it's gone mainstream.
+
+Docker has memes, JavaScript has memes, Kubernetes has some memes that only few people in the
+
+world actually understand.
+
+And now Claude Code also has entered the funny meme game.
+
+So in this quick lecture, I have put together some of my favorite memes that perfectly captures
+
+what it feels like to use Claude Code, the highs, the lows, the moments like did Claude
+
+Code just do my entire job in 30 seconds.
+
+Some of these you will laugh at, some of these you will feel personally attacked by, and
+
+some of these you will screenshot and send to your team.
+
+So sit back, take a sip of your tea or coffee, and let's enjoy some Claude Code humor because
+
+you have earned it.
+
+This is right now happening inside the IT industry.
+
+Almost all the developers, they start loving Claude Code because it is making their life super easy.
+
+Now developers, they are able to put some meaningful efforts in some other activities
+
+like interacting with the clients, properly understanding the requirements, doing some
+
+innovation work.
+
+By the end of this course, you will be one such developer where you're going to use Claude Code
+
+for majority of your work.
+
+And this is the feeling that a developer is going to have towards the Claude Code when
+
+it fixes all the errors in their code.
+
+So developers, please take a moment to appreciate Claude Code in making your life easy.
+
+These days, many vibe coders, they are telling that I have written 10,000 lines of code today.
+
+But you know the reason behind the scenes, if you are a senior developer inside the industry,
+
+you're going to ask them a question, be honest, whether you have written with your own hands
+
+or you have taken help from Claude and you know what is the answer that you're going to get.
+
+This is what is going to happen when we depend on Claude Code too much.
+
+So if you're using Claude Code for many months, many developers, they forget how to code as well.
+
+So don't try to be such developer, always try to brush up your skills around coding,
+
+around the frameworks, tools, languages that you use.
+
+If you know something can be fixed without taking help from Claude Code in few minutes,
+
+feel free to take that approach so that at regular intervals of time, you'll get a chance
+
+to test your coding skills as well.
+
+Otherwise you will be a trouble when the Claude Code is down or when the Claude Code
+
+is misbehaving, you will not have any clue on how to fix that issue.
+
+This is my favorite meme.
+
+Many developers, what they are going to do is they'll ask the Claude Code to generate
+
+a code for a given requirement and whatever code that Claude Code generates, they will
+
+ask the same Claude Code to review it and fix the issues.
+
+It may work in majority of the scenarios, but it is always advisable to do the review
+
+from your side as well.
+
+Don't try to be a pure vibe coder.
+
+This meme has a lot of meaning.
+
+If you develop some code, even before LLM models introduced, you will know the meaning of this meme.
+
+So before LLM models, if a developer, anytime they have an issue, they used to go to the
+
+stack overflow website to understand the issue or the responses that they got from other developers.
+
+And in the same stack overflow website, all these LLM models are trained on many issues.
+
+So now these LLM models became too powerful and no one is using stack overflow these days.
+
+This is the another meme where you can relate on how the LLM models are going to reply to us always.
+
+Whenever we provide some inputs to the Claude Code or ChatGPT, they always start with
+
+a statement saying that you are absolutely right, but there are some issues.
+
+So they'll try to do that sugar coating in their response, whereas inside the stack overflow,
+
+the other developers, they always going to respond saying that you are absolutely wrong.
+
+And if you go to platforms like Reddit and Twitter or X, the review comments will be
+
+even more harsh.
+
+They're going to say, you are an absolute idiot.
+
+We are lucky to have these LLM models who always do sugar coating when they are interacting with us.
+
+This is the final one.
+
+And it has a lot of inner meaning inside it.
+
+This is what is going to happen if a non-technical founder start using Claude Code and start building applications.
+
+Of course they can build some applications, but at some point of time, in order to scale
+
+their application or in order to make it enterprise ready, definitely they should have some technical knowledge.
+
+For example, we have discussed various scenarios around the GitHub workflows, unless there
+
+is a technical person who is using Claude Code inside a team, that project, they can't really
+
+make a hundred percent use of Claude Code, otherwise it is going to be like a toy in their hands.
+
+I hope you liked all these memes and you had a fun break as well.
+
+Please make sure you are taking enough break and rest from these discussions.
+
+Once you feel ready and recharged, you can come to the next section where we're going
+
+to start exploring about new concept of Claude Code.

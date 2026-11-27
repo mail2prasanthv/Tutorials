@@ -1,0 +1,222 @@
+{
+  "main": {
+    "id": "98d41e00210a2a12",
+    "type": "split",
+    "children": [
+      {
+        "id": "d82df8bdf5eadb54",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff458c71a933a1e2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Section 004/Claude Code - Rules, Memory, Skills and Commands.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Claude Code - Rules, Memory, Skills and Commands"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "44dd6ed5a6fcecef",
+    "type": "split",
+    "children": [
+      {
+        "id": "0955534730d2ce71",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c5b7262554f12ec0",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c085ec807c4053cd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "46820f6cfd0b8dd1",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "b0098da5e3b42239",
+    "type": "split",
+    "children": [
+      {
+        "id": "c9960a24e47f7288",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "72acd3426127d893",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Section 004/Claude Code - Rules, Memory, Skills and Commands.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "ced3834bc6b922c1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Section 004/Claude Code - Rules, Memory, Skills and Commands.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "be6d079d8b2d16d9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "f0b55476a441fba7",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "2ab415540219f100",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Section 004/Claude Code - Rules, Memory, Skills and Commands.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "ff458c71a933a1e2",
+  "lastOpenFiles": [
+    "Pasted image 20261127200215.png",
+    "Pasted image 20261127193323.png",
+    "Pasted image 20261127191227.png",
+    "Pasted image 20261127190837.png",
+    "Section 03/Claude Code - GitHub Integration.md",
+    "Section 004/Claude Code - Rules, Memory, Skills and Commands.md",
+    "Section 004/Transcript.txt",
+    "Section 004",
+    "Pasted image 20261127173954.png",
+    "Pasted image 20261127111022.png",
+    "Claude Code - GitHub Integration.md",
+    "Section 02/mastering_claude_code_context_window_sessions_checkpoints.md",
+    "Section 03/Transcript.txt",
+    "Section 03",
+    "Pasted image 20261127150718.png",
+    "Untitled.base",
+    "Pasted image 20261127131838.png",
+    "Section 01/mastering_claude_code_setup_modes_permissions_customization.md",
+    "Section 02/transcript.txt",
+    "Section 02",
+    "Section 01/Section 001 Claude Code Setup Modes.md",
+    "Pasted image 20261127115235.png",
+    "Pasted image 20261127115213.png",
+    "Section 01/01 Claude Code -- Section 1 Tutorial## Setup, Modes, Permissions & Customization.md",
+    "Section 01",
+    "Welcome.md",
+    "assets/guidance-settings-permissions.svg",
+    "assets"
+  ]
+}

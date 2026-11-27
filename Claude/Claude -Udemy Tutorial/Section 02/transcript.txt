@@ -1,0 +1,1511 @@
+Heading 15. The Invisible Fuel Tank - Claude Code Context Window
+Whenever you work with a coding assistant like cloud code, there is one important concept
+
+you need to understand, the context window.
+
+And this is not specific to cloud code, it applies to every AI coding assistant and large
+
+language models you will find in the industry.
+
+Before we deep dive, let me explain it with an example.
+
+As developers, we all understand RAM, right?
+
+Your computer might have 8GB or 16GB of RAM depending on the hardware.
+
+Every application you open takes a chunk of that RAM.
+
+If you open Chrome with 50 tabs, and it might eat up 8GB.
+
+Open Visual Studio Code with a big project, and that's another 3GB.
+
+Start Docker, and that will eat 2 more GB.
+
+And let's be honest, when your laptop slows down, Chrome is always the first suspect.
+
+If you keep opening applications, and at some point, your system starts swapping memory,
+
+things slow down, and apps start crashing.
+
+Not because your CPU is bad, but because you ran out of working memory.
+
+Now apply the same idea to cloud code.
+
+The context window is like cloud's RAM.
+
+It's a total amount of information cloud can hold in its head at any given time.
+
+Everything in your session has to fit inside this one window.
+
+Your conversation, the files cloud reads, the commands it runs, the results it gets
+
+back, and even cloud's own system instructions.
+
+The size of this window is fixed, and it depends on the model cloud code is using.
+
+And just like your laptop, when context window fills up, things will start going wrong.
+
+On this slide, I have taken an example model with a context window of 1 million tokens.
+
+So what exactly is a token?
+
+If you search Google for LLM tokenization online, you will find an open AI page with this URL.
+
+This page shows how a large language model or LLM converts a sentence into tokens.
+
+Let me type, my name is Madan, and I teach at Udemy as an instructor.
+
+At the bottom, it shows that this entire sentence is splitted into 14 tokens.
+
+So I have 54 characters in my sentence.
+
+And if I give this sentence to a large language model, which is using so-and-so open AI LLM
+
+model, then this is how the tokenization may happen behind the scenes.
+
+Each token is highlighted in different color.
+
+So my is a single token, whereas space and name is another token followed by space and is and so on.
+
+So whatever prompt you give Cloud Code gets forwarded to the corresponding LLM model,
+
+like Sonnet, Haiku, Opus, Fable, and all these LLMs work in terms of tokens.
+
+At the end of the day, these LLM models are the brain of coding assistants.
+
+There is also a helpful rule of thumb for common English text.
+
+One token is roughly four characters or about three fourth of a word.
+
+So 100 tokens will be roughly 75 words.
+
+Cloud uses its own tokenizers.
+
+So the exact counts will differ a bit, but the concept is exactly the same.
+
+Now let's look at the models Cloud Code supports and their context window sizes.
+
+I have opened platform.cloud.com.
+
+I will click on developer docs.
+
+Then under resources, on models and pricing.
+
+The Anthropic team changes this layout very often.
+
+So if you don't see these menus, just search Google for Cloud Model Pricing.
+
+At the time of recording, these are the models Anthropic provides.
+
+Fable is the most advanced, followed by Opus, Sonnet, and Haiku.
+
+If I scroll down, you can see the context window size.
+
+All these LLM models, they have a size of 1 million tokens.
+
+Next is a maximum output.
+
+Again for all the models, this number is 128k tokens.
+
+Then we have pricing as well.
+
+Since Fable is the most advanced model, it's naturally the most expensive.
+
+$8 for every 1 million input token and $40 for every 1 million output token.
+
+So whatever you send through your prompts counts as input tokens and whatever the model
+
+generates in response counts under output tokens.
+
+Haiku is much cheaper.
+
+So for simple tasks where you want fast results, it can save you money.
+
+For medium to high complexity tasks, go with Sonnet.
+
+If your task needs more intelligence, switch to Opus or Fable.
+
+Just remember these advanced models like Fable, they can be slower because they spend more
+
+time thinking before they act.
+
+But don't try to overuse the advanced models.
+
+Using Fable to rename a variable is like hiring a rocket scientist to change a light bulb.
+
+It will work, but you are paying rocket scientist fees.
+
+By the time you watch this lecture, you may see different models and numbers, and that's
+
+completely fine.
+
+What matters is that you understand context windows, tokens, and how they influence your pricing.
+
+If you're ever into a scenario where you are burning the tokens of your plan very soon,
+
+then try to leverage cheaper models for simpler tasks so that you can save more number of
+
+tokens for complex tasks, which you may do on your day-to-day job.
+
+Now back to our example of a model with a 1 million token context window.
+
+Those tokens get used up faster than you would think.
+
+The moment you start a new session, some of them are already taken up by the system prompt
+
+and tool definitions of cloud code.
+
+Once a conversation starts, everything you discuss is stored as conversation history.
+
+Every tool cloud code invokes produces output, which goes into tool call results.
+
+Any skills cloud uses also occupy space.
+
+As you work longer in a single session, more information piles up and the context window fills quickly.
+
+We call this context bloating.
+
+Every new session starts with a fresh context window.
+
+Think of it as a temporary workspace that holds everything you see listed on the slide.
+
+If you want to check how much of your context window is already used, run the context slash command.
+
+It shows you exactly what's taking up space and why your context is filling up.
+
+Remember a larger context means more tokens to process and reduced efficiency.
+
+So use fresh sessions to maintain speed and accuracy.
+
+Don't use one session for multiple tasks or keep it going across multiple days.
+
+The next natural question that you may have is, what exactly happens if the context window
+
+gets close to 100%?
+
+First cloud manages the space automatically.
+
+It starts by removing old tool outputs.
+
+If it needs more space, it summarizes parts of the conversation using a process called compaction.
+
+Important things like your request and key code snippets are usually kept, but very old
+
+or detailed instructions may get shortened or lost.
+
+After compaction, cloud code holds only a summary of what happened in the session so far.
+
+And this kicks in automatically when the context window nears its limit.
+
+Here is a catch.
+
+The more time compaction happens in a session, the more information cloud loses.
+
+It's like summarizing a three hour meeting, then summarizing that.
+
+By round three, all that's left is something about deadlines.
+
+That's when cloud starts behaving inconsistently.
+
+It forgets the instructions you gave at the beginning, the changes it made, the files
+
+it read, and the patterns it followed earlier in the session.
+
+To avoid this, use separate sessions for separate tasks.
+
+We will talk about sessions in detail in the coming lectures.
+
+You can also trigger compaction manually with the compact command.
+
+Along with it, you can give cloud code a prompt telling it what's important to retain.
+
+Even though most of the information gets summarized, cloud code will give priority to those security instructions.
+
+You can also add a compact instructions section inside your cloud.md.
+
+Every time compaction kicks in, cloud code follows those instructions.
+
+Quick question for you, if your important rules only live in chat history, what happens
+
+to them after compaction?
+
+Exactly, they might get summarized away.
+
+That's why you should always use cloud.md for important rules.
+
+Think of it this way, chat history is a sticky note and cloud.md is a tattoo.
+
+Always put your important rules where they won't fall off.
+
+That way your rules stay available even after compaction and across sessions too.
+
+Good examples are coding standards, folder structure, naming conventions, and architecture decisions.
+
+In the next lecture, let's see some demos of the context window in action.
+
+Heading 16. When Claude Runs Out of memory - Compact and Clear to the Rescue
+To show you the context window in action, I have come to my terminal.
+
+I could run this demo inside Visual Studio Code too, but the IDE adds a lot of extra
+
+details that would clutter what I want to show you.
+
+The terminal keeps things clean.
+
+My terminal is pointing to the future me project we generated earlier, which has these four files.
+
+Let me start a brand new session inside the same folder by running cloud command.
+
+My session started by default using auto mode, because inside my settings.json, which
+
+is present inside my home directory, I changed the default mode to auto.
+
+Previously, I was using manual, right now I set it auto, feel free to use the same.
+
+Now I will run context command inside my brand new session.
+
+This shows my current context window.
+
+I'm using the default model, which supports 1 million tokens, and those tokens are split
+
+across all these sections.
+
+And look at this.
+
+I have not typed a single prompt, and cloud code is already using 3% of the context window.
+
+That's close to 31k tokens.
+
+Remember, cloud code is an AI agent that uses an LLM model to get its work done.
+
+Anthropx developers has given its instructions on how to behave and how to use its tools.
+
+Those instructions are the system prompt, and here you can see how many tokens it uses.
+
+Next are the system tools.
+
+Cloud code comes with built-in tools for searching file contents, running bash commands and creating
+
+or editing files, searching web.
+
+We already explored about these tools in the previous lectures.
+
+So the details of these tools are sent as part of the context.
+
+Otherwise cloud code would never know which tools it has.
+
+In the coming sections, we build our own tools using MCP.
+
+When we do, watch this number climb.
+
+The more tools you expose, the more tokens they consume here.
+
+Next we have MCP server related instructions.
+
+So this also we are going to explore when we are discussing about model context to protocol which is MCP.
+
+By using MCP protocol, we can expose our own custom tools to cloud code.
+
+Next are memory files.
+
+This is where your cloud.md instructions get loaded.
+
+Just like built-in tools, cloud code comes with some built-in skills, and this is how
+
+much space they take right now.
+
+Skills and tools are advanced topics, and I will explain when to use each of them in
+
+the coming sections.
+
+So don't worry, we will cover everything.
+
+Finally next are the messages.
+
+This holds the conversation so far.
+
+So far I just ran the context command.
+
+That's why under messages, I see only 10 tokens.
+
+Every time I send a prompt, cloud code generates a response.
+
+So when I send the next prompt, all the previous prompts and responses go along with it.
+
+So cloud always knows the entire conversation.
+
+Since we have not really talked anything yet inside this conversation, this number is small.
+
+And next we have compact buffers.
+
+So this is the number of tokens that cloud code will maintain for the compact process.
+
+After that is a free space, which is what's still available for us to work with.
+
+Apart from this high-level information, we can also see what are the MCP tools right
+
+now cloud code is using along with the memory files.
+
+So there is only a single memory file, cloud.md, which is taking these many tokens.
+
+Next we have skills.
+
+For example, whenever you ask cloud code to generate PowerPoint, it may use this PPTX
+
+skill and for that skill to work, the cloud code developers might have given some instructions.
+
+So those instructions are occupying 330 tokens.
+
+Similarly, for Word document, this is the skills.
+
+So these skills may vary from version to version and from system to system.
+
+So whatever skills list that you see here depends on how you are using cloud code on
+
+your day-to-day base.
+
+Most of the times developers will be more interested about the summary of the context.
+
+Here we can also see visually how my entire context window is occupied.
+
+For example, skills has taken 6K tokens, the same yellow color I'm able to see here.
+
+So far only 3% of the context window is used inside this session.
+
+Remember this number?
+
+Now what I'll do is I will give a prompt saying that please review the code inside this project.
+
+You can give some other prompt as well, like explain me the code present inside this project,
+
+but please make sure you are getting a large amount of response so that you can visually
+
+understand how the context window is getting occupied as we are interacting with the cloud code.
+
+If I provide this prompt to cloud code, after a few seconds, I receive review comments from the cloud code.
+
+Let's not worry about them because we are here for the context window.
+
+Let me run the context command again.
+
+This time the context window is jumped to 5%.
+
+Previously it was 3%. Now it is 5%.
+
+And whatever increase happened that went into messages.
+
+Previously under messages, we have only 10 tokens, but right now messages holds 17.6K tokens.
+
+So whatever increase that we see around the context window utilization, we are seeing
+
+that due to the increase in the messages.
+
+So the entire conversation history, including the response edited by the cloud code will
+
+be maintained under these messages.
+
+Now let's see the demo of compact.
+
+As I said before, as and when we are converging more and more with the cloud code inside a
+
+same session, there is a good chance that our entire context window may get occupied.
+
+That's where auto compact kicks in.
+
+So there is a command auto compact.
+
+So if I run this command, you can see there is a warning.
+
+Auto compact is disabled right now.
+
+To enable it, we need to go to the config command menu.
+
+Here there is a setting with the name auto compact.
+
+If I enable this inside my settings.json file, against this auto compact enable, the true
+
+value is placed.
+
+Now if I run the same auto compact command, as of now here we have auto value, but if
+
+I press the right arrow, I should be set the window at which point the auto compact process should kick in.
+
+So if I set this to 600K, then as soon as my context window is occupied by 600 tokens,
+
+then the auto compact process will kick in.
+
+But the recommendation is to set this to auto always because based upon the model that we
+
+are using, this value will be always automatically tuned for the auto compact process.
+
+But anytime if you have a scenario where you want this to happen based upon your custom
+
+value, then feel free to come to this window and change the value.
+
+You can also trigger the compact to process manually by running the compact command.
+
+And to this command, we can give optional instructions as well.
+
+If I run this command, behind the scenes, the compact to process will happen depending
+
+on how full your context is.
+
+This can take a little while.
+
+If you want to see the full summary that is generated out of compact to process, you can
+
+read it by pressing control or shortcut.
+
+But let me show you the compact to process visually by running the same context command.
+
+I don't see a major improvement here.
+
+The reason is obviously because we didn't had a very lengthy conversation with the cloud code.
+
+Since there is a lot of space inside the context window, the compact to process is not giving
+
+me great results.
+
+Maybe what I'll do is I will try to run the same prompt again.
+
+Please review the code inside this project.
+
+Again I will give another prompt.
+
+Assign me this project to me.
+
+But this prompt also, I'm going to get a long response.
+
+Once it is done, I'll run the context command and this time the context window is occupied
+
+up to 6% and messages are around 30k tokens.
+
+Now let me run the compact command.
+
+Once compact process is completed, I will run the context command one more time.
+
+This time I can see the percentage reduced to 5 and here is a major improvement.
+
+So previously my messages was taking around 30k tokens.
+
+Right now they are reduced to 19k tokens.
+
+Now you might be thinking, great, auto-compact always frees up space so I can keep one session
+
+running for days with any number of prompts and tasks.
+
+The more times compaction runs in a session, the less effective cloud code becomes.
+
+Think of a 4k video.
+
+Compress that HD video again to a low resolution and now the quality loss is obvious.
+
+Every compression saves space but costs you quality.
+
+It's the same with cloud code.
+
+Every compaction creates a summary of the session and there is a good chance some important
+
+details or instructions get lost along the way.
+
+That's when cloud code starts behaving inconsistently and gives lower quality output.
+
+So avoid marathon sessions.
+
+I have seen developers use the same session for weeks for every kind of task.
+
+Instead follow this best practice.
+
+One session, one task.
+
+If a task is really complex, break it into subtasks and use a separate session for each.
+
+Sessions are a beautiful concept in cloud code and I will cover them in detail along
+
+with best practices in the coming lectures.
+
+Now I want to run a slash command clear that's closely related to the context window.
+
+When I run this command, it gives me a brand new context window.
+
+I ran clear command.
+
+Now if I run the same context command, I got a brand new one.
+
+So right now it is 3% and messages is only 130 tokens.
+
+You get the same result if you exit the session and start a new one with the cloud command.
+
+Let me show you.
+
+I will exit from the session and run the cloud command again.
+
+Here if I run context command, I got the same fresh session with the 3% context window
+
+and messages as 10 tokens.
+
+So you might ask, Madan, if I can just exit and run cloud again, why did Anthropic create
+
+a separate clear command? Good question.
+
+With clear, you get a fresh context window, but stay in the same session.
+
+So any permissions you have already approved and any MCP connections already initialized,
+
+they are kept as it is.
+
+You don't have to approve the same permissions again, and cloud code does not have to reconnect
+
+to all your MCP servers.
+
+If you want to keep those, use clear command, otherwise, it's generally better to start
+
+fresh with the cloud command.
+
+Here is a real life analogy.
+
+Clear is like staying in the same conference room and just wiping the whiteboard.
+
+Whereas running cloud again is like moving to a brand new conference room with a clean whiteboard.
+
+I hope you now see how the context window affects cloud code's performance.
+
+Since it's so closely tied to sessions, I wanted to cover it first.
+
+Starting with the next lecture, we will dive into sessions.
+
+
+
+Heading 17. Never Lose Your Work - Session Management in Claude Code
+
+For the next few minutes, let's understand how to manage cloud code sessions.
+
+So what is a session?
+
+Every time you run the cloud command, cloud code starts a brand new session.
+
+Think of it as a conversation with a notebook.
+
+Everything you do with the cloud code gets written into that notebook.
+
+That includes every message you type, every tool called cloud code makes, every response
+
+it produces, and even a snapshot of your files before cloud code changes them.
+
+But here is an important point.
+
+Every session is independent.
+
+When you start a new one, cloud code begins with a fresh mind and a fresh context window.
+
+Nothing carries over from your previous sessions.
+
+So you might ask, Madan, what if I want cloud code to remember something across sessions?
+
+For that, there are two approaches.
+
+The first is cloud.md, which we have already discussed.
+
+Everything you put in this file becomes permanent project instructions that load in every session.
+
+The second is auto-memory.
+
+With auto-memory, cloud code can save key learnings on its own based on your interactions
+
+and use them in future sessions.
+
+I'll show you a demo of this in a few minutes.
+
+My terminal is pointing to the future me folder.
+
+Let me create a brand new session of cloud code.
+
+Now inside my session, I will type my favorite number is 7 and my dog's name is biscuit.
+
+I will submit that.
+
+And here is the response.
+
+It is asking me if you want them saved for future sessions, tell me, I will write them to memory.
+
+Otherwise, what would you like to do with future me?
+
+For now, let's not respond anything to cloud code.
+
+I will exit from the session.
+
+Notice that when you exit a session, cloud code shows the session ID at the bottom.
+
+You can use it to resume this session later with the cloud-resume command followed by the ID.
+
+But I don't want to resume it.
+
+I will start a brand new session instead again.
+
+In this new session, let me ask, what is my dog's name?
+
+And cloud code says it does not have any information about my dog. Sorry, biscuit.
+
+Cloud has already forgotten you.
+
+Let me also ask, what is my favorite number? Same thing. It has no idea.
+
+This confirms it.
+
+Sessions don't share information.
+
+Each one starts fresh.
+
+Let me exit from this session as well.
+
+So far in this lecture, we have created a couple of sessions and each session has a
+
+corresponding session ID.
+
+Your session history is saved right on your local machine.
+
+Let's go find it.
+
+Go to your user home directory.
+
+Mine is EasyBytes.
+
+So look for yours on your Mac or Windows machine.
+
+Inside your home directory, you will find a hidden folder called .cloud.
+
+Cloud code stores a lot of things here, but right now I'm interested in the projects folder.
+
+It has a folder for every project we have worked on.
+
+As of now, we are working on this future me project.
+
+Let's go inside.
+
+Here are the session files that related to this project.
+
+And each file is named after its session ID.
+
+So this is my recent session ID which is ending with 7770.
+
+And I can find it here.
+
+There is also a memory folder and right now it's empty.
+
+This is where auto memory lives.
+
+When cloud code decides something is worth remembering across sessions, it saves it here.
+
+What you put in cloud.md does not get saved here because those instructions are already
+
+loaded in every session anyway.
+
+Now let's see auto memory in action.
+
+I'll start a brand new session and type, my name is Madan.
+
+Cloud code replies. Hi Madan.
+
+What would you like to work in future me today?
+
+If cloud feels that my name is important, which it can use across sessions, cloud may
+
+decide to save it in auto memory.
+
+Notice I said may, cloud code decides for itself what's worth saving.
+
+So there is no guarantee.
+
+Let me exit from the session and check the memory folder and nothing has been saved yet.
+
+Cloud code did not think it was important enough.
+
+So I will be more direct.
+
+I will start another cloud session and type, my name is Madan. Remember this.
+
+And this time cloud code confirms that it has returned to memory.
+
+So there is a confirmation wrote into two memories.
+
+Under the memory folder right now, I'm able to see a couple of files.
+
+So there is a username.md file, which will have my details and a memory.md file, which
+
+acts as an index of what cloud code has remembered.
+
+So whenever you have something that should carry across sessions, just tell cloud code to remember it.
+
+Even without that instruction, cloud code might still save it, but only if it decides
+
+the information is worth keeping.
+
+Now every session gets its own session ID and its file is saved in that project folder.
+
+We have confirmed all of that.
+
+But in your day to day work, you might create hundreds of sessions over a week or two.
+
+If you want to resume one of them later, you need each session ID.
+
+If you know the ID, you just have to run cloud-resume followed by the ID.
+
+For example, let me resume this session by exiting from the current one.
+
+If I run the resume command, I landed into the session where I just gave my name to cloud code.
+
+Once the session is loaded, I can continue right where I left off.
+
+There is also a cloud-c command or hyphen hyphen continue command.
+
+This resumes the most recent session in this project.
+
+But let's be honest, remembering the session IDs or writing them down somewhere is a pain.
+
+That's why you can rename your sessions.
+
+Just run rename slash command and optionally pass a name.
+
+For example, bug-123.
+
+Now whenever I want to come back to this session, I can simply run the command cloud-hyphen resume bug-123.
+
+And if you don't remember the exact name, you can just run the resume command, which
+
+will show you all the sessions in your project.
+
+Obviously inside these resume menu, it will not show you the current session details because
+
+you are already inside that.
+
+For sessions without a name, cloud code generates a name based on the conversation.
+
+For example, there is a session which we created at the starting of this lecture where we gave
+
+a prompt about my favorite number and dog's name.
+
+So cloud code decides to use this apt name for that session apart from the session ID
+
+that it generates.
+
+But as a human, we can't remember these auto-generated names.
+
+So that's why always pick your own name by using the rename command.
+
+So what I'll do is I will exit from this session and I will start a brand new session inside the session.
+
+If I run resume command, this time it will show my bug-123 session.
+
+Let me select that and enter into that.
+
+This way you can always resume into any of the old sessions.
+
+Auto-generated names are helpful, but a week later you won't remember what happened in
+
+each conversation and picking the right one from those names can be tricky.
+
+So make it a habit to name your sessions after a bug number, a PR number or the enhancement
+
+you are working on.
+
+You can also name a session right when you start it, instead of just running cloud command,
+
+use the hyphen n flag with a name like cloud hyphen n security hyphen fix.
+
+So the session starts with the name I provided.
+
+Now from next time onwards, I can resume into that session by using either resume slash
+
+command or hyphen hyphen resume along with the name security hyphen fix, which will take
+
+me into the same sessions.
+
+One last thing, cloud code keeps these session files for 30 days of inactivity.
+
+If you don't open a session for 30 days, cloud code deletes its file.
+
+But if you open it on say day 15, the inactivity counter resets to zero.
+
+30 days is the default and you can change it in the configuration if you need to.
+
+We discussed about that already in the previous lectures.
+
+We will continue our discussion on sessions in the next lecture as well.
+
+Heading 18. Clone or Delegate - Mastering branch, subtask, fork and background commands
+
+Let me start with a scenario you will run into all the time. You have been working with the
+
+cloud code for the last one day on a tricky bug. You have shared the logs with it, explained the
+
+architecture and walked through what you have already tried. Cloud finally understands the
+
+problem really well and now you see two possible fixes. Should you try approach one? If it does
+
+work, you have to undo everything and somehow get the conversation back on track for the
+
+approach 2. Or should you start a fresh session for approach 2? But with a new session,
+
+you would have to explain everything from scratch all over again. So neither option feels great
+
+right? This is exactly the problem the branch command solves. Branch command creates a copy
+
+of conversation at this exact point and switches you into it. So here the universe A is the original
+
+session where you explained everything to cloud code about your bug. And inside that session,
+
+when you run the branch command with the same conversation, another session will be created by
+
+the cloud code. So when you are trying different approach inside this universe B, the original one
+
+stays untouched. So you can try approach one in the first session and the second approach in the
+
+second session and neither of them loses the context you built. Think of it as a parallel
+
+universe, same history up to now, but from here, each version gets its own future. Let's see it
+
+in action. I'll create a new session with the name bug-456-AP1. AP1 stands for approach one.
+
+Inside this session, I will type, let's say X is 10. Just hold that value for me. And for this prompt,
+
+cloud code replies, got it. X equals to 10. I'm keeping it simple, but imagine this one line is
+
+that one day long conversation about your bug. Now let me run the branch command. You can
+
+optionally pass a name. If you don't, cloud code names the branch after the first prompt in the
+
+conversation. In our case, let's give a name as bug-456-AP2. AP2 stands for approach two.
+
+After executing this command, I'm going to get a confirmation from cloud code that
+
+this current session up to this conversation, whatever happened is branched to a different
+
+session with this name. And right now I'm in the new one, which is the approach two. If I want to
+
+go to the original one, then I can use the resume command and navigate to the corresponding session.
+
+Or what I can do is I can open another terminal and inside this new terminal tab, I can run this
+
+command in the new terminal tab. Let me bring the session ID next to hyphen r. Hyphen r stands
+
+for resume here. If I execute this command, you can see whatever conversation happened inside the
+
+first session. The same is present here. Now I'll go to the first tab here. I will give the prompt
+
+as multiply X by three. What is X now? For this we get obviously 30. Notice I never told this new
+
+session or new branch session the value of X I created inside the approach one session. So the
+
+value of X is inherited from the approach one session. Now let's go back to approach one and
+
+type add five to X. What is X now? We get 15. Approach one has no idea about the multiplication
+
+that we have done in the approach two. The two parts share history up to the split. And after that
+
+they are completely independent. One more nice detail here. Because the branch runs in the same
+
+cloud code process, any allow for this session permissions you already approved carry over to the
+
+new branch session. You don't have to approve them again. Now a small twist on the same story.
+
+What if you have already closed that session? It's the next morning you opened your terminal and you
+
+think I would like to try another approach from where I stopped yesterday but without disturbing
+
+yesterday's session. For this you can branch straight from the command line. You can combine
+
+hyphen hyphen resume command or hyphen hyphen continue command with the hyphen hyphen fork
+
+hyphen session. For example, we know when we run cloud hyphen hyphen continue, it is going to
+
+continue the most recently closed session. But to the same command, if you mention these hyphen hyphen
+
+fork hyphen session, then whatever session that you closed recently from that session, the
+
+conversation will be copied into a brand new session. In case if you are using resume command
+
+by passing the session name. In this scenario also you can pass this fork session flag and this
+
+will copy all the conversation from the session into a new branch session. So you get a new session
+
+ID with a copy of the history and the original session stays exactly as it was. Without fork
+
+session we know continue and resume simply keep adding to the same session. Don't let the word
+
+fork confuses you here. Fork session is just the command line way to branch into a new session.
+
+And since it starts a new process, you will need to re-approve your session permissions. Here I have
+
+a table explaining you the differences between all these three approaches. Please pause this video
+
+and try to understand the differences between them. Based upon the discussion that we had,
+
+it should be very easy to understand. Now let's take a different kind of problem. You are in the
+
+middle of implementing a feature and you are in the flow. Suddenly you realize you need something
+
+on the side. A quick calculation or a list of test cases or a check on some other part of the code.
+
+If you ask your current session, your main work stops and all that side works fills up your context
+
+window. At the same time, if you open a new session, you are back to explaining everything
+
+from scratch. What you really want is a teammate who already knows the whole conversation. Someone
+
+you can tell, hey handle this for me and let me know when it's done. That's the scenario this
+
+subtask command handles. Before we try it, a quick setup note here. This is a fairly new feature,
+
+so make sure you are on the latest version of cloud code. Subtask also depends on a feature
+
+called agent view. To check that if it's working, you just have to run the cloud command along with
+
+the agents in your terminal. If it opens a screen like you can see on the screen, you are good.
+
+In case if it just prints a list of sub-agent and exits immediately, make sure you are updating the
+
+cloud code by using cloud update command. Now this time also what I'll do is, I will start a
+
+new session by using cloud command alone and here I will give a prompt as, let's say y is 100,
+
+hold that value. Now imagine I'm busy with my main work and I need a side calculation.
+
+So I will look for a command subtask. But to my surprise, I'm not able to see the slash command
+
+in my cloud code. I did a research behind the scenes. There is a bug reported officially for
+
+cloud code. So whenever someone is using this ease demo with the value 1, for such users,
+
+the subtask and some other new functionalities are not being displayed. I'm using this flag
+
+ease demo so that my account details will not be displayed whenever I start a new cloud code
+
+session in my terminal. But right now I don't have an option. Let me delete these and save my
+
+file settings.json. Now I just have to exit from this session and continue my previous session
+
+again. So what is the command? It is cloud-c. This time if I type subtask, yes, I'm able to see
+
+a slash command. To this command, I should also provide what is the task that needs to be executed
+
+in an isolated session. So I'll give the task instruction as add up every number from 1 to
+
+1000, multiply the total by Y and report the result. So this subtask hand over these task
+
+instructions to a helper and during the same process, it will also pass on all the conversation
+
+history. So since I have mentioned the Y value inside my conversation, this instruction will
+
+make sense to my new helper who is going to inherit my entire conversation. When I press
+
+enter, cloud code behind the scenes creates a forked sub-agent. In your terminal also, you can
+
+see for a very fraction of seconds, it takes to appears that so and so sub-agent is working on
+
+your task. It's a background helper that inherits my entire conversation so far. That's how it knows
+
+Y is 100 without me repeating anything. Once the subtask is finished, I should be able to see the
+
+result in my main session. So when the sub-agent working on my subtask behind the scenes, my main
+
+session will always be free and I can keep working. And here is the best part. Whatever
+
+conversation or tool calls happened inside my agent or helper session, it will never be added
+
+into the main session context window. Only its final results comes back. You can imagine this
+
+subtask as like a developer handing a sticky note to a helper. The helper do all the work and hands
+
+back a note saying that here are the results. Meanwhile, developer can keep working on the main
+
+session. We will cover sub-agents in detail in an upcoming section. For now, just remember
+
+subtask means do this work by taking all my conversation history and report me back the
+
+results. Now subtask is a perfect for small site jobs with a single answer. But what if the job is
+
+bigger? Let's say you are fixing that bug and you would also like cloud to do a deep analysis of
+
+your project's architecture and suggest improvements. That's not a one-line answer. You might want to
+
+read through it, ask follow-up questions and maybe drive it in a different direction. You don't want
+
+all of that dumped into your main conversation. What you really want here is not a helper, but a
+
+full copy of your session that runs on its own, which you can drop in on whenever you like. To
+
+handle this kind of scenario, we have fork command. So when we run this fork command, it will copy
+
+your entire session into a brand new background session while your original session keeps running.
+
+The copy carries over your model, permission mode, effort level, and permission grants.
+
+And after that, two sessions are completely independent. A prompt is optional when you are
+
+executing this fork command. If you give a prompt or instruction, the new session will start working
+
+on it immediately. If you're not providing any instruction, it waits for your first instructions
+
+behind the scenes. Let's try it. Inside the same session, I will run the fork command followed by
+
+a prompt, which is an optional one. The prompt is, explain the architecture of this project and
+
+suggest three improvements. So if I run this command, my original session stays right here.
+
+I'm free to continue this session. Meanwhile, the new session which got created using fork,
+
+it might be doing its job behind the scenes. So how can we see that fork session? We can go to
+
+another new terminal and here we just have to run cloud agents, which will open agents view.
+
+And this is the one. In this screen, you will see all your background sessions. It shows what's
+
+running, what's waiting for your input and what's done. And this one is my fork session. If I click
+
+on that, I should be able to see the response generated in that particular session. To come
+
+back to the agent list again, I press the left arrow on an empty prompt. Don't worry, leaving
+
+your session never stops its execution. And to stop a session, you have to select it and press
+
+CTRL X. So I'm pressing CTRL X here. It is asking me to enter again. And with that, my background
+
+agent removed. I also have another agent, which is working. Let me press CTRL X couple of times.
+
+And with that, all my agents are closed right now. I don't see here. So there is no agent with
+
+the working status and there is no agent with the completed status. So if I go back to my
+
+another terminal and this time, if I run the same fork command and come back to the second terminal,
+
+so there is an agent with the working status. So I can hover on that and press space to read the
+
+most recent response message. Otherwise, I can simply press enter, which will take me into that
+
+agent session where I can see the entire response generated. And here, if I want, I can continue the
+
+session as well. So I'm pressing left arrow, which will take me to the agent's view. And right now,
+
+whatever agent I created, it is in completed state. Let me press CTRL X couple of times. And
+
+with that, my agent is removed. So whatever agent view screen that you're seeing on the terminal
+
+right now, it is still in beta version. So you can expect a few more changes in the coming days,
+
+but I hope you understand the concept. For any questions or confusions, you can always post your
+
+questions to me. Now the last scenario, you created a brand new session inside cloud code,
+
+and you asked it to run your entire test suite and fix any failures. And we know it's going to
+
+take a while. In these kinds of scenarios, you don't need a copy of the session and you don't
+
+need a helper. You just need your terminal back so you can work on something else while this keeps
+
+running. And to solve that kind of problem, we have background slash command RBG for short.
+
+So for command makes a copy, whereas background moves your current session itself into the
+
+background and frees up your terminal. You can see a demo as well quickly. Let's imagine I started a
+
+brand new session and here I have given some tasks, something like explain the architecture
+
+of this project and suggest three improvements. As soon as I given this prompt, I know behind the
+
+scenes, it might be doing work and here immediately I can run the background command. And with that,
+
+my terminal is now free for me to create another sessions. Instead of creating another tab of
+
+terminal, I can simply more sessions inside the same terminal tab. And in case if I want to see
+
+what is happening inside these session where I pushed it into the background, the process is very
+
+similar. You just have to run cloud agents, which will list down all the agents running behind the
+
+scenes. And right now there is one agent which completed its task. So by selecting these,
+
+I had to click on it. And with that, it is going to show me what is the response or what is the
+
+conversation happened in that session. If you are given a very complex task, you can imagine it
+
+might be keep running behind the scenes. You can always switch into that session and see what is
+
+happening. And if needed, you can give prompts to it or instructions and come out of it by simply
+
+pressing left arrow. Let's put it all together. Use this branch command in the scenarios where
+
+you want to try two different approaches. You will switch into a new copy and you can do the
+
+work on two different sessions. Whereas subtasks do this work and report back. A background helper
+
+works on it and results come back into your main session. Coming to the fork, it says take a copy
+
+and run with it. A full copy runs as its own background session. With the background command,
+
+you can say to a session, keep going without me and your current session moves to the background.
+
+If you want to remember all of these topics, all these concepts in just one line, this is the one
+
+for you. Branch, explore two paths. Subtasks, delegate the task. Fork, run a copy alongside you.
+
+Background, keep going without me. As I said before, these agents feature are evolving fast
+
+and agent view is still in research preview. So screens and shortcuts may change. Always go to
+
+the official documentation under this build with the cloud code. You should be able to see agents
+
+and parallel work. And here there is a agent's view page to open these agents view. You have to use
+
+cloud agents command, and this is how the screen is going to display in this space. Also, they
+
+clearly highlighted agent view is in research preview. So by the time you watch this video,
+
+you feel something is different from what we discussed. Feel free to come to this page and
+
+try to understand what are the new enhancements happen.
+
+Heading 19. Ctrl+Z on Steroids - Checkpoints in Claude Code
+
+Let me tell you a horror story, and I guarantee at least some of you have lived through it.
+
+You are working with the cloud code and it's on fire.
+
+It's refactoring your authentication module, updating 8 files, renaming methods and restructuring
+
+the folder layout.
+
+You are sitting back thinking, wow, this is incredible.
+
+And then you look at the code and something is off.
+
+Cloud went in completely the wrong direction.
+
+It deleted a helper function you need, it renamed an interface that 12 other files depends
+
+on, your tests are failing, your imports are broken, and the app does not compile.
+
+And now you are thinking, how do I get back to where I was 5 minutes ago?
+
+You did not stash anything.
+
+You didn't even notice what cloud changed until it was too late.
+
+With most tools, you would spend the next 30 minutes undoing the damage by hand, file
+
+by file, line by line.
+
+But with cloud code, you are in safe hands.
+
+You will just press escape button twice and pick the point you want to go back and everything
+
+is restored just like that.
+
+That's called checkpoints.
+
+Think of it as CTRL Z on steroids.
+
+When cloud code works on your project, it can touch dozens of files in a single prompt.
+
+It can refactor an entire module, rename methods across the codebase, and restructure folders.
+
+That happens all the time.
+
+So when cloud heads in the wrong direction, checkpoints are your safety net.
+
+Cloud code automatically captures the state of your code before each prompt, so you can
+
+quickly undo changes and rewind to an earlier state if anything gets off track.
+
+Developers who don't know about checkpoints usually rely on a few traditional methods,
+
+but none of them fit well into a fast AI workflow.
+
+The first is undo.
+
+With CTRL Z or CMD Z, it works fine when you change a few lines in one file.
+
+But when cloud updates several files together, undo gets confusing.
+
+Which file changed first?
+
+How many times should you undo?
+
+Did you just remove something important?
+
+Undo quickly turns into guesswork.
+
+The next option is a git commit.
+
+Version control is powerful, but it is not designed for constant micro-experiments.
+
+You can't commit after every change cloud makes.
+
+To create a safe point with git, you have to stage files, write a message and commit.
+
+That often leads to messy commits like test, in-progress, or ignore, which clutter your
+
+version history instead of helping you.
+
+The last option is a manual backup.
+
+Sure, you could copy your project folder or create a zip file, but in real development,
+
+that takes time and breaks your concentration.
+
+Most people simply forget and by the time something breaks, there is no reason to backup to restore.
+
+That way checkpoints come to the rescue.
+
+So how do checkpoints work?
+
+As you work with cloud code, checkpointing captures the state of your code automatically.
+
+You don't press a save button, and you don't plan for it.
+
+Every prompt you submit triggers a silent snapchat before cloud touches anything.
+
+And checkpoints are saved with your session, even if you close your terminal, you can resume
+
+that session later and still rewind.
+
+Here are the scenarios where checkpoints are essential.
+
+Exploring risky approaches, when cloud misunderstands the prompt, when context gets polluted, when
+
+direction changes mid-session.
+
+Enough theory, let's see checkpoints in action.
+
+I have opened my futureme project or folder inside visual studio code.
+
+These are the files that this folder has.
+
+And under the .cloud folder, I have my settings.local.json.
+
+I no more needed these permissions.
+
+I'm planning to use auto mode since this is a low critical application.
+
+And with that, we left with these four files.
+
+Before you try to start a brand new cloud code session using cloud command, I recommend
+
+you making a change inside the cloud.md file.
+
+So whatever checkpoints that we discussed so far, so those checkpoints, we can only
+
+use if the file modification or creation done by cloud code by using its internal tools
+
+like edit, create, but not with any of the bash commands or Python scripts.
+
+So that's why please make sure you are giving an instruction here inside cloud.md around the same.
+
+So here I will introduce a heading important notice.
+
+And under that, I will simply mention always modify files with the edit or write tools,
+
+never via bash or Python scripts so that rewind checkpoints captured them.
+
+I'm going to attach these futureme folder to this lecture for your reference.
+
+Please make sure you are mentioning the same details inside the cloud.md.
+
+Now I'll get a brand new session of cloud code by simply running cloud.
+
+So so far, this is how my futureme project looks like.
+
+And let's try to make few changes by using cloud code.
+
+And in the same process, we can see the demo of checkpoints.
+
+As of now, inside my application on the left hand side, and on the right hand side, there
+
+is a lot of space.
+
+So I'll tell my cloud code to build something so that that space can be utilized.
+
+But before providing a prompt, I'm going to run a command rewind.
+
+And when you run this command, it is going to show you the checkpoints menu or checkpoints screen.
+
+As of now, there are no checkpoints.
+
+That's why here we have this message.
+
+You can press escape to cancel.
+
+You can also land onto the same rewind menu or screen by pressing escape couple of times.
+
+But since I don't have any checkpoints, nothing is happening right now, though I'm pressing
+
+escape two times.
+
+The prompt is, there is a lot of space both on the right and left side of the application.
+
+Build something in those empty space.
+
+As soon as I press enter, we know behind the scenes cloud will make changes.
+
+And based upon the instructions that we have given inside the cloud.md, obviously the changes
+
+will be done by using internal tools like edit and write.
+
+So it updated my index.html and style.css.
+
+Inside my application, this time I'm able to see something on the left side and right side. This is cool.
+
+Now if I press escape two times, I will land onto the rewind or checkpoint screen or menu.
+
+And here by default, it is going to point to the current state.
+
+In case if I want to roll back the changes that are triggered by my prompt, then I need
+
+to select the corresponding prompt by pressing up arrow.
+
+So far inside this session, I have given only one prompt.
+
+That's why I'm able to see only one prompt checkpoint here.
+
+For now, let's not select any of the checkpoints.
+
+We can try to make one more change, followed by we can see the demo.
+
+I'm pressing escape.
+
+This time I'll give the prompt as, I don't like the colors present inside my application.
+
+Please change them.
+
+But this prompt, my cloud code will make changes around the colors that are present inside my application.
+
+That's why this time I'm able to see a different color as a background of my application.
+
+This way you can try giving any number of prompts and cloud code will keep making the
+
+code changes and whatever code changes that it has done by using its internal tools for
+
+them, it will create the corresponding checkpoints.
+
+This time instead of pressing escape a couple of times, I will run the rewind command, which
+
+will take us to the checkpoints menu.
+
+So there are two prompts that we have given.
+
+If I select the prompt, I don't like the colors present inside my application, then whatever
+
+changes that are done as part of these prompts will be reverted.
+
+So here there is a summary as well.
+
+There are changes in 21 lines of style.css file.
+
+So I have selected that and pressing enter.
+
+And here we are going to have a menu on what we want to restore our rollback, whether we
+
+want to restore both code and conversation or only conversation or only code.
+
+We also have summarize from here or summarize up to here.
+
+At the top, you can also see some help text explaining you the purpose of that corresponding option.
+
+I'll go with the very first one, which will restore both my code and conversation before
+
+these prompt message.
+
+Yet they also highlighted bash changes to other files are not undone.
+
+So any changes that you have manually done behind the scenes without the cloud code or
+
+any changes that cloud code has done by using bash or Python other than internal tools like edit or write.
+
+So those changes also will not be restored.
+
+So that's why we have added the instruction inside the cloud.md.
+
+If you really want to leverage this checkpoint feature in your enterprise application, please
+
+talk with your team and make sure you are adding the instruction inside the cloud.md file.
+
+As soon as I press enter here, the same prompt that we have given will appear.
+
+But behind the scenes, the code changes might have reverted.
+
+So that's why inside my application, I'm able to see the previous color.
+
+Now I will remove this prompt and press escape a couple of times so that the checkpoints will appear.
+
+This time there is only one checkpoint, which is the very first prompt that we have given.
+
+I have selected that and as part of this prompt, cloud has made changes in three files with
+
+145 line changes.
+
+I selected that and pressing enter, I will select restore code and conversation.
+
+Are you seeing that the conversation is also deleted inside my cloud code session and the
+
+code changes are also reverted.
+
+That's why I'm able to see a lot of space on the left and right side of this page.
+
+Now remember I said checkpoints are saved with your session.
+
+That also means they are tied to that session.
+
+Other sessions can't see them.
+
+Though checkpoints are powerful, but they do have some limitations.
+
+The first one is files that only bash commands touch are not tracked by checkpoints.
+
+For example, if cloud code runs rm file.txt by using some bash command, we know behind
+
+the scenes what is going to happen.
+
+This file will be removed from the folder.
+
+But if you rewind using a checkpoint, this file will not come back, will not be restored
+
+because checkpoints track changes made through cloud's file editing internal tools.
+
+Second limitation is manual changes you make outside cloud code are not captured.
+
+If you edit, create or delete a file yourself during a session, cloud code has no record of it.
+
+And third limitation, checkpoints don't last forever.
+
+By default, we know sessions are cleaned up after about 30 days.
+
+So when a session is getting cleared, the checkpoints associated will also be deleted.
+
+So think of checkpoints as your local undo and git as your permanent history.
+
+They complement each other.
+
+Checkpoints are fast and frictionless, but they only cover cloud's direct file edits.
+
+They live inside your session.
+
+They only exist on your machine, and you can't share them with other developers.
+
+You also need a cloud code session to rewind to one of the checkpoints.
+
+That's where git comes in.
+
+Before you give cloud any large task, commit your current working state.
+
+For example, create a feature branch and commit everything.
+
+If something breaks, you simply run git reset command, which brings you right back.
+
+Unlike checkpoints, git history survives beyond 30 days, travels with your repo, and works
+
+across your team.
+
+So use git when you need long-term memory, team collaboration, or CI-CD traceability.
+
+Checkpoints cover your session, whereas git covers everything else.
+
+And we will explore git workflows with cloud code in detail in an upcoming section.
