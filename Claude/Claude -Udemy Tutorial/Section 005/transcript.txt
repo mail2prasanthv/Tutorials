@@ -1,0 +1,1576 @@
+40. Hooks - Turn Hopes Into Guarantees in Claude Code
+
+Welcome to the new section.
+
+Inside this section, we're going to talk about hooks.
+
+Hooks is another beautiful concept that is supported by Claude Code.
+
+First, let's try to understand what are these hooks followed by we can see various examples
+
+by the end of this section.
+
+Let's take a scenario.
+
+You told someone to make sure to lock the door whenever they are leaving.
+
+They respond saying that sure I will do.
+
+And most of the days they follow your instructions, but some random days they forget to close the door.
+
+Now to solve this problem, instead of relying on their memory, this time, if you install
+
+an auto log, the door is going to lock itself the moment it closes.
+
+This time, no remembering, no forgetting, no hoping.
+
+It just works all the time without any issues.
+
+If you bring the same analogy to the Claude Code, giving instructions to the Claude Code
+
+by using CLAUDE.md skills and rules, it is like requesting Claude Code to follow our instructions.
+
+In most of the scenarios, Claude Code is going to follow them, but there'll be some rare
+
+scenarios or some bad days where Claude Code may not follow your instructions.
+
+That means Claude Code does not guarantee you that it is going to follow your instructions
+
+that are provided by CLAUDE.md or skills or rules hundred percent of the times.
+
+If you have a requirement that you want to be executed a hundred percent of the times
+
+by the Claude Code, then you need to give such instructions by adopting hooks concept.
+
+So what exactly are hooks?
+
+In simple terms, hooks are user defined shell commands or JavaScript code or Python code
+
+or any other code that run automatically at specific points during Claude Code's lifecycle.
+
+Think of hooks like event listeners in JavaScript, just like how we register a command in JavaScript,
+
+which is going to fire whenever a specific event happens.
+
+In the similar lines, the hooks will be triggered by the Claude Code whenever a specific event
+
+occurs inside Claude Code's lifecycle.
+
+Using hooks, we are going to define the rules and Claude Code is going to enforce them, not
+
+because the AI choose to, but because the system is right to execute them a hundred
+
+percent of the times.
+
+The hook is going to be executed every single time.
+
+There won't be any exceptions throughout this section.
+
+I want you to remember one critical word, which is deterministic.
+
+When you provide some instructions by using CLAUDE.md or tell Claude like always run the
+
+formatter after editing the file, that's a suggestion that you are giving the AI might follow it.
+
+It probably will, but there is no guarantee, which means it is non-deterministic in nature.
+
+But by using hooks, we are going to flip that completely.
+
+Hooks are not suggestions. They are code.
+
+They execute with certainty, just like a CI pipeline runs on every commit, whether the
+
+developer remembers or not.
+
+Now let's try to understand why do hooks exist?
+
+Hooks they are going to guarantee three things.
+
+The first one is automation.
+
+When we want certain actions to happen every time, like formatting the code after every
+
+edit, those kinds of actions can be achieved by using hooks.
+
+The next guarantee provided by the hooks is protection.
+
+You may want to block certain actions entirely, like preventing edits to your production config
+
+file or your environment folder, which has secrets.
+
+So you're going to provide all these instructions by using CLAUDE.md, but there is a good chance
+
+some random day or some bad day, the Claude Code may not follow your instructions.
+
+These kinds of scenarios can be easily handled by hooks.
+
+We can define a hook to protect our code so that Claude Code cannot make changes inside
+
+sensitive files.
+
+The third guarantee that hooks they are going to provide is awareness.
+
+Whenever you want to know what's happening, like getting a desktop notification the moment
+
+Claude finishes a task and is waiting for your input.
+
+In this kind of scenarios also, you can request Claude Code to send a notification to your
+
+Slack or to your desktop notifications.
+
+This kind of awareness notifications can be easily achieved by adopting Claude Code hooks.
+
+We're going to see examples for all these scenarios.
+
+Without hooks, all three of these depend on the AI's judgment, whereas with hooks, they
+
+depend on your code.
+
+And code does not forget, code does not get creative with your rules, it just runs every single time.
+
+So to sum it up, hooks are the bridge between hoping Claude does the right thing and guaranteeing it.
+
+They turn your preferences into enforceable rules.
+
+Let me take a few scenarios.
+
+What are the pain points that we may face without hooks?
+
+Let's imagine you are working with the Claude Code on a day and it just edited five files
+
+for you based upon your prompt. It's brilliant.
+
+It is working perfectly.
+
+But now your code formatting is all messed up.
+
+The Prettier, which is going to take care of formatting the JavaScript code, it did
+
+not run, though you have provided instructions to the Claude Code by using CLAUDE.md file.
+
+To solve this problem without hooks, you're going to fix it manually.
+
+Next time the same thing happens.
+
+So if you're doing the same task multiple times manually, then you're going to think
+
+which is, I wish Claude would just run Prettier every time it edits a file.
+
+But here is the thing. Claude is an AI.
+
+It might run Prettier or it might forget, there is no guarantee.
+
+So this is a classical example where hooks, they're going to help us.
+
+Now let's take an another scenario.
+
+You have an .env file with secrets, API keys, database passwords.
+
+You have told Claude Code specifically by mentioning instructions under the CLAUDE.md saying that
+
+don't touch that file.
+
+But what if in the middle of a long session, it decided to helpfully fix your .env.
+
+In this kind of scenarios, you're not going to have any safety net, but by using hooks,
+
+we can have a safety net, which will block the Claude Code from accessing sensitive files.
+
+And this is the last scenario that I have.
+
+Let's imagine you have given some complex tasks to the Claude Code.
+
+In general, it may take some five minutes to complete that task.
+
+But after giving these tasks to the Claude Code, you went to make a coffee or you're
+
+not watching the terminal and you forget about the task that you have given to the Claude Code.
+
+But behind the scenes, Claude Code might have completed the task or it might be waiting
+
+for your approval.
+
+In this kind of scenarios, the Claude Code is going to sit idle until you remember about
+
+the presence of Claude Code.
+
+Here also, you're going to have a wish.
+
+The wish is it would be nice to get a notification from the Claude Code, like a tap on the shoulder
+
+saying, Hey, I'm done. Come back.
+
+These kinds of problems also can be solved easily by using hooks.
+
+I know you may have too many questions about hooks, how they are going to work.
+
+The plan is by the end of this section, we are going to work on some examples around hooks.
+
+And based upon the knowledge that you gain around the hooks, you can tweak them to any
+
+level in your real projects.
+
+
+
+
+41. Your First Hook - Make Claude Code Tap You on the Shoulder
+
+Let's try to create a simple hook by referring to the official documentation.
+
+Inside this documentation website, if you click on this build with Claude Code here inside
+
+this page, there is an automation section.
+
+Under this, you need to click on this automate with hooks.
+
+So here there is a good introduction about the hooks, which we already discussed in the
+
+previous lecture.
+
+If you scroll down, there are instructions to set up our very first hook.
+
+So this hook, it is going to help us to create a desktop notification, which will alert the
+
+user whenever Claude is waiting for the user input instead of the user watching the terminal continuously.
+
+Hooks has to be configured under the settings.
+
+We know when we are working with the Claude Code, the settings can be defined at various places.
+
+Here they are considering the setting.json file present under the user home directory.
+
+But I'll try to create these hook related configurations inside the project related
+
+settings.json file because I want to pass on this file to you through GitHub.
+
+Let me copy these entire hook configurations.
+
+Whatever changes that I'm going to make throughout this section, they are going to be available
+
+under the branch name hooks.
+
+If you have any questions about the code changes that we're going to discuss throughout this
+
+section, please refer to this branch.
+
+Inside our job portal UI project, we have settings.json file under the .claude folder.
+
+As of now, this is the content that we have.
+
+Inside this file, we know we can make various kinds of settings.
+
+Right now we are interested about hooks related settings.
+
+We already have this enabled plugins related setting.
+
+What I have to do is, before I try to paste the new hook related configurations, I need
+
+to mention comma followed by I can paste the hooks related configurations.
+
+But whatever content that we have here, it assumes our settings.json file is an empty file.
+
+That's why they have given these starting open and closing braces since we already have them.
+
+What we have to do is we have to copy only the hooks related configurations.
+
+So let me copy them.
+
+Now I'm going to paste it here.
+
+So as you can see right now, our settings.json has various settings related to plugins and hooks.
+
+So all of them, they are going to be separated by using comma.
+
+At the top, we are going to have parent opening braces.
+
+And at the end, we have closing braces as well.
+
+Let's try to understand what is happening with these configurations.
+
+All these configurations are following that JSON format.
+
+So the key for the JSON object here is hooks.
+
+With these hooks, we are telling to the Claude Code, I'm trying to provide all the hook related configurations.
+
+And again, inside these hooks object, we can provide any number of hooks configurations.
+
+So all of them, they need to be separated by comma.
+
+We're going to update this file with various other hooks configurations as well in the
+
+coming lectures.
+
+For now, we only have a single hook configuration.
+
+Whenever we are trying to make a hook configuration, first, we need to mention what is the event name.
+
+So here the event name is notification.
+
+There are many other supported event names by the Claude Code.
+
+We're going to discuss about that in the next lecture.
+
+With this notification event name, I'm telling to the Claude Code, please send a notification
+
+to me whenever my requirements are matching.
+
+After this event name, we need to mention the square brackets because this is going
+
+to act as an inner array for notification event type.
+
+Inside this array, we can pass any number of configurations.
+
+As of now, I have only one configuration.
+
+So what is this configuration?
+
+First, by using the matcher, I'm providing empty string with the empty string we're telling
+
+to the Claude Code, regardless of which tool that you are trying to leverage, please execute my hook logic.
+
+In case if we want to execute this hook notification logic only for a given set of tools, then
+
+we need to mention such tool names like edit is one tool, grep is another tool.
+
+For now, since I'm trying to execute this hooks configuration for all kinds of tools
+
+that are supported by Claude Code, I'm trying to provide empty string here. Not even empty.
+
+We just have to make sure to mention double quotes without any space.
+
+Next we need to mention the actual hooks configuration.
+
+So this hooks element name will be same as whatever we have at the line number 5.
+
+But the line number 5 hooks represents all the hooks configurations that we are configuring
+
+inside our project.
+
+But the line number 9 hooks, it represents a configuration related to these notification event type.
+
+So these hooks configurations, they are going to be executed only for the events of type notification.
+
+Against these hooks, we need to mention square bracket because this is going to act as an inner array.
+
+So here we're trying to execute only a single hook configuration.
+
+But if required, we can execute multiple hook configurations as well.
+
+Whenever we're trying to provide hooks configuration for an event type, first we need to mention
+
+matcher followed by the hooks.
+
+And under these hooks, we can mention various hooks configuration.
+
+Under each hooks configuration, we need to mention what is the type of the hook.
+
+So here the type is command.
+
+By mentioning command value, I'm telling to the Claude Code, please execute the command
+
+that I'm trying to provide.
+
+So what is that command?
+
+This is the entire command that I'm requesting Claude Code to execute whenever notification
+
+event type is triggered.
+
+So the type is command and the actual command we need to pass by using this command key.
+
+So if you try to understand this command, this is specific to macOS.
+
+If you are looking for your own operating system related command, then you need to click
+
+on this link, which is going to take you into this page.
+
+So here they have provided the hook configuration for the macOS, Linux and Windows PowerShell as well.
+
+So based upon your operating system, please configure the command value.
+
+So for the macOS users, let me try to explain to you, what is the purpose of these command value.
+
+We're telling to the Claude Code, please execute these entire command by using bash terminal.
+
+So the command is osascript.
+
+osascript is an utility file inside the macOS, which is going to take care of executing an
+
+AppleScript from the terminal itself.
+
+So what is AppleScript?
+
+AppleScript is a macoscripting language using which we can automate certain system level tasks.
+
+So by using this, I'm telling to the macos to display a notification with the value as
+
+Claude Code needs your attention and with the title as Claude Code.
+
+We need to mention these escape characters because we don't want to construct this double
+
+quote as the ending double quote for the starting one.
+
+Now I have saved these hook configuration.
+
+Let me open that terminal and I'm going to start a new Claude Code session.
+
+Inside this Claude Code session, I'm going to provide a random request to the Claude Code.
+
+The request is create a test.txt file.
+
+So when I submit this prompt, I know behind the scenes, Claude Code is going to work to
+
+create a file based upon the name that I have created.
+
+And during the same process, it is going to ask my permission to create the file.
+
+That means Claude Code is going to wait for my input before proceeding with the task.
+
+And in this kind of scenarios, behind the Claude Code lifecycle, a notification event
+
+type will be triggered by the Claude Code actual business logic.
+
+And since we have defined a hook configuration for this notification event type, this logic
+
+will be executed.
+
+So we're trying to execute for all tools supported by the Claude Code.
+
+So this command will be executed and we're going to get a notification inside our system.
+
+So what I can do is, I can execute this command, followed by, I will move away from that window.
+
+Let's imagine right now, my Claude Code is working behind the scenes on a complex task,
+
+and I'm doing parallelly some other work inside my system.
+
+So now as a user, I don't have to keep looking at the terminal.
+
+When Claude requires my attention, it is going to trigger a notification.
+
+So that notification you'll be able to see here.
+
+So this is the title and this is the notification content.
+
+If required, you can also send notifications to your Slack or any other place.
+
+For this notification to work, please make sure you have not enabled focused mode or
+
+do not disturb mode inside your macos.
+
+Similarly, inside Windows also, please make sure you have not disabled any notifications.
+
+Inside Mac system settings, you need to look for notification settings and please make
+
+sure that notifications are enabled and inside these application notifications, you need
+
+to look for an application with the name script editor, but this script editor, please make
+
+sure all these notifications are enabled.
+
+Then only the notification is going to appear on your desktop.
+
+In other operating systems also, you need to make sure that notifications are enabled.
+
+Otherwise though Claude Code is sending the notifications, your operating system will
+
+suppress them and you won't be able to see them.
+
+So these are the logic that we have written to trigger a notification by using hooks.
+
+For your reference, I have mentioned the same inside the slides as well.
+
+And inside the slide, I have mentioned the template that we need to follow whenever we
+
+want to create a hook.
+
+So just under these parent hooks, we need to mention the event name.
+
+And I'm going to show you what are the various types of events that are supported by ClaudeCode
+
+in the next lecture, followed by matches.
+
+By using this matcher, we need to mention a tool name or pattern for which the given
+
+set of hooks has to be executed.
+
+Under each event name, after the matcher, we need to mention hooks again, and at this
+
+inner array, we can configure various hooks configurations by using this type and command.
+
+The valid values for that type will be command, HTTP, prompt, agent.
+
+In case if you are looking to execute some shell script or some bash commands, you can
+
+use these type as command.
+
+Otherwise if you are looking to trigger some HTTP endpoint, you can use that type as HTTP.
+
+In case if you are looking to send a prompt message as part of your hook to the Claude
+
+Code or to the LLM model, please use this prompt as a type.
+
+In case if you are looking to take help from an agent as part of your hook logic, then
+
+you need to mention the type as agent.
+
+Before we try to close this lecture, let me highlight you about the advantages of hooks
+
+compared to the CLAUDE.md rules and skills that we have discussed so far.
+
+The very first advantage is the logic that you define inside the hook, they are going
+
+to be executed always 100% of the times.
+
+They are deterministic in nature.
+
+The next advantage is, whatever hooks configurations or the hooks logic that we provide, they are
+
+not going to be loaded into the context window of the Claude Code.
+
+Because the hooks, they are going to be executed externally.
+
+Since these are not executed within the context window by the Claude Code, they won't be cost
+
+involved unless hook returns some additional context.
+
+For example, in the scenarios, if you are using the hook type as prompt or agent under
+
+such scenarios, your hook may provide some additional context to the original context
+
+window where the session is running.
+
+But most of the times we are going to write our hooks of type command, which means the
+
+Claude Code will simply execute the hooks command by using bash mode due to which we're not
+
+going to disturb anything around the context window and it is also not going to attract any cost.
+
+Hooks are always they're going to be executed in an isolated manner.
+
+I hope you're clear with the first demo of the hook.
+
+Please make sure you're also trying these examples inside your system as well.
+
+42. Before You Build Hooks, Understand Hooks -The Full Documentation Tour
+
+Inside this lecture, let's try to explore the official documentation of hook so that
+
+we get better understanding of this concept.
+
+If you scroll down here, they have given many other examples on what type of tasks we can
+
+automate by using hook.
+
+For example, we already explored about get notified when Claude Code needs input.
+
+We can also automate auto-formatting of the code after Claude Code edits our file, block
+
+edits to protected files, re-inject context after compaction.
+
+So these are all the scenarios, please explore them and if they suit for your requirements
+
+in your projects, please adopt them and test end to end.
+
+Let's explore a few of them.
+
+We already discussed about this notification example in the previous lecture.
+
+The next one is about the auto-formatting the code after edits.
+
+So this hook, it is going to run prettier on every file Claude edits so that formatting
+
+stays consistent without manual intervention.
+
+By using this hook, we are making sure that Claude Code is going to auto-format the code
+
+every time it makes changes inside a file.
+
+Without hook, we may have to give instructions to the Claude Code and those instructions may
+
+be followed or may not be followed by the Claude Code.
+
+So here, if you try to understand the hooks configuration, so first we have this top configuration
+
+with the name hooks.
+
+Next, we have to mention the event name.
+
+So in this scenario, the event name will be PostToolUse.
+
+We know whenever Claude Code want to edit a file, it is going to use tools like Edit or Write.
+
+If it is a brand new file, it is going to use the Write tool, whereas if it is updating
+
+the existing file, it is going to use the tool Edit.
+
+So with the PostToolUse, we are telling to the Claude Code, once you are done using
+
+your tool, please execute these hooks configuration.
+
+Whenever Claude Code is done using a tool, it is going to trigger an event with the name
+
+PostToolUse, the same we are trying to catch.
+
+As part of this event, we are again executing a matcher.
+
+This time, instead of giving empty string, we have given tool names like Edit|Write.
+
+So between these tool names, we have to use this pipe symbol.
+
+So with this, we are telling to the Claude Code, if the tool is of type Edit or Write,
+
+then please execute these hooks configuration.
+
+In case if the tool is related to search or grep or any other tool, then these hooks configuration,
+
+they are not going to be executed.
+
+So once this matcher is satisfied, as part of the hooks configuration, we are trying
+
+to execute a command.
+
+So that's why the type is command, whenever we are using the type as command, we need
+
+to provide the command value by using this command key.
+
+So here, this is a command that we are giving.
+
+So by using this command, we are making sure we are executing the prettier, which is going
+
+to take care of auto-formatting the JavaScript code.
+
+Let's scroll down.
+
+Next, we have block edits to protected files.
+
+This is an example that we are going to see a demo in the next lecture.
+
+Since this is an important scenario, I'll make sure to implement this hook and show
+
+you a demo in the next lecture.
+
+For now, let's not worry about this hook.
+
+Let me scroll down, scroll down, scroll down.
+
+By using this hook example, they are trying to re-inject the context after the compact operation.
+
+We know whenever Claude context window fills up, the compact operation will be triggered
+
+and it is going to summarize the conversation to free the space.
+
+So during the compact operation, few of the important details may get ignored by the Claude Code.
+
+If you have a scenario where you want a given instruction to be always available inside
+
+the Claude context, even after the compact operation, then you can use this hook.
+
+So here they are using the event name as SessionStart.
+
+So during each SessionStart, we are going to inject our important instruction into the
+
+context of the Claude window.
+
+So whenever the SessionStart event triggered, we are looking for a matcher compact.
+
+So whenever the compact operation is happening, we are making sure to execute this command
+
+as part of this command
+
+we are giving instructions to the Claude Code echo reminder use bun not npm run bun test before commit.
+
+So this hook will always make sure even after the compact operation, these instructions
+
+will be injected into the Claude context window.
+
+So since we are echoing this entire instruction into the Claude Code session, these details
+
+will be added into the context window automatically.
+
+Let's scroll down.
+
+We have many other hooks.
+
+Please explore them.
+
+Since we have very limited time, I'm not discussing all of them.
+
+If you keep scrolling down, you will see some important information.
+
+One such information is how hooks work.
+
+As part of hook configuration, at the very starting, we are configuring the event name.
+
+So these are all the events that are supported by the Claude Code.
+
+The events like SessionStart, UserPromptSubmit, PreToolUse is an important event.
+
+This event will be triggered by the Claude Code before it tries to invoke a tool.
+
+We also have events like PermissionRequest, PermissionDenied, PostToolUse, Notification,
+
+SubagentStart, SubagentStop, TaskCreated, Stop, StopFailure
+
+please read all this information.
+
+And based upon your requirement, you may have to use one of these event name.
+
+After the event name is decided, you may have to provide a matcher also.
+
+Let's wait for a few seconds to discuss about matcher.
+
+After matcher configuration, under the hooks configuration, first, we need to configure
+
+what is the type of hook.
+
+So these are all the valid values.
+
+Most of the times we end up using command.
+
+The other valid values are HTTP, prompt, agent.
+
+We are going to explore about them in few seconds.
+
+So whenever we are configuring a hook, the Claude Code will try to send some input to
+
+that hook and it also expects an optional output as well.
+
+In case if you want to send some feedback back to the Claude Code from your hook logic,
+
+you can definitely do that by returning some output.
+
+But always the Claude Code is going to send some input to your hook.
+
+Hooks communicate with the Claude Code through standard input, standard output, standard
+
+error and exit codes.
+
+So if you try to understand what kind of information that we receive from Claude Code as part of
+
+the hook input, it sends the information like session ID, what is the current working directory?
+
+What is the hook event name?
+
+What is the tool name that right now that Claude Code is trying to use?
+
+What is the tool input?
+
+So inside your hook logic, if required, you can read all these hook input data and accordingly
+
+you can execute your logic dynamically.
+
+So your script can parse the JSON and act on any of these fields.
+
+If the event name is of type UserPromptSubmit, then hooks get the prompt text as an input
+
+instead of this JSON.
+
+In the scenario of SessionStart, the hooks get the source as the input as part of the source
+
+the Claude Code is going to provide values like startup, resume, clear, compact.
+
+So this information is going to help you on how the session is getting started.
+
+Is it getting started as part of the startup operation or the resume command or the clear
+
+command or the compact command?
+
+You can also explore common input fields.
+
+Coming to the hook output, as part of the hook output, our hook logic, they can tell
+
+Claude Code what to do next by writing to the standard output or standard error and exiting
+
+with a specific exit code.
+
+For example, for these, for a PreToolUse event type hook, we can send some output by
+
+using echo command and also we can exit by using various exit codes.
+
+For example, if your script is providing exit 0, then you're telling to the Claude Code to
+
+continue with the action, whereas with the exit 2, you're telling to the Claude Code to
+
+block the action by writing a reason to the standard error and the Claude receives that
+
+as a feedback so that it can adjust.
+
+Apart from 0 and 2, if you send any other exit code, the action is going to proceed.
+
+You can also send some structured JSON output from your hook logic.
+
+For example, if there is a hook for the event type as PreToolUse, you can deny a tool
+
+call and tell Claude why are escalated to the user for approval by sending this structured
+
+JSON output from your hook logic.
+
+So under the hook event name, you need to mention PreToolUse and the decision as deny
+
+and the permission decision reason.
+
+By leveraging this structured JSON output, the Claude Code is going to continue with its logic.
+
+Let's scroll down, scroll down, scroll down.
+
+And here we have information about matchers.
+
+We already discussed about matchers.
+
+So most of the times under this matcher, you're going to mention the tool name, but based
+
+upon the event name, this matcher valid values will change.
+
+So here there is a clear information provided.
+
+So for these event names, the tool name has to be provided.
+
+Whereas for the SessionStart, the matcher valid values will be startup, resume, clear, compact.
+
+Please explore these information and based upon the event name, please make sure you
+
+are using a valid matcher.
+
+In case if you don't want to enforce any restrictions, you can mention the empty string against to the matcher.
+
+After the matcher, we also have some information around the if field as well.
+
+By using if field, we can filter hooks by tool name and arguments together.
+
+So here if you see, they're using the event name as PreToolUse and they have defined
+
+the matcher as bash.
+
+So this hook configuration will be executed for all kind of bash commands, but we don't
+
+want that to happen.
+
+In case if you are looking, these hook configuration needs to be executed only when you are executing
+
+git related bash commands, then you can use these if condition.
+
+So by using these if, I'm providing some condition.
+
+So if the bash commands starts with the git, then only this command is going to be executed.
+
+Otherwise the entire hook logic will be ignored by the Claude Code.
+
+Next if you scroll down, you'll be able to see what are the valid locations where we
+
+can configure the hooks.
+
+Right now we have configured our hook under the project.
+
+Similarly you can configure inside your user directory.
+
+In case if you don't want to share your hooks with others, you can configure them under
+
+the settings.local.json.
+
+The Claude Code admins also, they can configure some hooks, which should be used by the organization wide.
+
+Apart from this, the hooks also can be provided under the plugins.
+
+And even while you are defining a skill or an agent under the frontmatter, you can configure a hook as well.
+
+If you want to visually check the hooks that are active inside your system, you can execute
+
+these hooks command.
+
+For example, here inside my Claude Code session, if I execute the slash command hooks, it is
+
+going to show me hooks configuration for the tool events.
+
+Here it is going to show me all the event name along with the hook details.
+
+So as of now inside our project, we only have one hook against the Notification event type.
+
+That's why next to the Notification, I'm able to see a number one.
+
+So let me press enter, and here there is a hook configured for my entire project.
+
+So if I press enter again here, I'll be able to see what is a hook that is configured.
+
+The hook is of type command, and this is the command that it is going to be executed by my Claude Code.
+
+So I can enter to confirm, escape to cancel.
+
+But I can't update the hooks configuration from this window.
+
+As of today, this hooks command will only allow you to view the hooks details.
+
+But in case if you are looking to update or edit, you need to go to the settings file.
+
+So let me press enter, and these are the command details.
+
+So these are event name, matcher is all, type is command, and this is the source, and this
+
+is the actual command to modify or remove this hook.
+
+It is suggesting to edit the settings.json directly or ask Claude to help.
+
+In case if you want to disable all hooks at once, you can configure this property inside
+
+your settings.json.
+
+So the property is disable all hooks with the true, and that is going to disable all hooks.
+
+There might be some scenario where inside a testing environment or while you are doing
+
+some demos, you don't want any hooks to be executed.
+
+You can communicate that as well to Claude Code to ignore all hooks by using this property.
+
+If you keep scroll down, we have important information on how we can build a prompt based hooks.
+
+So far we explored about command based hooks, but we may have to build these prompt based
+
+hooks in the scenarios where we want the decision to be taken by the LLM model.
+
+So for the decisions that require judgment rather than deterministic rules, we need to
+
+use type as prompt.
+
+So instead of running a shell command, Claude Code sends your prompt and the hooks input
+
+data to a Claude model, which is Haiku by default to make the decision.
+
+We can specify a different model as well with the model field.
+
+So the model's only job in this kind of scenario is to return yes or no decision as a JSON
+
+ok with the true if the action needs to be proceed, whereas if the action is to be blocked,
+
+it has to respond with ok as false along with the model's reason.
+
+So the model reason will be fed back to the Claude so it can adjust.
+
+So here they have given an example.
+
+Whenever the Claude Code decided to stop the current task execution, it is going to trigger
+
+a event of type Stop.
+
+As part of these event type, we are trying to configure a hook of type prompt.
+
+If the type is prompt, then you need to provide the prompt by using these prompt field.
+
+So under this prompt field, we are telling to the Claude Code to check if all the tasks
+
+are complete, if not respond with ok as false.
+
+When we give a task to complete maybe 10 different subtasks, and once the Claude Code is done
+
+with all these 10 different subtasks, it is going to trigger the Stop event and as part
+
+of these Stop event, we are making sure by using this hook to reconfirm with the Claude
+
+one more time if it has taken all the tasks and the subtasks that we requested to handle.
+
+Next we have information around the agent-based hooks.
+
+When the verification requires inspecting files or running commands, we need to use type as agent.
+
+Unlike prompt hooks, which makes a single LLM call, agent hooks spawn a sub-agent that
+
+can read files, search code, and use other tools to verify conditions before reaching a decision.
+
+So basically for simple judgments, you can use prompt-based hooks, whereas for the complex
+
+judgment task, you can use agent-based hooks.
+
+So here they have given an example, whenever Claude is trying to end its task execution,
+
+we know it is going to trigger the Stop event type.
+
+As part of the Stop event, we have configured type as agent, and under this type also we
+
+need to provide the prompt.
+
+The prompt is verify all unit tests pass, run the test, suit, and check the results.
+
+By using this hook, we are making sure whenever the Claude Code is done with its tasks that
+
+we have asked to complete, towards the end, before it tries to stop the session, we are
+
+telling to the Claude Code, please spawn up a new sub-agent and by using this sub-agent,
+
+please run all unit tests and make sure everything is passed.
+
+If something is not passed, then Claude Code is going to rework, rework, rework until all
+
+unit testing is completed.
+
+So by using these Stop related hooks, we are making sure that the Claude Code is not missing
+
+anything and it is not providing us some defective code.
+
+Next we have information around the HTTP hooks.
+
+These hooks are very useful when you want to post event data to an HTTP endpoint instead
+
+of running a shell command.
+
+So the endpoint receives the same JSON that a command hook would receive and standard
+
+input and return results through HTTP response body using the same JSON format.
+
+So here there is an example, the event type that they are handling here is PostToolUse.
+
+So after every tool use, they're trying to send that information to this URL and these
+
+are the security information and these are some environment variables.
+
+I hope you are clear about all this information.
+
+I know this is exhaustive.
+
+Please take some time and try to read all this official documentation.
+
+From the next lecture, I'm going to show you more examples around hooks so that you will
+
+eventually comfortable writing your own hooks.
+43. Guard Your Code - Block Secrets & Giant Files with PreToolUse Hooks
+Let's try to build some hooks that solve some real problems that developers face in their projects.
+
+The very first scenario that I want to handle by using the Claude Code hooks is, sometimes
+
+when we give instructions to the Claude Code, it may end up creating some passwords or any
+
+sensitive fields directly inside the source code, which is not recommended in any programming language.
+
+So these type of actions I want to stop that is going to be performed by the Claude Code.
+
+Even though I give instructions of these inside the CLAUDE.md, sometimes Claude Code may not follow.
+
+Since it is a non-negotiable for any project, I want to make sure that there is a safety
+
+net by using Claude Code hooks.
+
+Under the hooks, we already have one hook of type notification event type.
+
+This time I want to create a hook that handles a event of type PreToolUse.
+
+We know whenever Claude Code want to make any code changes, it is going to use some tool
+
+like write edit.
+
+So that's why I have to use PreToolUse.
+
+Before Claude Code try to use some tool and update our code, we need to make sure to execute
+
+our hook and accordingly take an action.
+
+So since under each event type, we can write any number of matches and hook configurations here
+
+what I have to do, I have to mention square bracket, which indicates an array inside JSON.
+
+Let me mention curlybrace here.
+
+Since we can write any number of hooks configuration, all those hook configuration, they have to
+
+separated by curlybrace.
+
+So under the notification event type, we have only one hook configuration.
+
+Similarly, under the PreToolUse, we are trying to write the very first hook configuration.
+
+So the first field that I have to mention is matcher.
+
+So by using this matcher, I'm trying to restrict these hook execution for only of type tool
+
+with the name write and edit.
+
+So whenever these tools are going to be executed, since we are using PreTool, before the invocation
+
+of these tools, our hook logic is going to be executed.
+
+So after matcher, I'm trying to provide hooks configuration by using hooks.
+
+And under this hooks object, we need to make sure to provide the type as command.
+
+And this is the command that I want to execute.
+
+So this time I'm going to define all my logic inside a Python file.
+
+Since my requirement is complex, I cannot achieve that by using some shell script or
+
+some bash command.
+
+So that's why I'm going to write all my logic inside a Python file with the name secret-guard.py.
+
+The same I'm telling to the Claude Code to execute that by using python 3 command.
+
+So python 3 command is going to help us to execute the logic present inside a Python file.
+
+For this hook to work properly inside your system, please make sure you have installed Python.
+
+Otherwise the Python code cannot be executed by Claude Code
+
+and with that, your hook is not going to work.
+
+After saving these changes, as the next step, we need to create this Python file.
+
+What I'll do is, under the .claude folder, I'm going to create a subfolder with the name hooks.
+
+And inside this subfolder, I will try to create a new file with the name secret-guard.py.
+
+So the same file path we need to provide under this command value, first the command name,
+
+which is Python 3.
+
+And to this command, we are passing the path of the Python file where it is located.
+
+If you try to understand this Python source code on a high level, here we are checking some patterns.
+
+The patterns are related to Anthropic API key, OpenAI Stripe key, GitHub token keys,
+
+hardcoded passwords, hardcoded API key, hardcoded secret.
+
+If the source code that is going to be written or updated by the Claude Code has any of these
+
+patterns, like if it has a code with the name password or pwd or with these names like api_key,
+
+api_secret, in all these kinds of scenarios, we are going
+
+to stop the Claude Code from writing sensitive password information directly inside the source
+
+code by using these Python source code.
+
+If you are a Python expert, feel free to explore this code.
+
+Otherwise you can try to implement the same logic in your favorite language as well.
+
+You can get this file from the course GitHub repo.
+
+Once this file is pasted, and once the hook is created, we can try to restart the Claude Code session.
+
+Because this time we have created a brand new hook, for the Claude Code to be aware about
+
+this hook, we need to make sure to restart the session.
+
+So let me type Claude again.
+
+Once the Claude session started, this time if you execute the hooks command, apart from
+
+notification against to the pre tool use event as well, you will be able to see one
+
+hook is configured.
+
+So to test the hook, what I can do is here I can give a simple prompt saying that create
+
+a JavaScript file with the password field and some random value.
+
+So if I press enter, let's see what is going to happen.
+
+After a few seconds, I got this output.
+
+It says, I can see a secret-guard.py hook is active.
+
+It will block any write containing hard code credentials.
+
+Let me create a JavaScript file to test it.
+
+So during the creation of the JavaScript with the content that has password hook that we
+
+triggered by using the Python file, it stopped that tool execution.
+
+What is that tool?
+
+It is the write tool.
+
+Since we are trying to create a brand new file, the write tool execution is stopped
+
+from our hook because it matched with our pattern, which is password.
+
+If you look at the Python source code that we have here, there is a pattern password.
+
+If any of these patterns matches, we are returning with the exit code 2, due to which the Claude
+
+action is being blocked.
+
+Whereas if the Claude Code is trying to update the code with some code, which is not matching
+
+with any of these patterns, then we are going to return the exit code as zero, which gives
+
+a confirmation to the Claude Code to continue with its tool execution.
+
+The tool can be edit or write.
+
+Maybe what I can do is, this time I can ask to create some random JavaScript file.
+
+Create a JavaScript file with some random non-sensitive value.
+
+This time the file should get created.
+
+That's why I got this prompt where the Claude Code is asking for my approval.
+
+If I press enter, the file gets created.
+
+The file is test-data.js.
+
+So this file is created because inside this file, we don't have any of the sensitive information.
+
+Let me go to the file with the name test-data.
+
+As you can see inside this file, there is no sensitive information.
+
+That's why our hook allowed to create this file by the Claude Code.
+
+Let me delete this file since we don't require this.
+
+I hope you are clear on how we have returned this hook.
+
+Now let's try to define one more hook which handles a scenario to control the number of
+
+lines of code that Claude Code can write inside a source file.
+
+In real enterprise applications, some developers, they are going to have some bad habits like
+
+writing a lengthy source file with 5,000 lines of code, 10,000 lines of code.
+
+And that is not a viable solution because the maintainability of the code is going to
+
+be impossible for such a big files.
+
+The same we want to avoid when Claude Code is also updating or creating our source code.
+
+So we can enforce a restriction to the Claude Code.
+
+Never try to update or create a file beyond 500 lines of code.
+
+If the source code is exceeding 500 lines of code, the Claude Code should refactor the
+
+logic into multiple files.
+
+This time also I have to write a hook that handles the PreToolUse event type because
+
+we want the Claude Code to stop writing source code more than 500 lines of code.
+
+So that scenario can be handled only by using PreToolUse.
+
+PreToolUse already has one hook configuration.
+
+This time, since I want to add one more hook under the same event type, what I have to
+
+do, I have to mention comma followed by I need to provide the new hook configuration.
+
+Under the matcher, I have mentioned the tool name as Write pipe Edit, and this is the hook
+
+and this is the command that I want to execute.
+
+This time also I'm trying to use Python programming language to have my hook logic, but the language
+
+can be anything.
+
+If you are comfortable with JavaScript or Node.js or Java, feel free to leverage the same.
+
+So based upon your language, the command will change.
+
+For example, if you are using Node, then the command will have something like NPM for Java.
+
+It will have Java related command.
+
+I hope you understand the idea here.
+
+So now here, if you see, to control the limit of the source code that Claude Code can write,
+
+I need to build a Python file with the name line-limit.py.
+
+This one also I'm going to maintain inside the same hooks folder.
+
+The folder name can be anything, and these hook files can be placed anywhere, but it
+
+is a standard to maintain all these hook files under the .claude folder, and this folder
+
+can separate all the hook files under a folder with the name hooks, the same I'm trying to follow.
+
+Let me paste the new file, this file you can get from the GitHub repo as well.
+
+So inside this also, I have a logic to limit the source code up to 500 lines.
+
+So you can change this number based upon your requirements.
+
+Here if you look at the source code that I have written, if the tool name is right, that
+
+means a brand new file is getting created.
+
+For the right tool, the Claude Code, it is going to provide the entire content as an
+
+input to the hook that it is going to write inside a source file.
+
+So the same content we're trying to return from this function.
+
+In case if the tool name is edit, then the Claude Code, it is only going to provide what
+
+is the new code that it is trying to update in the existing source file.
+
+In this kind of scenario, we're trying to get the file path.
+
+What is the old content that we have inside the file?
+
+What is the new string?
+
+And after executing this logic, we're trying to return what will be the overall content
+
+after the edit operation is completed inside a given file.
+
+So that's the purpose of this function.
+
+If we scroll down here, once we have the file path and the content, we are again checking
+
+the length of the content.
+
+If the number of lines is greater than line limit, then we're trying to block that operation
+
+by using these exit code 2.
+
+Otherwise we are allowing the action by using the exit code 0.
+
+So for our testing, what I'll do is, I will reduce this 500 to 50.
+
+Next I'll go to the terminal and here I will try to exit and restart the Claude Code session.
+
+I'll take one of the source file, maybe let me look for the file with the name job section.jsx.
+
+So inside this file, I'll ask the Claude Code to make some updates.
+
+Please make some random updates to this file.
+
+So if I press enter, I know that file already has 257 lines of code.
+
+Since the Claude Code will try to add new content, the action should be blocked by our hook.
+
+Yes, our hook is working fine.
+
+That's why the Claude Code is giving this response.
+
+There is a line limit hook blocking edits.
+
+The file is 257 lines, well over the 50 line limit enforced by your hook.
+
+Any edit to that file will be rejected.
+
+So to proceed, the file needs to be split into smaller focused modules first.
+
+And Claude Code is asking me whether it want me to refactor this file into smaller components.
+
+I can ignore this.
+
+I hope you're seeing on how this hook is working.
+
+Let me revert back to 500 lines and writing the hook using Python or any programming language
+
+is not mandatory.
+
+The hook logic can be in any format.
+
+You can write using shell script as well.
+
+May be what we can do is inside the next lecture, we can try to define a hook by using
+
+shell script so that you get some confirmation that hook logic can be written in any format.
+
+
+
+44. Don't Touch That - Shell Script Hook to Shield Critical Files
+
+This time I want to create a hook by using the shell script.
+
+The scenario that I want to handle is, I want to stop Claude Code in making any of the changes
+
+in certain sensitive files.
+
+So this is also comes under the PreToolUse.
+
+So just after the second hook that we have under the PreToolUse, I'm going to mention
+
+comma followed by the new hook configurations.
+
+So this is the matcher and under the hooks, I have mentioned the type as command and this
+
+is the command that I need inside my Mac system.
+
+So by using the bash command, I'm asking the Claude Code to execute the shell script present
+
+under this path.
+
+Inside Windows, this bash command may work if you have git installed inside your system.
+
+We know when we install git, it is going to provide git bash and by using git bash, the
+
+bash commands can be executed without any problems.
+
+If you have WSL as well set up inside your Windows, then also this command may work.
+
+In case either git or WSL not set up inside your Windows system, then feel free to provide
+
+the Claude Code to provide the equivalent to Windows configuration for this hook.
+
+If something is not working, don't worry, feel free to send a question to me and I should
+
+be able to help you.
+
+As a next step, I need to create a file with the name protect-files.sh, sh means shell script.
+
+Under the hooks folder, let me create this new file.
+
+You can get this file from the GitHub repo.
+
+So the code that I have written inside the shell script is first, I'm trying to understand
+
+what is the file path that is provided by the Claude Code as part of the hook input.
+
+Using the same file path, I'm trying to understand if the file path matches my protected pattern.
+
+So these are my protected patterns.
+
+At any cost, I don't want my Claude Code to edit any of these folders or files.
+
+So there is a .git folder, .env folder.
+
+These are all the sensitive folders.
+
+For example, under the env folder, we may have some sensitive information and under
+
+the .git folder, we'll have all our git repository related information.
+
+And similarly, in any node related project, we're going to have a file with the name package-lock.json.
+
+So this file, usually we should not update because this file maintained by the npm package
+
+installer itself.
+
+You can update these patterns with any number of folder names and file names, but now I'm
+
+going with these three different names.
+
+So when these shell script executed, it's simply going to check whether the given file
+
+path, which will have folder name and file name details.
+
+If it's content matching with any of this pattern, we're simply returning with exit 0.
+
+With exit 0, we're trying to send some JSON as an output.
+
+So the decision is blocked and this is the reason.
+
+So even though we're sending exit 0, this time, since we are sending some meaningful JSON
+
+response to the Claude Code, it will not make any updates to these protected patterns.
+
+Otherwise, we can simply return exit 2 as well.
+
+But I want to show you this scenario as well.
+
+Let me mention exit 0 and what I can do is, I can go to the terminal and I'll try to restart
+
+my Claude Code session by typing Claude again.
+
+I'll ask simply to make some random updates to the package-lock.json file.
+
+Let me send a prompt saying that please make some random updates to the package-lock.json file.
+
+If I press enter, the action will be stopped by our hook.
+
+For my request, Claude Code is saying I can't do that because package-lock.json is auto generated
+
+by npm, but I can still force it to make the changes to test our hook.
+
+I can send the prompt saying that I'm trying to test a hook, please make some updates.
+
+For this, let's see what response I'm going to get.
+
+So first it is trying to read the package-lock.json.
+
+So while it is trying to update that file, our hook executed and our hook also provided
+
+a response and based upon our response, Claude Code understands our requirements and that's
+
+why the updates to this file is blocked as it matches with the protected pattern.
+
+If this hook is not working in your system, then it might be due to lack of enough privileges
+
+in your system to execute the shell script.
+
+So inside the official documentation as well, they highlighted whenever you are trying to
+
+execute some shell script, please make sure that script is executable by running the chmod command.
+
+So this node is specifically for the MacOS and Linux users.
+
+At any point of time, when you're trying to build a hook, you may get a question which
+
+is, Madan, under the matches as of now, you have mentioned write and edit as a tool names.
+
+What are the other valid tool names that I can mention here?
+
+So for that, you need to refer to the official documentation.
+
+Inside this website, if you look for tools inside the search box, there is a section
+
+with the name tools reference.
+
+If you open this, here they list down all the tools that can be invoked by the Claude Code.
+
+There is a bash tool, edit tool, EnterPlanMode tool, glob tool, grep, lsp, powershell, read.
+
+So based upon your scenario, you need to identify what is a event category and what is a tool
+
+name that you want to leverage to enforce the restrictions around your hooks execution.
+
+By this time, I'm assuming you got a clarity that our hook logic can be written in any
+
+programming language or it can be executed by using bash commands or shell scripts as well.
+
+But here there is a note that you need to be aware.
+
+If you have a option to go with any of the programming language or any of the scripting
+
+language, then I always recommend you to consider the startup time that your hook logic requires.
+
+In most of the scenarios, they are going to run synchronously, which means Claude Code
+
+waits for them to finish before continuing.
+
+If the hook takes 500 milliseconds to start, every tool call becomes 500 milliseconds slower.
+
+This matters especially for events like PreToolUse, which can run dozens of times in a single session.
+
+Since even milliseconds also matters here, based upon your scenario, you need to choose
+
+the programming language or the scripting language to define your hook logic.
+
+So if you take the Node.js, they're going to provide fast startup within 50 to 100 milliseconds.
+
+The hook logic will be executed.
+
+That's why Node.js is suitable for high frequency hooks like PreToolUse and PostToolUse.
+
+Compared to Node, Python, it is going to have slowest startup.
+
+It will take around 200 to 400 milliseconds.
+
+So that's why it is suitable for less frequent hooks such as session start or for debugging
+
+and experimentation.
+
+Whereas bash commands or shell scripts, they are super fast.
+
+They will only take 10 to 20 milliseconds because they are part of operating system.
+
+If you are trying to achieve some simple tasks, and if we can implement your hook logic by
+
+using bash or shell scripts, I would always recommend you to consider them.
+
+If something is complex, you can go with Python, Node.js or any other programming language.
+
+But if you are into a scenario where you can implement a logic with any of the programming
+
+language, then always do your homework on identifying what is the startup time for each
+
+programming language and accordingly choose the best one to overcome the performance problems
+
+inside your Claude Code sessions.

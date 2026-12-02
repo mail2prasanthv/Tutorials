@@ -1,0 +1,1898 @@
+45. The USB-C of AI - How MCP Connects Everything
+For the next few lectures, we're going to explore about MCP, which is Model Context Protocol.
+
+By integrating MCP with our Claude Code, we can give new or more powers to our Claude Code.
+
+When MCP was introduced by Anthropic, it created a lot of buzz and inside the industry, everyone
+
+was talking about MCP.
+
+This funny memes conveys the same.
+
+Before we try to understand what is MCP and why we should use, first let's try to take
+
+a scenario and try to understand what is the problem without MCP.
+
+Imagine you hire a smartest developer in the world.
+
+The developer is brilliant, knows every language, every framework, every algorithm.
+
+You bring them in and sit them at a desk.
+
+But here is the catch.
+
+That desk has no internet, no access to your company's database, no connection to your
+
+Jira tickets, your GitHub issues, your Slack messages, just a blank terminal and a text editor.
+
+So this smart developer is nothing but Claude Code.
+
+So with the default setup, the Claude Code is smart, but it has some limitations.
+
+The limitations are the Claude Code cannot interact with your Jira setup or it cannot
+
+interact with the database or any of the products that you use in your day to day work.
+
+When we use Claude Code with the default setup, we know it's already powerful out of the box.
+
+Claude Code comes with a set of built-in tools that it can use on its own.
+
+It can read and write files in your project.
+
+It can execute some shell commands.
+
+It can search your codebase, make git commits, even browse the web to look something up.
+
+All these tools, we know these are Claude's native hands.
+
+Claude Code can use these things without any setup.
+
+But like I said, with the default setup of Claude Code, it can't talk to our database.
+
+It can't query Jira dashboards and so on.
+
+Because it does not have enough tools to perform these actions.
+
+We know inside Claude Code, by default, it is going to use all these tools.
+
+Whatever tools that are documented in this website, these are all internal tools that
+
+are developed by the Claude Code team.
+
+So for any action that Claude Code want to perform, it leverages these internal tools.
+
+But by using MCP, we are going to provide some external tools as well by using which
+
+Claude Code can perform some external tasks as well.
+
+In order to understand MCP in a better manner, you need to understand how Claude Code works internally.
+
+The Claude Code behind the scenes, it uses LLM models, which are large language models.
+
+These LLM models are like a brain that understands and generate text.
+
+For example, models from Claude, OpenAI, Gemini, read your prompt and produces responses based
+
+upon their training.
+
+So here I have given an example, a user sent a prompt to the LLM model, like, can you explain
+
+the code present inside the complex.py file?
+
+For this, LLM model replies, I'm sorry, I don't have the ability to read a given file.
+
+I can only help you if you feed me the input directly.
+
+You can assume these LLM models, like the websites that we access, like chatgpt or claude.ai.
+
+Using those websites, we can directly interact with the LLM models.
+
+But the problem with these websites is, everything we have to feed manually.
+
+That's where Claude Code comes into picture to overcome this limitation.
+
+This time, the same user is going to send the same prompt to the coding assistant like Claude Code.
+
+As soon as this prompt is received, the coding assistant behind the scenes, it is going to
+
+send a prompt to the LLM model, which is, can you explain the code present inside the
+
+complex.py file?
+
+If you need any help, let me know.
+
+I have various tools that allow me to read, edit websites, and so on.
+
+If you see the coding assistant, it is giving enough clues to the LLM model that I have
+
+so-and-so capabilities by using so-and-so tools.
+
+So based upon your requirement, let me know which tool I have to invoke and provide you the input.
+
+For this prompt, the LLM model says, help me reading the content present inside so-and-so Python file.
+
+And for this response, the coding assistant, it is going to leverage the tool read and
+
+provide the content to the LLM model directly as part of the prompt.
+
+So once the content reaches to the LLM model, it is going to understand the code and prepare
+
+the response, which will be feedback to the user at the last step.
+
+So by default, LLM models are super smart, but they expect every detail inside the prompt.
+
+That's why coding assistant is developed as a wrapper on top of the LLM model.
+
+These coding assistants like Claude Code, they're going to use various tools that help
+
+them to read the code, write the code, delete the code based upon the prompts from the developers.
+
+So this is what is going to happen internally.
+
+If you take this entire box as a coding assistant, behind the scenes, this coding assistant,
+
+it is going to use the LLM model as a brain, and it is also going to have the ability to
+
+invoke various tools like read and edit.
+
+So based upon the prompt that is provided by the user, the coding assistants, they're
+
+going to take help from LLM and the corresponding internal tools available.
+
+And once the response is prepared for a given prompt by using this agentic loop, the coding
+
+assistants, they're going to respond back to the user.
+
+So this is the default setup.
+
+But with MCP, we are going to provide external tools as well to the coding assistant.
+
+These tools related to GitHub or database or Jira or any other tool, because when we
+
+are working in real world enterprise application, not always we want to update the code.
+
+Sometimes we may want to give instructions to the Claude Code saying that, please go to
+
+my Jira, pull so and so defect, try to understand what is the problem, try to read the comments
+
+and based upon the information that you gather, please fix the issue.
+
+So these kinds of instructions are very much possible inside enterprise applications, unless
+
+we give that external capabilities to our Claude Code to connect to our Jira, Claude Code
+
+cannot do a better job here.
+
+Otherwise you have to copy paste the entire content from Jira into the Claude Code prompt manually.
+
+I hope you're clear about the purpose of MCP.
+
+MCP is nothing but Model Context Protocol, which is a standard or open protocol that
+
+lets Claude Code connects to external tools, databases, APIs, and services in real time.
+
+Not through copy paste, not through uploading files, but through live two-way connection.
+
+This MCP, which is a protocol is introduced by Anthropic team itself.
+
+Here you may have a question, which is, if we already have HTTP protocol, then why a
+
+new protocol is introduced by Anthropic team?
+
+It's a great question.
+
+Let's try to understand the same.
+
+HTTP is a very low level protocol and it is a generic protocol, but for the LLM models,
+
+for them to understand about the tools and on how to interact them, a special protocol is required.
+
+Before MCP is introduced, every organization, they used to expose their tools to the LLM
+
+model by using their own standards and approaches, which brings some inconsistency and challenges
+
+into the industry.
+
+So that's where Anthropic stepped in and they introduced MCP, which is a protocol and
+
+they requested everyone to use this protocol to expose tools and the details in a consistent
+
+manner to the LLM models.
+
+This MCP protocol is super hit and adopted by almost all the AI vendors inside the industry.
+
+You can think of this MCP as an USB for AI, just like USB lets you plug and play into
+
+any computer, MCP lets you plug any tool or service into the Claude Code.
+
+If you have a database, you can plug it in.
+
+If you have GitHub, you can plug it in your company's internal documentation server.
+
+You can plug it in into the Claude Code or into LLM model by using MCP protocol.
+
+By adopting this MCP protocol, the MCP servers, they are going to expose tools definitions
+
+to the LLM models.
+
+So these MCP servers, they're going to act as extensions by providing extra tools to Claude Code.
+
+Once connected, the Claude Code can interact with the external products like database.
+
+It can actually talk with them.
+
+It can query the database tables.
+
+It can fetch the results and use in its day to day activities.
+
+If you ask me for a real life analogy to understand the MCP protocol, you can assume Claude Code's
+
+built-in tools are like the apps that come pre-installed on a brand new phone.
+
+The pre-installed apps like gallery, camera, you're going to use all of them from day one.
+
+But the real power comes when you start installing the apps you need for your day to day activities.
+
+For example, you may install Netflix app or Amazon app based upon your requirements.
+
+The MCP servers are those like external apps that you install inside your mobile application.
+
+I hope you are clear about this introduction of MCP.
+
+Let's see MCP in action from the next lecture.
+
+
+
+46. Before You Use MCP Servers, Understand Them - A Developer's Complete Walkthrough
+Before we try to make our hands dirty by exploring MCP, first, let's try to explore the official
+
+documentation of MCP inside the Claude Code.
+
+In this website, if you click on this build with Claude Code, under these tools and plugins,
+
+you have a section with the name MCP.
+
+Here they clearly highlighted Claude Code can connect to hundreds of external tools and
+
+data sources through the Model Context Protocol, which is an open source standard for AI tool integration.
+
+The same we also discussed in the previous lecture.
+
+They also gave some examples on what we can achieve by integrating MCP with the Claude Code.
+
+So these are all the sample scenarios we can query database, we can integrate designs,
+
+we can ask Claude Code to go to Slack and check for the Figma designs.
+
+And by looking at them, it can start working on generating the code.
+
+We can automate some workflows, we can react to some external events.
+
+If you scroll down, they have given all popular MCP servers.
+
+It is a very big list.
+
+If you are using any of these products, you can try to integrate that specific MCP server
+
+into your Claude Code workflow.
+
+If you are using Figma, you can set up the Figma MCP server by using this command.
+
+Similarly, you can see there is a Notion, MCP server, PayPal, Stripe, Supabase, Wix.
+
+I request you to take some time and explore this entire list.
+
+For now, I'm going to click on this Installing MCP servers.
+
+When we try to set up an MCP server, which is going to integrate with our Claude Code,
+
+there are multiple options.
+
+The very first option is adding a remote HTTP server.
+
+So if the MCP server is running in a remote location, then you need to use these kind
+
+of syntax, Claude MCP Add, Transport HTTP, and what is the name of the MCP server, and the remote URL.
+
+So these are syntax that you need to follow.
+
+They also give some examples.
+
+When you set up a remote MCP server, the communication is going to happen by using the HTTP protocol.
+
+Apart from HTTP protocol, we can also communicate with our remote MCP server by using SSE.
+
+SSE means Server Sent Events.
+
+But this approach is deprecated, and in the future versions of MCP, the support for SSE
+
+transport communication will get removed completely.
+
+The first two options are going to help us to communicate with a MCP server that is deployed
+
+in a remote location.
+
+But if you are looking to communicate with an MCP server that is running in your local
+
+system or inside the server itself, then the third option is going to help us.
+
+So here the communication is going to happen by using STDIO standard input and output.
+
+So STDIO servers run as a local process on your machine.
+
+They are ideal for tools that need direct system access or custom scripts.
+
+So when you are using this, you need to mention transport as STDIO.
+
+And since you are trying to set up the MCP server within your local system, you should
+
+also give clues to the Claude Code on how to set up that MCP server.
+
+So here, after the environment variable, they are giving a command to the Claude Code that
+
+can help to set up so-and-so MCP server.
+
+So by using npx command, the Claude Code can set up this MCP server and start communicating
+
+with it by using STDIO transport.
+
+So when you are using this Claude MCP add syntax to add an MCP server, you can pass various
+
+options like transport.
+
+Using which we can mention the transport protocol like HTTP or STDIO or SSE events.
+
+We can also pass environment variables by using env option.
+
+Similarly, we have scope using which we can set up the MCP server at a user level or at
+
+a project level or at a local scope.
+
+We can also pass some headers, especially this header is going to be useful if you want
+
+to pass some authentication details or tokens, which can be leveraged by the remote MCP server
+
+to establish the secure connection.
+
+If you scroll down further, we have some commands that we can use when we are trying to set up MCP server.
+
+So this first command, it is going to help us to list all configured MCP servers in our Claude Code.
+
+In case if you are looking to know the details of a specific MCP server that is already set
+
+up inside Claude Code, you can use this command.
+
+You can remove a MCP server by using this Claude MCP remove github.
+
+So here github is a MCP server name.
+
+If you are already inside a Claude Code session, then you can use a slash command with the
+
+name MCP, which is going to show you all the list of MCP servers installed along with
+
+the tools that they are exposing.
+
+We're going to see the demo of these commands in few minutes.
+
+Next, let me click on this MCP installation scope.
+
+So by default, we can install MCP server at three different scopes.
+
+The first one is local, which is current to project only.
+
+So when you are trying to set up MCP server by using this scope, then the MCP server configurations
+
+will be saved inside this file under your project root folder.
+
+Whereas if you are trying to use a scope of project, then the MCP server will be available
+
+for current project only.
+
+At the same time, it can also be shared with others via version control.
+
+While using scope as project, the MCP server configuration details will be stored inside this file.
+
+We also have user scope.
+
+When using this scope, the MCP server configurations will be shared across all the projects that
+
+the user is trying to use inside a system.
+
+But this cannot be shared with other team members.
+
+With the user scope, all the MCP server configuration details will be stored under the user home
+
+directory with this file name.
+
+Now let me click on this practical example section where they have given some examples
+
+on how we can use MCP server.
+
+By using the very first example, they are trying to set up the MCP server of Sentry.
+
+Sentry is a tool that used by many of the real enterprise applications to monitor their
+
+applications by using various parameters like logs, metrics.
+
+In case if a project is using this product, what they can do is they can set up the MCP
+
+server of Sentry by using this command.
+
+So here the MCP server is being set up at a remote location.
+
+That's why the transport is mentioned as HTTP.
+
+Once the MCP server is set up, inside the Claude Code session itself, we can give instructions
+
+like what are the most common errors in the last 24 hours.
+
+And with this, the Claude Code will leverage the tools exposed by the Sentry to understand
+
+what are the most common errors happened inside production or in a given environment in the last 24 hours.
+
+And accordingly, it can give us a report.
+
+Similarly, you can focus on a given error by asking the Claude Code to explore the stack trace.
+
+You can ask questions like which deployment introduced these new errors.
+
+Are you seeing how MCP is making developers life easy?
+
+Without Sentry MCP server, the developer has to log in into the Sentry and the developer
+
+has to do the analysis and copy paste all that content into the Claude Code session to
+
+take help from Claude Code.
+
+But with MCP, the Claude Code itself can start interacting with the Sentry MCP server and
+
+it can simply ask, I need so and so details.
+
+So you need to invoke so and so tool to get me the given details.
+
+Next we also have GitHub example as well.
+
+By using these commands, we can set up GitHub MCP server as well.
+
+At the starting of this course, we already saw on how we can integrate GitHub and Claude
+
+Code by using a plugin.
+
+The same kind of activities we can do by integrating GitHub MCP server into the Claude Code.
+
+In fact, this GitHub MCP server gives us more powers or more options to explore around the
+
+GitHub integration.
+
+So once that GitHub MCP server is installed, we can give this kind of prompts to the Claude Code
+
+saying that review PR so and so number and suggest improvements, create a new issue
+
+for the bug we just found, show me all open PRs assigned to me.
+
+Next we have an example around the PostgreSQL database.
+
+In case if your application is pointing to a PostgreSQL database, you can install the
+
+MCP server of this PostgreSQL.
+
+While installing this MCP server, you need to pass some read-only credentials like username
+
+and password along with the database URL port number and the schema name.
+
+So once this connection is established, you can give some instructions to the Claude Code
+
+that requires some database access.
+
+The instructions like what's our total revenue this month.
+
+And based upon this prompt behind the scenes, Claude Code will leverage the tools exposed
+
+by the PostgreSQL MCP server.
+
+It can fire required SQL queries and provide you the output based upon your prompt.
+
+These are the three good examples that the official documentation has.
+
+I'm going to show you some other useful MCP servers demo as well from the next lecture.
+
+This official documentation has a lot of useful information around MCP.
+
+My request is once you are done with this course, take your time and try to read all
+
+these official information.
+
+This information is going to help you to keep yourself up to date with all the latest information.
+
+And if there are some scenarios which I have not discussed inside this course, you can
+
+try to explore those scenarios by referring to the official documentation.
+
+
+
+47. Claude Code Meets the Browser - Chrome DevTools MCP in Action
+
+Are you excited to see the demo of MCP integration into the Claude Code?
+
+I know you are super excited.
+
+Let's get started with our first demo.
+
+Inside this lecture, I want to integrate an MCP server that solves most of your real problems
+
+in real enterprise applications.
+
+By using this MCP server, we're going to give some new powers to the Claude Code using which
+
+it can start interacting with the browser.
+
+So the MCP server that I'm talking is chrome devtools.
+
+We know on each day we are going to use the Chrome browser for various testing activities,
+
+especially during the unit testing and during debugging any of the issues that we face,
+
+especially for the UI applications, we use Chrome DevTools to check the console of the
+
+error, to monitor any network performance issues.
+
+All those capabilities now I want to give to the Claude Code as well.
+
+To set up this MCP server, we just have to use this claude mcp add and this is the MCP
+
+server name and the scope I'm trying to set to project so that I can share the MCP configurations
+
+with you via GitHub repo.
+
+Next I'm giving the command that Claude Code should use to set up this MCP server inside a local system.
+
+Here, I'm not mentioning any transport protocol.
+
+By default, stdio will be used as a communication protocol.
+
+So this command will connect Claude to Chrome DevTools via MCP, scope it to this project
+
+only and runs the MCP server automatically via npx command.
+
+There is no need of any manual installation.
+
+Once the MCP server is added, you can verify whether its setup is successful or not by
+
+using this MCP command.
+
+It is going to show you the list of MCP servers that are installed and what are the tools
+
+that a given MCP server is exposing.
+
+Once we provided Chrome DevTools related tools by using this MCP server, now this time
+
+we can give prompts like my react app running at so and so location has a login form that
+
+always fails, open it, try to test it with some test data, figure out what's broken and fix it.
+
+With this instruction, the Claude Code will start testing my scenario by physically opening
+
+a Chrome browser.
+
+So these are all the list of activities that the Claude Code is going to perform based upon this prompt.
+
+It is going to open the URL inside a Chrome, navigate to the login form, fill in some credentials,
+
+click submit, reads console errors and network response, trace the bug back to the source
+
+code and fix it.
+
+Without the Chrome DevTools, the Claude Code will try to analyze the issue by just looking
+
+at the source code and making some guesses.
+
+But with DevTools, we are giving abilities to the Claude Code to actually test our application
+
+by using a browser and validating each and every element inside the UI page.
+
+The difference is very clear.
+
+It is like reading a map and actually driving the road.
+
+So let's try to set up this MCP server.
+
+Inside Google, if you look for the Chrome DevTools MCP, it is going to show you this GitHub link.
+
+Once you open, you can see this MCP server is developed by some open source community.
+
+This is not an official MCP server from Chrome.
+
+It has a good amount of stars.
+
+If you open this NPM link here, you can see a good amount of people, they are downloading
+
+and using these MCP server.
+
+So you can try to set up these inside a local system as well.
+
+If you scroll down here, they have given instructions that we need to follow for various products.
+
+Since right now, we are trying to set up this MCP server inside Claude Code.
+
+If you open these, they have given these instructions.
+
+So here they have mentioned scope as user, but I want to use the scope as project.
+
+So what I'll do is, I'm going to run very similar command with the scope as project,
+
+which is going to add the MCP server into my project.
+
+So whatever code changes that we're going to discuss inside this section, they're going
+
+to be available under the branch name MCP.
+
+Feel free to refer to this branch if you have any questions about the MCP configurations.
+
+I opened my UI project and inside the terminal, I'm running the claude mcp add command.
+
+So this is the MCP server name and the scope is project and you need to mention hyphen
+
+hyphen followed by space npx space chrome hyphen devtools hyphen mcp at latest.
+
+If you press enter, the MCP server is added by using stdio protocol.
+
+So since I have used the scope as project, the MCP details are added under the mcp.json
+
+inside my project.
+
+If you scroll down here, there is a new file created with the name mcp.json.
+
+If you try to understand the list of configurations that we have.
+
+So these are again a JSON.
+
+The first element is MCP servers, which is a plural word and at this element, we can
+
+define any number of MCP server details that are separated by comma.
+
+So this is the MCP server name and the type is stdio command is npx and to this command,
+
+we're trying to pass these arguments coming to the environment variables.
+
+We don't want to pass anything for this server.
+
+Once these configurations are added from now onwards, when you start a Claude Code session
+
+by using claude, behind the scenes, it is going to identify the list of MCP servers that are
+
+configured and it will try to use them based upon the prompt that we are trying to provide.
+
+I can confirm whether the connection is established or not by using this MCP command.
+
+If I press enter, you will be able to see there are two MCP servers configured.
+
+The first one is Chrome DevTools, the other one is built-in MCP, which is for computer use.
+
+I'm more right now interested into the Chrome DevTools.
+
+If you select these and press enter, you have various options like we can see the list of
+
+tools that this MCP server is exposing.
+
+We can also use reconnect, disable, but now let me press this view tools, which is going
+
+to show me all the tools that are being exposed by these MCP server to my Claude Code.
+
+So there are 29 external tools that this MCP server is providing to my Claude Code.
+
+The tools like click, which is going to be used by the Claude Code to click a button,
+
+close page, drag, emulate, evaluate script, fill, fill form, get console message, get
+
+network request, handle dialogue, hover, lighthouse audit, list console messages.
+
+So these are all the tools that my Claude Code can leverage to perform any navigation inside
+
+the Chrome browser.
+
+For example, if you are giving some prompt to analyze some performance aspects of a webpage,
+
+then it may use this performance related tool.
+
+As a developer, you don't have to remember these tools or you don't have to worry about these tools.
+
+It is the Claude Code that is going to leverage all these tools to perform the task that is
+
+provided by you.
+
+So now what I can do is, I can try to give a prompt to give this prompt
+
+I'll try to intentionally create a bug.
+
+So the bug is inside my login.jsx page, I will create some UI issue.
+
+But before that, let me start my UI project.
+
+To start this application, I need to run the command npm run dev in another terminal.
+
+As soon as I run, as you can see, the application started at the port 5173.
+
+If I open this 5173, you will be able to see my application is opening.
+
+Let me go to the login.
+
+So here I have some button sign in with the given CSS.
+
+What I'll do is, I'll try to create some UI issue.
+
+So here, instead of sign in, I will say sign out.
+
+And I'll also try to remove some CSS.
+
+For example, here I have these purple color, maybe instead of purple, I can say black.
+
+And with that, this is how my page is going to look like.
+
+So clearly there is a UI issue inside my page.
+
+The spelling is wrong.
+
+And the beautification of the button is also not in sync with the other website buttons.
+
+Let me go to the Claude Code session.
+
+And here I'll try to give a prompt.
+
+The prompt is my react app is running at localhost 5173 has a login form that has some UI issues.
+
+Open it, try to understand the issues, figure out what's the problem and fix it.
+
+So these are prompts that I want to submit.
+
+If as soon as I press enter this time, the Claude Code will leverage the Chrome DevTool tools.
+
+That's why it is asking me to provide my approval.
+
+It is trying to navigate to the page localhost 5173 login.
+
+Let me approve this comment.
+
+As you can see, the Claude Code opens a browser navigated to the login page.
+
+Once it navigated, it understand the two problems.
+
+The button label is sign out.
+
+It should be sign in.
+
+And at the line number 334, it is saying we are using black 600, but it should be purple.
+
+Let me approve this.
+
+Are you seeing the power of Claude Code?
+
+It used to be powerful and we made it even more powerful by using these external tools.
+
+My issue is completely fixed.
+
+Let me go to the browser.
+
+This time you will see the spelling mistake is corrected and the CSS issue also fixed.
+
+You can try to fix a very similar problems without MCP server as well.
+
+But as a developer, you have to give a lot of instructions and the Claude Code also should
+
+interpret them properly.
+
+But with the Chrome DevTools, the Claude itself is going to test and it is going to see them
+
+directly and understand the problem properly.
+
+Not only defects, you can give any kind of prompt like so-and-so page is loading very slowly.
+
+Please check the network and performance metrics.
+
+And based upon your prompt, the Claude Code will leverage the DevTools MCP server exposure
+
+tools and try to fix the problem.
+
+Many times when you are working in UI projects, the browser console is going to have too many
+
+warnings and errors instead of you copying, pasting them into the Claude Code session.
+
+You can directly give instructions to the Claude Code saying that my browser console
+
+has so-and-so errors or warnings when I navigate to so-and-so page.
+
+With these kind of instructions, the Claude Code is going to take care of everything end to end.
+
+You just have to sit and relax.
+
+48. Claude Code + Playwright MCP - Full Browser Automation in Action
+Now, let's try to set up our second MCP server.
+
+This time, we are going to set up Playwright MCP server.
+
+What is Playwright?
+
+Playwright is a Microsoft open-source browser automation framework built for one purpose,
+
+which is controlling browsers programmatically.
+
+Playwright is a QA automation framework like Selenium.
+
+This is used by the QA team, especially worldwide for end-to-end testing.
+
+It supports all browsers like Chrome, Firefox, and Safari, whereas Chrome DevTools, which
+
+we have explored in the previous lecture, it supports only Chrome.
+
+If you want to test some major scenarios end-to-end by using any browser, then you can rely on Playwright.
+
+This Playwright also supports headless mode, that means the testing can happen behind the
+
+scenes without visually opening the browser.
+
+This MCP server exposes tools to the Claude Code that helps in handling clicks, forms,
+
+navigation, taking screenshots, network interception.
+
+I strongly recommend you setting up this MCP server, even this can be used by QA team members as well.
+
+Many times in real enterprise applications, what is going to happen is, the QA testing
+
+members, they are going to write the Playwright testing scripts using which the Playwright
+
+framework can automatically test a given scenario.
+
+The same can be leveraged by the developers as well.
+
+You just have to tell to the Claude Code to test so-and-so scenario by using the Playwright
+
+scripts and behind the scenes, Claude Code will leverage all the tools exposed by these MCP server.
+
+So you as a developer or a QA team member, you don't have to manually test the scenario.
+
+You can simply give that responsibility to the Claude Code after making code changes.
+
+So this way you can make sure that there is a testing is always happening behind the scenes
+
+to validate your code changes.
+
+To set up this MCP server, we have to use this.
+
+This time also I'm using scope as project.
+
+This server also I'm going to set up locally by using npx command.
+
+This is the official website of Playwright.
+
+Playwright is an automation framework, which is officially being maintained by the Microsoft.
+
+So here they have some section related to MCP as well.
+
+They have given an example here.
+
+So by giving instructions like this to the Claude Code, we can make LLM models, reads
+
+the accessibility snapshot, find elements, click buttons, fill forms.
+
+If there is a scenario that you need to test very frequently, you can document it like
+
+this and you can always tell Claude Code to test the scenario and report any issues.
+
+What I'll do is, inside my Claude Code session, by using the bash mode, I'm going to execute
+
+this command Claude mcp add playwright and this is the scope and this is the npx command
+
+that Claude Code can use to start the MCP server in my local system.
+
+As soon as I press enter, a new MCP server will get added.
+
+Now if I try to run the mcp command, you'll be able to see the playwright is still not loaded.
+
+We have to restart the Claude Code session so that we can see the new MCP server as well.
+
+I'm trying to execute the command mcp.
+
+This time there are two project MCP servers.
+
+The first one is Chrome DevTools, the other one is Playwright.
+
+If I open this, you will see in total this MCP server is exposing 21 tools.
+
+So these are all the tools.
+
+Most of the tools there are very similar to Chrome DevTools, but the advantage of Playwright
+
+is it has a strong support from the Playwright automation framework.
+
+It also works on all browsers.
+
+It can take a screenshot, it can take page snapshot, it can drag power mouse, it can
+
+manage tabs, it can run the testing in headless mode as well.
+
+What I can do is, to show you the power of this Playwright MCP server, I can give a prompt.
+
+The prompt is, crawl every page linked from my homepage at localhost 5173 up to one level deep.
+
+For each page, capture page title, meta description, h1, word count, broken links, and load time.
+
+Give me a table sorted by problems found.
+
+If I press enter, Claude Code will try to leverage the tools of Playwright to perform this action.
+
+By using Playwright tools, the Claude Code opens the browser and navigates to the localhost 5173.
+
+So it identified total 19 linked pages to crawl.
+
+Let me visit each one systematically.
+
+I will define a reusable collector script and then navigate through all pages.
+
+It navigated to the login page automatically.
+
+It is going to do a lot of activities behind the scenes.
+
+This time it is going to take at least five minutes to complete this activity.
+
+I'm going to wait for this to complete behind the scenes.
+
+Finally, after five minutes, the given testing activity is completed by Claude Code by using
+
+Playwright tools.
+
+It has given some report as well.
+
+What are the issues that it has identified?
+
+Based upon these reports, the developer can fix them or they can take help from Claude
+
+Code as well to fix these issues.
+
+I hope you're seeing the power of Playwright here.
+
+So regardless of how complex your scenario is, you can always give instructions to the
+
+Claude Code to leverage Playwright tools to test a scenario and provide you the findings.
+
+As a developer or as a QA team member, you never have to test the scenarios manually.
+
+Without MCP server integration, all this will not be possible because Claude Code does
+
+not have these capabilities to test the scenario by using browser visually.
+
+These are the other list of sample prompts that you can use when you are working with
+
+the Playwright MCP server.
+
+You can say a user reported that clicking add to cart on the product page sometimes
+
+shows a 500 error, go to so-and-so URL, click add to cart 10 times, capture network request
+
+and console errors and tell me what's actually happening.
+
+If you get any production defect from a user, you can use this kind of prompt and let Claude
+
+Code do the analysis for you.
+
+The next prompt says navigate through the main user flows of my app, like signup, login,
+
+dashboard settings, collect every console error and warning, then look at the source
+
+code and propose fixes for each one ranked by severity.
+
+I think this is also another good useful prompt that you can use on your day to day base.
+
+The next one is interesting one.
+
+We are saying Claude Code to take screenshots of every page by using so-and-so size.
+
+This will be the size for website.
+
+This will be for a small screens and this one will be the for mobile screens.
+
+So compare against the screenshots in baseline directory.
+
+Tell me which pages have visual regressions and what changed.
+
+If you're working on too many CSS changes, then you can use these kinds of prompts to
+
+make sure that visually you have not introduced any defects.
+
+The next prompt says walk through my checkout flow at so-and-so URL as a real user, record
+
+what you do, then generate Playwright test file that covers this flow with proper assertion
+
+and waits, save it to so-and-so folder.
+
+In case if you already have some test scripts saved inside a folder, you can simply say
+
+to the Claude Code that so-and-so test scripts are failing, run them using the browser to
+
+inspect the actual current DOM at localhost 5173 login, figure out whether the test is
+
+wrong or the app is broken and fix whichever side is actually broken.
+
+And the next prompt, we already see a demo of this.
+
+This prompt says test the signup form at so-and-so page with these edge cases.
+
+Use empty fields, SQL injection strings, extremely long inputs, Unicode emoji characters, passwords
+
+that don't match, already taken emails, per each report what happened and whether the
+
+app handled it gracefully, fix any issues you find in the validation logic.
+
+The last prompt says walk through the first time user onboarding at localhost 5173, screenshot
+
+each step, document what the user sees and does, and produce getting started guide with
+
+screenshots in docs, so-and-so MD file.
+
+Your scenario can be of any complex, still you should be able to give instructions to
+
+the Claude Code, and it is going to leverage MCP servers like Playwright to handle your prompt.
+
+
+
+49. No More Outdated Answers - Context7 MCP + Claude Code in Action
+This time, we're going to solve an interesting problem by using MCP integration with the Claude Code.
+
+We know LLM models that get used by coding assistants like Claude Code, they get trained
+
+on massive data up to a certain point of time.
+
+They don't have access to the real time data.
+
+Off course, they can do web crawling and web search, but still at a given point of time,
+
+the LLM models does not have any idea about the latest updates that happened on a given topic.
+
+Due to this, there is a limitation when you ask Claude Code about a library or a framework,
+
+it might know React 18, but not React 19, which might be the latest version compared to React 18.
+
+Due to this legacy knowledge, the Claude Code might suggest some deprecated APIs that no
+
+longer exist in latest versions.
+
+It might miss new features released last month.
+
+It might confidently give you code that does not work anymore.
+
+This is not due to Claude Code being careless.
+
+This is just how LLMs work.
+
+The training of LLM models, they're going to have some cutoff date.
+
+This cutoff usually will be six months back or even one year back as well.
+
+The problem here is not Claude's intelligence.
+
+It's that documentation moves faster than training cycles.
+
+To solve this kind of problem, especially around the documentation of the libraries
+
+and the frameworks, there is a MCP server with the name Context7.
+
+This tool indexes official documentation of thousands of libraries, keeps docs continuously
+
+updated, always uses the latest version, serves docs in a format optimized for LLMs, not humans,
+
+pulls only the relevant sections, not the entire document site.
+
+So normal docs are written for humans to browse, whereas Context7 docs are structured for AI to use.
+
+Think of it as a live, always fresh documentation feed that Claude Code can query on demand for
+
+any library, any version, right now in real time.
+
+To get started with this Context7 MCP server, we're going to use this command.
+
+This time, if you see, I'm trying to use a transport HTTP because I'm going to leverage
+
+this Context7 MCP server that is available at a given remote location.
+
+We're not using any NPX command here because there won't be any local process running.
+
+Since this is a remote MCP server hosted on the internet, Claude Code will reach out to
+
+it over HTTP live.
+
+I've taken a real problem here to explain you the uses of Context7 MCP server.
+
+Right now, whatever job portal UI application that I have, it is eagerly importing all 18
+
+page components at the top, for example, admin pages, employer pages, everything all bundled
+
+into the initial JavaScript chunk.
+
+But my website is going to be used mostly by job seekers who never visits any of the
+
+admin or employer routes, but they pay the load cost anyway.
+
+So to fix this problem, we need to use the lazy load routes with React's lazy plus suspense.
+
+So this is introduced as part of React Router 7, but right now I'm using some old feature
+
+from React V6 by using Context7, which is the right tool here.
+
+We are going to give instructions to the Claude Code to use these latest version feature and
+
+fix the problem.
+
+So this will be the prompt using Context7, look up React Router DOM V7 docs for lazy
+
+loading routes with react.lazy and suspense.
+
+Then refactor my app.jsx in the job portal to lazy load all page components instead of
+
+eagerly importing them.
+
+Keep the provider nesting order and route structure intact.
+
+Add a simple fallback for the suspense boundary.
+
+Use the exact API from the page 2 docs.
+
+Don't rely on V6 patterns.
+
+If you're not familiar with React, this may not make sense to you, but that's fine.
+
+The main intent of this example is to show you on how we can leverage Context7 MCP server
+
+to always refer to the latest official documentation.
+
+You might be using Python or Java, Spring Boot or any other framework.
+
+Still, you can leverage Context7 MCP server for your day-to-day activities.
+
+So this is the website.
+
+So Context7 always maintains up-to-date documentation for LLMs and AI code editors.
+
+It supports a good amount of libraries, and these are the famous ones.
+
+If you don't see here, you can simply search for it.
+
+For example, if I search for Spring Boot, definitely there'll be some details around
+
+the documentation of Spring Boot as well.
+
+Inside my terminal, let me exit from the Claude Code session followed by I'm going to run
+
+the command claude mcp add transport http context7 scope as project.
+
+And this is my remote MCP server URL.
+
+If I press enter, you will see a new http mcp server added.
+
+To use the same, I just have to start a new Claude Code session.
+
+Now, if I execute the mcp command this time, the Context7 MCP server is also available.
+
+If I press enter, you will see this is providing only two tools.
+
+The first one helps to resolve the library ID.
+
+So this tool will be leveraged by the Claude Code by providing the library right now that we are working.
+
+And based upon that, the Context7 MCP server, it is going to give the ID for that library.
+
+So any other prompts that Claude Code is going to send to query the documentation, it has
+
+to pass on that library ID, which is resolved by using the very first tool.
+
+We can try to test this MCP server.
+
+I'm giving the same prompt that we have discussed by using Context7.
+
+I'm asking Claude Code to fix the problem that I have inside my app by using react-router-dom-v7.
+
+If I press enter, the Claude Code will leverage the tools exposed by the Context7 MCP server.
+
+So it is trying to use so-and-so tool.
+
+It is asking for my approval.
+
+Let me approve it.
+
+First it is trying to call the tool resolve- librar-id with the library name as React Router.
+
+And this is the query.
+
+If I approve this tool invocation, behind the scenes, the library ID will get resolved.
+
+So this time it is trying to use another tool, which is QueryDocs.
+
+And this is the library that it is trying to pass as an input.
+
+So let me approve this tool invocation as well.
+
+So now the actual task execution is going to be taken care of by the Claude Code based
+
+upon the latest docs provided by the Context7 MCP server.
+
+The Claude Code identified the problem.
+
+The problem is inside app.jsx.
+
+It is asking for my approval to make the changes inside this file.
+
+Let me approve this.
+
+As you can see, this time it has used suspense, which is a new feature from the new version
+
+of the React Router.
+
+If you go to the top, it is using lazy suspense from the latest react library.
+
+After a few minutes, all the code changes are completed.
+
+Right now it is asking me for my approval to check whether the build is successful.
+
+The build successful.
+
+Now I can go to the application and try to test end to end just to make sure everything
+
+is working around the navigation.
+
+This is my application.
+
+Let me click on all these links.
+
+So seems everything is working even with the new changes.
+
+So this gives a confirmation that Claude Code successfully resolved our problem by leveraging
+
+Context7 provided official documentation.
+
+In total, we saw three different MCP servers demo.
+
+This way we can discuss any number of demos, but I want to stop here because I'm assuming
+
+you got some good clarity around the power of MCP and you are clear on how to integrate
+
+these MCP servers into Claude Code.
+
+But before I try to close this lecture, I want to share some other common scenarios
+
+as well that you can solve by using MCP.
+
+Few problems can be solved by leveraging multiple MCP servers.
+
+For example, if you take a scenario where a ticket is raised inside Jira, based upon
+
+the ticket, the code has to be fixed and the pull request has to be raised to the team lead.
+
+So for MCP server integration, you have to manually log into Jira.
+
+You need to look for the ticket and feed those details to the Claude Code so that it can start
+
+working on the coding.
+
+Once the coding is completed, you need to manually push the code changes into the GitHub
+
+repo and raise a PR request.
+
+But if you have MCP servers around Jira and GitHub and file system installed inside your
+
+system, then you can simply send a prompt to the Claude Code saying that implement the
+
+exact feature described in Jira with the issue ID 4521, read the full ticket details,
+
+write the code, run tests, commit and open a PR on GitHub with the proper description
+
+and link back to the ticket.
+
+As a developer, you just have to make sure both MCP server and GitHub and other required
+
+MCP servers are installed.
+
+It is the responsibility of the Claude Code to leverage all of them to solve your problem end to end.
+
+The next scenario is around the production data.
+
+Sometimes you may have some scenarios where developers have to guess user impact because
+
+they can't easily query prod database.
+
+But with the Postgres MCP server, you can simply give instructions to the Claude Code
+
+saying that query our Postgres SQL DB for the last 30 days of usage data for featureX,
+
+cross-reference with the relevant code modules in our repo, suggest and implement
+
+two optimizations based upon the data, create a branch and commit the changes.
+
+So here code changes will be data driven instead of guesswork from the developers.
+
+Next this example we already discussed when we are referring to the official documentation of Claude Code.
+
+If you are using monitoring tools like Sentry without MCP server integration, you had to
+
+manually trace the issues and feed those details to the Claude Code to resolve the problem.
+
+Whereas if you have Sentry and GitHub MCP servers installed, you can simply give this
+
+kind of prompt for the Claude Code to refer to the issues, logs inside the Sentry and
+
+accordingly make a fix and raise a pull request to the team lead.
+
+The last scenario solves a problem where a team is using multiple tools like Notion,
+
+Slack for maintaining their documentation.
+
+Once these Notion, Slack, GitHub, MCP servers are set up, we can give instructions to the
+
+Claude Code to read the latest product specification from Notion page link, update the readme and
+
+relevant code files, post a summary to our engineering Slack channel and create a tracking
+
+issue in GitHub.
+
+This is going to handle complete workflow across multiple tools with zero manual steps.
+
+In case if you are wondering what is the purpose of this file system MCP server, by
+
+using this file system, we're going to give powers to the Claude Code to explore our own
+
+local system folders and files.
+
+We know by default Claude Code can only access the folders and files present inside a project,
+
+but by using file system, it can access any of the folder or any of the file present inside
+
+the local system or inside a server.
+
+
+
+50. 10 MCP Servers, Zero Context Bloat - How Claude Code Loads Tools Smartly
+Technically, we can add any number of MCP servers into our Claude Code.
+
+For example, if you add a hundred MCP servers, they may bring thousands of tools details
+
+into your Claude Code.
+
+But you need to be aware on how these MCP tools, they're going to occupy a context window
+
+of your LLM model.
+
+We know all LLM models that are leveraged by the coding assistants like Claude Code.
+
+They have limited context window for each session.
+
+So today in this lecture, let's try to understand how these MCP tools are going to affect the
+
+context window of Claude Code.
+
+The moment we try to start a Claude Code session, it is going to fetch just the tool names from
+
+all connected MCP servers.
+
+Every tool, it is going to have a name along with the tool name, the MCP servers, they
+
+are also going to expose what is the input that a tool expects in a JSON format, what
+
+is the output that it is going to provide.
+
+So such technical details will not be loaded during the session start, only the tool name
+
+will be loaded by the Claude Code.
+
+You can think like tool names are like chapter titles, not full chapters.
+
+The complete JSON schema for a tool only loads when Claude Code actually needs it to handle your prompt.
+
+So by default, the tool search is going to be on.
+
+So Claude Code scans the lightweight list of tool names that matches what your prompt needs
+
+and pulls in only the tool's full definition.
+
+Everything else stays as one line reference in the background.
+
+Since only the tool names are getting loaded, they cost almost nothing for your context
+
+window and for your token consumption.
+
+Context only grows when a tool is actually being used, and only for that one tool.
+
+This is why you can connect even 10 plus or 100 plus MCP servers without blowing up your context.
+
+Roughly 95% less context consumption compared to loading everything upfront.
+
+In the older versions of Claude Code, they used to load a lot of metadata information
+
+of MCP tools, which used to consume a lot of context window.
+
+But in the recent versions of Claude Code, they bring a lot of enhancements around the
+
+context window consumption by the MCP tools.
+
+So this is how you can visualize on how context window will be affected by MCP server tools.
+
+During session start, we know the entire content of CLAUDE.md will get loaded.
+
+For the skills, only the metadata will be loaded like name, description, but the actual
+
+skills content will be loaded only on use.
+
+Coming to the MCP servers, during the session start, only the tool names will be loaded,
+
+but the schema details of the tools will be loaded on demand only when the tool is being used.
+
+But for the hooks, they are going to work completely in an isolated environment outside
+
+of the context window.
+
+We already discussed about hooks in the previous section.
+
+Let's try to validate all these theory by looking inside the context window of a Claude Code session.
+
+Let me exit from my Claude Code session and clear my terminal.
+
+Now I'm trying to start a new Claude Code session.
+
+We know by default, by using MCP, we can see how many MCP servers are being maintained
+
+by the Claude Code.
+
+These are all the MCP servers.
+
+At any point of time, I recommend you to disable if you don't want to use a given MCP server.
+
+If there is a MCP server, which you're going to use only weekly once or monthly once, such
+
+MCP servers, you can always disable them just to make Claude Code life better.
+
+So if you open any of these MCP server, there is a option to disable.
+
+If I select disable for Chrome DevTools, you'll be able to see the given MCP server is disabled.
+
+Let me go back to the normal Claude Code session.
+
+We know right now we are into a brand new Claude Code session.
+
+If I execute the context slash command, I will be able to see how my context window
+
+is being occupied.
+
+So these are context window.
+
+So these are all the tools that are loaded by Claude Code into the context window.
+
+It only loaded the tool names.
+
+So the first two are from the context 7.
+
+Similarly, we have tools from playwright, but we don't have any tools from Chrome DevTools
+
+because we disabled that MCP server.
+
+If you see all these tools, they're not occupying lot of context window.
+
+There is system prompt, system tools, memory files, skills, messages, and free space.
+
+But the moment my Claude Code start using some MCP tool, those tools details will be loaded
+
+into the context window and you will be able to see some new entry with the name MCP tools as well.
+
+We can see that in demo as well.
+
+Maybe what I can do is, I can give a prompt saying that refer context to 7 and let me
+
+know what is the latest version react.
+
+If I press enter behind the scenes, the Claude Code is going to use context 7 related tools.
+
+So based upon the response that it received from the context 7, it confirms that the latest
+
+stable version is 19.2.0.
+
+Now this time, if I run the same context command, you will be able to see a new entry with the
+
+name MCP tools and these context 7 MCP tools that are invoked by Claude Code inside my session,
+
+they consumed more than 808 tokens.
+
+These tokens will be calculated based upon the input that is being sent by the Claude
+
+Code to the tools and the response that it receives.
+
+So whatever tools are responding with the response, they will be added into the session context window.
+
+That's why we are able to see these new entry this time, the more number of MCP tools that
+
+are being used by Claude Code inside your session, the more space they're going to occupy inside
+
+your context window, always monitor how much tokens that these MCP tools are being used.
+
+And whenever possible, try to get started with the new session or perform the compact operation.
+
+I'll always follow a simple thumb rule, which is going to help me in managing the context
+
+window efficiently.
+
+The rule is, I will try to split my entire task into small subtasks and for each subtask,
+
+I'll try to have a new Claude session.
+
+But there'll be some scenarios where you can't execute subtasks parallelly.
+
+For them, obviously you have to go inside a same Claude session.
+
+I hope you're clear on how MCP tools are going to occupy your context window.
+
+In simple words, if I have to say, by default, these MCP tools, they're not going to take
+
+a lot of space of your context window because only the tool names will be loaded during the setup.
+
+But the tool details like schema details or the tool meta details will be loaded into
+
+the context window when the Claude Code start using them.
+
+Don't try to have a marathon Claude Code session, which leverages a lot of MCP tools because
+
+that is going to degrade the performance of the Claude Code.
+
+
+
+51. The loop Command — Your Personal Cron Job Inside Claude Code
+
+Inside this lecture, let's try to explore about the loop slash command provided by the Claude Code.
+
+By using this command, we should be able to run our prompts on a schedule or on a loop.
+
+Many times we want to check some status of external tasks while working with the Claude Code.
+
+For example, we may want to check whether the deployment that we triggered 10 minutes
+
+ago is it completed, or we might have pushed a PR, we may want to check whether the continuous
+
+integration pipeline is passed, are there any review comments from the GitHub actions
+
+or from any continuous integration pipeline tool, or you might have triggered a long running
+
+build, you just want to check whether the build is completed.
+
+So to check all these external tasks, you need to switch away from your Claude Code session
+
+and you need to navigate to the respective URLs or respective website to know the status.
+
+Here the problem is when we are working with the Claude Code session, there might be some
+
+scenarios where we might have forgot about these external tasks or there might be a scenario
+
+where you navigated away from Claude Code session to check about these external tasks, but you
+
+never came back to your Claude Code session because you end up realizing some issue on
+
+the external tasks.
+
+To avoid these kinds of problems, we can leverage loop slash command.
+
+Using these, we can run a prompt on repeat or on a schedule.
+
+Since right now we're able to integrate our Claude Code with external tools by using MCP,
+
+what we can do is, we can run a loop command using which we can check the status of all
+
+these external tasks.
+
+For example, by using playwright MCP tools, we can navigate to any URL and we can check
+
+whether the deployment is completed or whether the continuous integration is passed or whether
+
+the build is successful.
+
+Similarly, by using some MCP tools that are provided by Jira, you can check the Jira dashboards
+
+to know the latest values.
+
+All of this you can achieve without switching away from your Claude Code sessions.
+
+This loop is a bundled skill in Claude Code that reruns your prompt automatically at a
+
+chosen interval while your Claude Code session stays open.
+
+When we are invoking these loop command, we can provide the time interval like five
+
+minutes or one hour.
+
+So for minutes, we have to provide M, for hours, we need to provide H, for days we need
+
+to provide D. So based upon our schedule requirements, we can provide these value after the loop
+
+followed by we can provide our prompt.
+
+So with these entire command, I'm telling to the Claude Code to run my prompt on a fixed
+
+schedule of five minutes.
+
+So every five minutes it is going to check the deployment status.
+
+We can also run these loop command without providing any time interval.
+
+For example, if I simply invoke loop along with the prompt, which is check the deploy
+
+behind the scenes, the Claude will pick the interval smartly based upon the prompt that
+
+it is trying to execute.
+
+I'll explain more details on how Claude Code will identify the interval smartly.
+
+And the last approach of using this loop is without providing any prompt and time interval.
+
+If you simply execute a loop slash command behind the scenes, the Claude Code will run
+
+built-in maintenance prompt.
+
+So inside Claude Code, there is a maintenance prompt.
+
+The same will be executed by the Claude Code whenever your session is free.
+
+We can even loop another command or another skill like I highlighted here.
+
+First I have mentioned loop followed by interval.
+
+Next under the prompt, I'm providing the skill name review PR along with the PR number.
+
+Now let's try to understand how the smart interval is going to work when we're not providing
+
+any time to the loop.
+
+In this kind of scenarios, Claude will pick a interval from one minute to one hour based
+
+upon what it sees.
+
+For example, if your prompt is about an active bill, then the Claude Code is going to have
+
+short wait periods, whereas if it is related to quite PR, which does not have any recent
+
+PR comments, then the interval will have longer wait period.
+
+So whenever your prompt is being executed by this loop command, the Claude Code will
+
+print the chosen delay and the reason after each iteration.
+
+In case if you are trying to run the just loop command without providing any prompt
+
+and time interval, Claude becomes our project caretaker where it is going to automatically
+
+runs a maintenance routine whenever my Claude Code session is ideal.
+
+As part of this maintenance routine, it is going to check any unfinished work from the
+
+conversation, any review comments or failed CI or merge conflicts in my branch PR.
+
+It may run some cleanup activities like hunting the bugs, simplifications of the code when
+
+nothing is pending.
+
+But under this maintenance routine, Claude Code will make sure that it is not starting
+
+any new initiatives or it is not pushing or deleting the code unless the conversation
+
+already authorized it.
+
+In case if you want to run your own maintenance routine compared to these inbuilt routine,
+
+then what you can do is, you can build a loop.md file and place it in any of these locations.
+
+And with that, whenever you simply run the loop command without providing any interval
+
+and prompt, then whatever instructions that you provide inside the loop.md file will be
+
+leveraged by the Claude Code.
+
+Before we try to see the demo of this loop command, you need to understand few important
+
+limitations of loop.
+
+Always to stop a loop, press escape while it's waiting for the next iteration.
+
+With that, you can avoid a specific iteration of a loop.
+
+So whatever task that you provide to the loop command, they will only fire when the Claude
+
+Code is running and the session is ideal.
+
+If you close the terminal or if you close the active session where you started the loop
+
+command, then whatever scheduling or the instructions that you provided by using loop, they will stop executing.
+
+Recurring tasks automatically expire after seven days.
+
+Before expiring, they will run one final time, then gone forever.
+
+So at a maximum time, you can schedule a prompt for seven days.
+
+After seven days, you may have to execute the loop command again to make sure that your
+
+prompt is running again by using a schedule.
+
+A fresh session always clears all previous session scoped tasks.
+
+In case if you resume the same Claude Code session where you have triggered the loop
+
+command by using these resume or continue, then the scheduling will kick in again and
+
+restore unexpired tasks.
+
+In case if you are looking for durable scheduling options that still runs even after closing
+
+the session, then you need to look for options like routines, desktop schedule tasks or GitHub Actions.
+
+I'll share more details around them in a few minutes.
+
+For now, let's see the demo of loop command.
+
+Inside my Claude session, first I'm typing loop command followed by I'm giving interval
+
+which is for every one minute I want to execute a prompt.
+
+The prompt is check whether the google.com is up and running, report me back the findings.
+
+So this is my prompt.
+
+I'm trying to check the status of google.com at every one minute, but in real applications,
+
+you will check your own application URL or you can pass your build URL.
+
+The requirement can be anything.
+
+Whatever instruction that you provide, that is going to be executed based upon the interval
+
+that you have given.
+
+If I press enter behind the scenes, the Claude Code will try to create a cron job based scheduler
+
+that gets executed for every one minute.
+
+So that's why it has used a tool called cron create to schedule a job with this ID.
+
+It is asking for my approval to execute this command where it is going to check the URL google.com.
+
+In case if I want to give this approval, every time the prompt is getting executed, I can
+
+go with the very first option.
+
+Otherwise I can go with the second option so that from the second iteration onwards,
+
+the Claude Code will not ask for my permission in the same session.
+
+So let me execute this.
+
+As you can see, the HTTP code that receives is 200.
+
+The loop is scheduled with this job and with this cron job expression, which is every minute.
+
+The recurring tasks auto expire after seven days, cancel sooner with the cron delete and the job ID.
+
+In case if you want to delete a specific schedule, we can give instructions to Claude Code to
+
+delete a specific job ID.
+
+So after one minute, again it checked and this time also I got the same status.
+
+So this way, every one minute, the Claude Code is going to execute this task again and again.
+
+In case if you want to execute a task only one time, then you can simply give an instruction
+
+to the Claude Code, something like remind me in one minute about status meeting updates.
+
+So by giving this kind of prompt behind the scenes, the Claude Code will create some scheduler
+
+that will run only once.
+
+And once the job is run, the scheduling will be automatically deleted by the Claude Code.
+
+So meanwhile, it is executing my google.com prompt again and again, if I wait for a few
+
+more seconds, I may get a reminder from Claude Code about my status meeting updates.
+
+After a few seconds, I got this reminder status meeting updates time to share check the latest
+
+updates for the status meeting.
+
+I hope you are seeing the power of this loop and scheduling concept.
+
+You never have to switch away from Claude Code session to check any of the tasks.
+
+Always leverage these loop command, but there is a limitation for these loop command.
+
+Whenever you exit from your session, whatever prompts that you scheduled, they will be paused from execution.
+
+Unless you resume the same session, the prompt will not run again.
+
+Right now, what I'll do is, I'll try to exit from my session and I'm going to get a warning
+
+saying that you have a background work running, which is going to run every minute to check
+
+whether the google.com is up and running.
+
+If I select exit anyway, then the session will be exited and all the loop command related
+
+scheduling also will be paused.
+
+And after seven days, those will be automatically deleted by Claude Code.
+
+We have more important details around the scheduling as well in the official documentation.
+
+If you go to these build with the Claude Code and here under the automation, we have a section
+
+with the name run prompts on a schedule.
+
+So here they have given a comparison between Claude desktop and loop command.
+
+We saw the demo of loop command, which is going to run in our local machine.
+
+And the limitation of this loop command is it requires an open session.
+
+In case if you want to run your commands, even without a open session, then you need
+
+to install the Claude Code desktop that runs behind the scenes inside your system.
+
+For example, if you go to the anthropic.com here under this try, we have a Claude Code.
+
+If I click on these, I'll get these download option inside these download option.
+
+If I select that desktop option, then it is going to allow me to download the Claude desktop
+
+into my local system.
+
+If these Claude desktop is running behind the scenes, then whatever commands that you are
+
+trying to schedule by using loop, they are going to run even without a open session.
+
+So behind the scenes, this Claude desktop software, it will try to open the session
+
+by itself based upon the prompt that you have provided.
+
+But for these to make happen, you need to install this Claude desktop and this Claude
+
+desktop should run behind the scenes always.
+
+And your system also should be up and running always.
+
+In case if you are looking for an option, which runs a prompt on a schedule, even when
+
+your system is shut down, then you can go for the cloud option.
+
+To leverage these cloud option, you need to go to the website claude.ai forward slash code.
+
+If I press enter for the first time, users is going to ask to log in into your Claude
+
+account and provide access to your GitHub repos.
+
+Once the GitHub access is provided here, you can click on these routines and use this button new routine.
+
+You can give a name, instruction and select the repository followed by you can select
+
+the schedule option.
+
+In case if your routine requires any of the MCP connectors, you can add connectors as well.
+
+So basically by using these routines, we should be able to run some prompts in the cloud infrastructure.
+
+But these routines has a limitation.
+
+They will not have access to your local files.
+
+They always work on the clone of your GitHub repo, and they don't require any permission prompts.
+
+They're going to run autonomously.
+
+Minimum interval is one hour, whereas with the other options, it is one minute.
+
+If you want to explore more details about these routines, you can click on this link,
+
+which will take you to these documentation on automating work with routines.
+
+So based upon your requirements, choose any of these three options.
+
+Most of the times developers, they leverage this loop command.
+
+That's why I showed a detailed demo around this command.
+
+
