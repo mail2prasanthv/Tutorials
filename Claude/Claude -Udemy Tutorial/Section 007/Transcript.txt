@@ -1,0 +1,1735 @@
+52. Divide & Conquer with AI - Intro to Claude Code Sub-Agents
+Inside this section, we're going to explore an advanced topic, sub-agents in Claude Code.
+
+Before we try to understand what are the sub-agents, let me ask you something.
+
+Let's imagine you're working on a large code base.
+
+You ask Claude Code, run the full test suite, explore the authentication module, fetch the
+
+latest API docs, and then fix the failing test.
+
+Based upon your prompt, Claude Code obviously will start working, and within minutes, your
+
+session context window is going to be drowning.
+
+Hundreds of lines of test logs, walls of documentation, file contents you will never look at again,
+
+all piling up in your main conversation, pushing out the things that actually matter.
+
+So what is happening here?
+
+Based upon the prompt that we have given, the Claude Code is doing a lot of activities
+
+behind the scenes, like running the test execution, exploring the logs, and fetching
+
+the latest API documentation, and towards the end, it's supposed to fix the failing test.
+
+But since it is doing a lot of other activities before actually doing the fix for the failing
+
+test, the context window will fill up and behind the scenes, the compact operation will
+
+run multiple times and due to this, the Claude Code may not be able to handle your task efficiently.
+
+By the time it started fixing the failing test, it may not have some useful information
+
+just because the compact operation ran multiple times behind the scenes.
+
+So this is the exact problem that sub-agents were built to solve.
+
+So what are sub-agents?
+
+Let's imagine you are the architect on a building project where you are responsible to build
+
+a mansion or a house.
+
+In this setup, you don't personally lay every brick, you will not run every wire and install every pipe.
+
+Instead, you're going to leverage specialists like electrician, plumber, a structural engineer.
+
+Each of these specialists, they're going to focus on their domain, each reporting back
+
+to you with just the summary you need.
+
+That's exactly how sub-agents work in Claude Code.
+
+Let's try to understand the definition of sub-agents.
+
+Sub-agents are specialized AI assistants that Claude Code can delegate tasks to.
+
+So just like how as an architect, you are delegating your construction related tasks
+
+to other specialists, very similarly, based upon the task that we are requesting, Claude
+
+Code can delegate that work to sub-agents.
+
+Think of it like a team lead assigning tasks to specialists instead of doing everything itself.
+
+The Claude Code sends specific tasks to the right expert.
+
+The beauty of sub-agents is each sub-agent, they're going to have a specific purpose and
+
+area of expertise.
+
+The sub-agents, they're also going to get their own separate context window.
+
+This is an important advantage with sub-agents since they are getting their own context window,
+
+they are not going to pollute the main conversation or the main session that Claude Code has while
+
+the sub-agents are working on the task that is delegated by the Claude Code.
+
+These sub-agents can be configured with specific tools it is allowed to use.
+
+We can provide a custom system prompt that guides its behavior as well.
+
+Claude Code already has some built-in sub-agents, which we are going to explore in a few minutes.
+
+These built-in sub-agents like general purpose, plan and explore agent.
+
+The reason on why we should use sub-agents are, they are going to provide better context management.
+
+If you try to work large complex tasks within the Claude Code main session, the context management
+
+will be difficult and the efficiency of the Claude Code also may get reduced because the
+
+compact operation might run multiple times behind the scenes.
+
+But with sub-agents, the large output stay inside the sub-agent instead of cluttering
+
+the main conversation.
+
+So these sub-agents, once they work on the delegated task, they're going to provide the
+
+summary at the output of the task to the Claude Code, and accordingly Claude Code can
+
+continue on the main session.
+
+We can also provide a specialized behavior for each agent.
+
+For example, we can make a sub-agent to look only onto the performance related issues,
+
+the other agent to work on only security related issues.
+
+In case if you feel that a specific task does not require large amount of intelligence,
+
+In those kinds of scenarios, we can make a sub-agent to use a faster or cheaper model
+
+compared to the costly model that is being used inside the main session.
+
+We can also control permissions.
+
+We can restrict which tools or skills or actions a sub-agent is allowed to use.
+
+Once a sub-agent is created, we can reuse them at multiple places across multiple projects.
+
+This is how the context management is going to look like when we are working with the sub-agents.
+
+We know all the details that we provide under the CLAUDE.md, they are going to be fully loaded
+
+during the session startup.
+
+But coming to the skills and MCP servers, only the metadata related information or only
+
+the tool names information will be loaded during the startup.
+
+But the actual skill content will be loaded only when a Claude Code session is using a given skill.
+
+For the MCP tools as well, the schema will be loaded on demand only when the Claude Code
+
+is trying to invoke the MCP tools.
+
+But coming to the hooks, they're going to work in an isolated manner.
+
+They're going to run externally with zero cost unless hook returns additional context.
+
+So these are all the stories that we already know.
+
+Now coming to the sub-agents, they are also going to work in an isolated environment.
+
+This environment will be external to the main context window.
+
+A sub-agent will always load in its own separate context when the task is delegated to it by
+
+the Claude Code main session.
+
+I hope you are clear with the introduction of sub-agents.
+
+The main advantage of sub-agent is they are going to have their own context window.
+
+The Claude Code can delegate multiple sub-tasks to the sub-agents and all of them, they can
+
+work parallelly and report the summary of the sub-tasks so that the Claude Code can work
+
+on those summaries and accordingly handle the actual tasks provided by the developer
+
+or the end user.
+
+We're going to see the demos of these sub-agents.
+
+If you have any questions, don't worry, all your questions
+
+will get answered by the end of this section.
+
+
+
+53. See It Live- Bug-Investigator Sub Agent Hunts Down Complex Defects
+All the changes that we are going to discuss around the sub-agents and agents, you can
+
+find them under a branch with the name agents inside this GitHub repo.
+
+Creating a brand new sub-agent or agent is very easy with Claude Code.
+
+You just have to use a slash command with the name agents.
+
+First it is going to show you if there are any running sub-agents inside your system.
+
+Let me go to the library.
+
+Inside the library, we have an option to create a brand new agent.
+
+Let me select the same.
+
+When we want to create an agent, we can set the scope for that agent or sub-agent as well.
+
+We can create sub-agent at project level or at personal user level as well.
+
+Off course, we can create in other levels as well.
+
+But this UI, it is only going to show you these two options.
+
+If you want to create a sub-agent or agent with some other scope, you can do that manually.
+
+I'm going to share more details around that when we are exploring the sub-agents official documentation.
+
+For now, I'm going to select the project as a location followed by in this menu, I need
+
+to select the option generate with the Claude.
+
+So these are recommended approach so that you as a user or as a developer, you don't
+
+have to manually type a lot of details around your sub-agents.
+
+In case if you want manual configuration, you can select the second option.
+
+I'll go with the recommended option, which is the very first one.
+
+So here the Claude Code, it is asking me describe what this agent should do and when it should be used.
+
+Be comprehensive for best results.
+
+So let me paste a description about my sub-agent.
+
+I want to use this sub-agent when investigating and resolving complex bugs, runtime errors,
+
+or unexpected behaviors in the codebase.
+
+Trigger this agent for broken features, console errors, React rendering issues, context or
+
+state-related bugs, routing problems with React Router, local storage inconsistencies,
+
+mock data or service layer issues or any situation where the root cause is non-obvious
+
+and requires systematic debugging.
+
+Since I am trying to build a sub-agent, which is going to help me to solve or debug complex
+
+defects, I have given this description.
+
+In the similar lines, you can give the description that suits your sub-agent.
+
+So the sub-agent that I'm trying to create, it is specialized in solving complex bugs.
+
+Let me submit this description and behind the scenes, the Claude Code is going to understand
+
+my description and accordingly, it is going to create a brand new sub-agent.
+
+Since we have selected project as the scope for the sub-agent, a new folder agents will
+
+be created under the .claude.
+
+So let's wait for this to complete.
+
+Before creating the sub-agent, the Claude Code, it is also asking me what type of tool access
+
+you want to give to the sub-agent.
+
+Since I want this sub-agent to explore the codebase and fix the problem as well for me,
+
+I need to give all kinds of tools like read-only tools, edit tools, but I don't think this
+
+sub-agent requires any MCP tools.
+
+So what I can do is, I can uncheck all tools followed by, I will select the read-only tools,
+
+edit tools and execution tools.
+
+So the execution tools are going to help my sub-agent to execute some bash commands or
+
+any git related commands.
+
+I'm not allowing my sub-agent to leverage any of the MCP tools and other tools.
+
+So this way we're going to get enough flexibility on what kind of tools and skills that we want
+
+to allow for our sub-agent.
+
+Once the required tools are selected, let me select this continue.
+
+And now we can select the model as well.
+
+So these are the models options that we have.
+
+So Sonnet and Opus, they are costly models compared to Haiku.
+
+Since I'm trying to build a sub-agent that need to require some complex bugs, I need
+
+to go with some costly models like Sonnet or Opus.
+
+But if a sub-agent is going to solve some low intelligence related sub-tasks, then you
+
+can go for the cheap model like Haiku, otherwise you can select the option inherit from parent.
+
+So when you select this last option, whatever model that is being used by the main session
+
+inside the Claude Code, the same will be inherited by the sub-agent as well.
+
+For now, I'll go with the default selected one, which is Sonnet.
+
+Next I need to select the color as well for my sub-agent.
+
+These colors, they're going to help us to identify our sub-agent.
+
+Claude Code is capable of invoking multiple sub-agents parallelly.
+
+When multiple sub-agents are running inside your Claude Code session, these colors that
+
+we are assigning to the sub-agent, they're going to help us to identify which sub-agent
+
+right now is doing a specific task or to which sub-agent this output belongs to.
+
+So this is how the preview, our sub-agent name will be bug-investigator.
+
+So anytime this sub-agent is being doing some tasks, we're going to get this kind of display
+
+inside the Claude Code session.
+
+So let me select the red color and press submit.
+
+After the color, we can also configure some memory as well for the agent.
+
+So this memory can be at the project scope or it can be none or it can be user or local scope.
+
+In case if we are trying to assign some memory like project scope, then whatever findings
+
+or learnings that the sub-agent is going to learn while it is performing various tasks
+
+on day-to-day basis, all those learnings, it is going to save inside these memory location.
+
+We can also disable memory as well by selecting the none option.
+
+In case we are using user scope, then the agent memory folder will be created inside
+
+the user home directory.
+
+So this user scope memory can be leveraged by all the projects.
+
+In case if you don't want to share this agent memory with others, then you need to go for
+
+the local scope memory.
+
+When this option is selected, a folder will be created with the name agent-memory-local
+
+under the project root folder.
+
+For my agent, I'll go with the project scope.
+
+Let me select this and press enter.
+
+And towards the end, my sub-agent is created.
+
+I just have to press enter or yes to save these details.
+
+So let me press enter here.
+
+So finally, a sub-agent is created.
+
+That's why I'm able to see a folder agents here.
+
+And this is my sub-agent.
+
+The sub-agent name is bug investigator.
+
+It also created an agent memory folder under this folder dedicated to this sub-agent is also created.
+
+For now, it is going to be empty, but as and when my sub-agent is learning some findings
+
+when it is trying to work on my task, it is going to update this folder.
+
+So let's try to understand what content we have under these markdown file that got created.
+
+First, we have a front matter inside this front matter.
+
+We have some fields like name, which defines the name of the sub-agent bug-investigator.
+
+Next we have description.
+
+So this is the same description that I have given apart from this description, the Claude Code,
+
+it also added some examples that can give some good clarity to my Claude Code on
+
+when to use or invoke this sub-agent.
+
+Next after description, we have tools that are allowed for this sub-agent followed by
+
+we have model, color and memory.
+
+Not all these fields are mandatory.
+
+Apart from these fields, we can also add many more fields as well under the front matter.
+
+We'll explore all those fields when we are checking the official documentation.
+
+After this front matter, I have some details.
+
+This is the prompt that is developed by Claude Code for this sub-agent.
+
+You are an elite debugging specialist with a deep expertise in React 19, Vite 7, React Router7,
+
+Tailwind CSS 4, and front-end state management.
+
+You excel at systematic root cause analysis, tracing bugs across component trees, context
+
+providers, service layers, and local storage, transforming vague symptoms into precise,
+
+actionable fixes.
+
+By using this prompt, we are trying to set a specialized personality to the sub-agent.
+
+The same prompt will be feeded whenever the sub-agent is trying to be leveraged to fix a problem.
+
+We know all the sub-agents are going to do their work in an isolated environment by using
+
+their own context window.
+
+When a sub-agent is triggered or invoked and when its session is being created, this prompt
+
+will go as a system prompt for that sub-agent.
+
+Apart from this prompt, we're also setting some project context.
+
+All these details also will be fed to the sub-agent session.
+
+So these are all the details that we are using inside the project.
+
+The Claude Code also defines some debugging methodology that it has to follow.
+
+During the phase 1, it has to triage the symptoms or the issues.
+
+So clearly restate the observed bug in your own words to confirm understanding, identify
+
+the category, list all files, check if the bug is reproducible under specific conditions.
+
+Once the phase 1 is completed, as part of the phase 2, it has to do the systematic investigation
+
+by following all these instructions.
+
+Feel free to read all these details.
+
+Next we have phase 3 where we are requesting sub-agent to perform the root cause identification
+
+followed by it has to do the fix implementation and at last it has to do the verification
+
+and prevention as well.
+
+So once all these phases are completed, the sub-agent, it should also submit its output
+
+by using this format.
+
+The format contains bug summary, root cause, fix, verification, watch out for, and escalation strategy.
+
+This markdown file also has some instructions around the agent memory.
+
+Since we enabled the agent memory for the sub-agent, these clear instructions are mentioned
+
+inside the markdown file.
+
+So the instructions are update your agent memory as you discover recurring bug patterns,
+
+fragile areas of the code base, known local store key shapes, and other common pitfalls and so on.
+
+So these are the examples of what to record.
+
+So this is a place where it has to persist the agent memory and towards the end, there
+
+are instructions around the types of memory as well for the sub-agent.
+
+So the types are user memory, and we also have feedback memory.
+
+We also have project memory and reference memory.
+
+All these are the details that Claude Code is providing to the sub-agent to maintain
+
+its agent memory effectively.
+
+And it also gives some instructions on what not to save in memory.
+
+After these instructions, it also has instructions on how to save memories.
+
+Let me scroll down when to access memories before recommending from memory what it has to do.
+
+So this way, all the memory related instructions are also provided by the Claude Code.
+
+So this is how you're going to get your sub-agent markdown file.
+
+As a developer, you just have to review this file and update or tune it further based upon
+
+your requirements.
+
+For now, I'll go with this default sub-agent markdown file because this is more than good
+
+enough for my scenario.
+
+So let me save this.
+
+Now if I go to the Claude Code session, this time, if I execute the same agent's command,
+
+you will see a new agent available for us under the library.
+
+So what is that agent?
+
+It is the bug investigator.
+
+If you press enter, you have various options like run agent, view agent, edit agent, delete agent.
+
+Feel free to use this menu based upon your requirements.
+
+But at any case, we don't have to manually run the agent by using this option.
+
+We can let Claude Code decide to leverage the sub-agent based upon our prompt.
+
+So now we have created a brand new sub-agent.
+
+Let me try to leverage this and show you a demo.
+
+What I'll do is, I'll open a file with the name AuthContext.
+
+Inside this file, we have logic around the login.
+
+So at the line number 195, I have a logic where it is checking whether the user entered
+
+email is same as the email that we stored inside the memory of the project.
+
+The same applies for the password as well.
+
+When the email and passwords are matching, then this foundUser boolean will be populated with the true.
+
+Otherwise, it is going to throw this invalid email or password.
+
+So what I'll do is, I'll try to create a bug intentionally here, instead of using this
+
+equal to symbol three times, I'm going to introduce not symbol.
+
+With this, what is going to happen?
+
+Even though we are providing correct password, the login is going to fail.
+
+But if you provide some invalid password, then the login is going to be successful.
+
+So this is a sample bug that I want to introduce and we can try to test this as well.
+
+Before that, please make sure you have started your server by using this npm run dev.
+
+Inside my browser, I need to access localhost 5173 and click on this login.
+
+Let me go to the show demo credentials.
+
+I will select any of these demo accounts.
+
+If I click on this sign in and getting invalid email or password, this is expected because
+
+we introduce a bug intentionally to test our sub-agent.
+
+Now what I'll do is, I'll go to the Claude Code session and I'll give a prompt to fix the problem.
+
+Let me give the prompt by pressing escape.
+
+The prompt is, I keep getting invalid email or password on the login page, debug this
+
+issue in the background and submit a report to me on your findings and fix recommendation.
+
+If you see here, I'm specifically asking the agent to run in background.
+
+So this is more useful if you want to work on some other tasks while the sub-agent is
+
+doing work for you behind the scenes.
+
+If you're not using these wording background inside your prompt, then Claude Code may trigger
+
+the sub-agent within your session and you'll be forced to wait for the sub-agent to complete
+
+before you try to proceed on to the next task.
+
+Off course, we also have flexibility to move a running sub-agent into the background as well.
+
+I'll show you an example as well around that when we are seeing the other demos.
+
+For now, this sub-agent is going to run in the background.
+
+If I press enter, you will see the Claude Code is doing some analysis.
+
+So it is launching the bug investigator agent in the background to trace the login authentication issue.
+
+So while it is working in the background, I can work on some other tasks as well.
+
+For example, I can give a prompt saying that, explain me about these project.
+
+As you can see, I'm working on two multiple tasks while my sub-agent is working on a bug
+
+behind the scenes.
+
+At the bottom, you'll also see one local agent right now working behind the scenes.
+
+I got the output for my question.
+
+So this is the explanation about this project.
+
+Now I'll try to execute the agent's command.
+
+If you see this time under the running, we are able to see this bug investigator.
+
+It seems it completed its task.
+
+Now if I press escape, whatever summary that is submitted by my sub-agent will be displayed to me.
+
+So it clearly identified the issue.
+
+So the issue is that we are using this not symbol and it is recommending to use three equal symbols.
+
+So this is a fixed recommendation.
+
+It is asking me whether it warned me to apply the fix for this.
+
+I can give yes as a response.
+
+And with this response, again, behind the scenes, my sub-agent will start working on
+
+the task that I have given.
+
+So it is asking for my approval.
+
+Let me approve it.
+
+So now the fix is implemented.
+
+Let's go and test our UI.
+
+So this time also, I'm trying to use demo credentials.
+
+If I click on the sign in, the login is completed successfully without any problem.
+
+This gives a confirmation to us that the fix, whatever done by the sub-agent is correct and apt.
+
+I hope you're clear with this initial demo of the sub-agent.
+
+In the next lecture, what we can do is we can try to create a multiple sub-agent and
+
+we can make them run parallelly to handle a given prompt that I'm going to provide.
+
+Before I try to close this lecture, let me share you an important information.
+
+In case, based upon the prompt that you have provided, if the Claude Code is not leveraging
+
+your sub-agent, then you can force it to use a sub-agent as well by using @ symbol.
+
+Before you provide your prompt, you can type @symbol followed by your sub-agent name,
+
+which is bug investigator.
+
+If you select these and press tab, this is how the name of the agent is going to appear.
+
+After referring to the agent by using the syntax, you can provide your prompt.
+
+With this kind of syntax, you are giving very clear instructions to the Claude Code to leverage
+
+a given sub-agent to handle a given task that I'm providing.
+54. See It Live- 3 Sub Agents Review Your Code Simultaneously
+This time, I'll try to create three different sub-agents that focus on various aspects of code review.
+
+First, let me create a agent that focuses on coding standards.
+
+So I need to go to the library and select these create new agent.
+
+I'll select the location as project.
+
+I will take help from Claude to generate this sub-agent.
+
+That's why I'm trying to select the very first option.
+
+And here I'm giving a description about my sub-agent.
+
+The description is, use this agent when you need to evaluate recently written or modified
+
+code against coding standards, best practices, conventions, and maintainability criteria.
+
+This includes reviewing naming conventions, code structure, and design patterns, exception
+
+handling, logging, and documentation quality, and general practices.
+
+If I press enter, we know behind the scenes, the Claude will try to generate the detailed
+
+description for my sub-agent.
+
+Next it is asking me to select what kind of tools that my sub-agent requests.
+
+This time I'm going to select only the read-only tools.
+
+The reason is my sub-agent, it just have to read the code and give me the feedback.
+
+It does not require any privileged tools like editing tools or execution tools or MCP tools.
+
+Once the tools are selected, I'll continue with the model selection.
+
+Let me go with the Sonnet itself.
+
+And coming to the color, I will use blue here.
+
+And for the agent memory, I will go with the project scope itself.
+
+So with this, now my sub-agent is created.
+
+Let me try to create one more sub-agent.
+
+I'm going with the create new agent option again, and the location will be project.
+
+And I'll select this very first option.
+
+Coming to the sub-agent description, this time, since I'm trying to build a sub-agent
+
+that focus on reviewing the performance issues, I'm trying to give this description.
+
+So this agent should be used to review any performance issues.
+
+This includes reviewing new functions, refactored code, data fetching logic, loops, or any code
+
+that interacts with the APIs, database, or large datasets.
+
+The agent focus exclusively on performance concerns, not style, correctness, or architecture.
+
+Let me press enter.
+
+Inside the next window, I'm going to select read-only tools, followed by, I'll go with
+
+the Sonnet model.
+
+Next coming to the color, I will select the green.
+
+Coming to the agent memory, I'll go with the project scope.
+
+And with that, my sub-agent is created.
+
+Let me try to create my last sub-agent.
+
+This agent also will use project location.
+
+Let me select the very first option.
+
+Coming to the description, since I want this sub-agent to focus on security-related aspects,
+
+I'm providing this description.
+
+The description says, Use this agent when code changes involve authentication, authorization,
+
+data handling, user input processing, dependency additions, or any security-sensitive areas.
+
+Also use proactively after writing code that handles credentials, tokens, API keys, user
+
+sessions, role-based access, form inputs, database queries, or external service integrations.
+
+This description can be of any value, but please make sure to use the description that
+
+is very close to the activities performed by your sub-agent.
+
+Let me press enter, which is going to take care of generating the agent from the description.
+
+Towards the end, I need to select the required tools, followed by the model and the color.
+
+Coming to the agent memory, I'll go with the project scope.
+
+Let me press enter.
+
+And with that, my sub-agent is created.
+
+Right now, I have total four sub-agents under my project.
+
+These are the three sub-agents that we have created.
+
+So these three sub-agents, they are going to help me in checking my code from three
+
+different aspects.
+
+The first one is code quality, followed by performance and security.
+
+Once these sub-agents are ready, now I can give a prompt to my Claude Code.
+
+The prompt is, do a complete review of the code present in this folder.
+
+So the folder is source components.
+
+The review should cover coding standards, performance, and security.
+
+Based upon my prompt, the Claude Code will try to delegate these tasks to three different sub-agents.
+
+And all these sub-agents, they're going to do the work in parallel.
+
+This time, I'm not giving any background phrase or wording inside my prompt.
+
+Let's see what is going to happen.
+
+If I press enter, the Claude Code will start understanding my prompt.
+
+And after a few seconds, I got a confirmation saying that I will launch all three specialized
+
+review agents in parallel to cover coding standards, performance, and security simultaneously.
+
+So as you can see, as of now, two sub-agents are started their work.
+
+After a few seconds, we will see total three local agents are running inside my system.
+
+I can confirm this by executing agents command.
+
+As you can see, under running, I have three different agents.
+
+If I select any one of them, I can see what exactly is happening inside that specific sub-agent.
+
+I can click on escape and go back to the main window.
+
+By default in my scenario, all these sub-agents, they are launched in the background.
+
+In case if the sub-agents are not launched in the background, and if they're not allowing
+
+you to perform any of the tasks, then you can use a shortcut, which is control B. B
+
+means background to push the sub-agent to work into the background.
+
+Meanwhile, we can perform any other activities as well.
+
+For example, I can again ask the question, which is, explain me about this project.
+
+And with that, now my Claude Code will try to work on my prompt in the main session itself.
+
+And this is the response that I got.
+
+I hope you're seeing the power of sub-agent.
+
+The sub-agents are working behind the scenes, and I'm able to do some of the tasks.
+
+The beauty is all the sub-agents are working in their own context window with their own
+
+tools, with their own permissions, skills, and specialization.
+
+We can also stop agents as well by using these shortcuts.
+
+After some time, the agent coding standard is completed.
+
+The same confirmation I'm getting on my main window.
+
+Now security agent also completed its task.
+
+We're just waiting for performance agent output.
+
+Once the performance sub-agent also completed its task, the main agent, which is tracking
+
+my Claude Code main session, it is going to prepare a summary for me by collecting the
+
+output from all these sub-agents.
+
+This is the entire summary that got generated by my Claude Code main session based upon the
+
+response it receives from the three different sub-agents.
+
+The first one is coding standards.
+
+These are the inputs from the coding standard sub-agent followed by, I should have the output
+
+from the performance sub-agent.
+
+After the performance sub-agent, we have output from security sub-agent as well.
+
+If I don't use sub-agent for this kind of complex tasks, you know what is going to happen.
+
+The first issue that we are going to face is, the main Claude Code session, it is going
+
+to take more amount of time.
+
+As of now, my prompt is processed within three minutes, but if I don't use sub-agent, it
+
+may take 10 minutes to process my prompt.
+
+The next advantage is around the context window management.
+
+Since these three sub-agents are going to have their own context window, their performance
+
+will be better compared to executing everything inside a same Claude Code main session.
+
+I hope you're clear on how to build your own sub-agents.
+
+Please try to leverage the sub-agents wherever possible based upon your business requirements.
+
+Let's try to explore more details about the sub-agents by
+
+referring to the official documentation in the next lecture.
+
+
+
+55. Deep Dive into Claude Code Sub-Agents - Official Docs Explained Simply
+Inside this cloud official documentation website,
+
+if you click on this build with the cloud code,
+
+at the very top, we have agents.
+
+Under this agent, we have create custom sub-agents.
+
+This page has all the information about sub-agents.
+
+So first, they have given some introduction
+
+around sub-agents, which we already discussed.
+
+If you scroll down, they highlighted sub-agents
+
+like preserving context, enforcing constraints,
+
+reuse configuration, specialized behavior, control costs.
+
+All of them we already discussed.
+
+Let me scroll down.
+
+And here, first they have highlighted
+
+about built-in sub-agents.
+
+Cloud code includes some built-in sub-agents
+
+that cloud automatically uses when appropriate.
+
+Each of these built-in sub-agents,
+
+they inherit the parent conversations permission
+
+with additional tool restrictions.
+
+The first built-in sub-agent that we have is Explore.
+
+So behind the scenes, it is going to use model Haiku,
+
+which is fast with low latency.
+
+We know Haiku is cheaper compared to other cloud models.
+
+This sub-agent, which is Explore,
+
+it is fast read-only agent optimized
+
+for searching and analyzing code base.
+
+It has access to read-only tools.
+
+The purpose of this sub-agent is to discover the file,
+
+code search, code exploration.
+
+So cloud delegates to explore when it needs to search
+
+or understand a code base without making changes.
+
+This keeps exploration results
+
+out of your main conversation context.
+
+Without the knowledge of sub-agents,
+
+all this time we are using sub-agents behind the scenes.
+
+Off course, we are not using them directly,
+
+but if you give any of the tasks to the cloud code,
+
+it may leverage any of these built-in sub-agents
+
+behind the scenes.
+
+The next one is around the plan.
+
+This is a research agent used during plan mode
+
+to gather context before presenting a plan.
+
+It inherits the model from main conversation.
+
+It also has access to read-only tools.
+
+The purpose is code base research for planning.
+
+When we are in the plan mode
+
+and cloud needs to understand your code base,
+
+it delegates research to the plan sub-agent.
+
+This prevents infinite nesting
+
+while still gathering necessary context.
+
+Next, we have general purpose sub-agent.
+
+This is a capable agent for complex multi-step tasks
+
+that require both exploration and action.
+
+And at last, we also have other built-in sub-agents.
+
+So as of today, we have only these two sub-agents,
+
+but I'm assuming this list may grow
+
+in the newer versions of cloud code.
+
+These other built-in agents are gonna help
+
+in status line setup.
+
+When we run a command status line
+
+to configure the status line,
+
+this sub-agent will be leveraged.
+
+Similarly, we have cloud code guide sub-agent.
+
+This agent will be leveraged by cloud code
+
+when we ask questions about cloud code features.
+
+Apart from these built-in sub-agents,
+
+we know we can create our own sub-agent as well.
+
+The process is very simple.
+
+We just have to run these agents command,
+
+which is going to open the sub-agent interface.
+
+First, we have to choose a location,
+
+followed by we need to generate with the cloud.
+
+And to this, when prompted,
+
+we need to provide the description about our sub-agent.
+
+Next, as part of the fourth step,
+
+we need to select the tools,
+
+followed by model and color.
+
+And towards the end, we need to configure memory as well.
+
+Once the sub-agent is saved,
+
+we can start testing it
+
+without restarting the cloud code session.
+
+So let me scroll down here.
+
+You can see by using the same agents command,
+
+we can view all available sub-agents,
+
+create new sub-agents, edit existing sub-agent,
+
+delete them and see which sub-agents are active
+
+when duplicates exist.
+
+Creating the sub-agent by using the agents command
+
+is a recommended way.
+
+For manual creation,
+
+we can also add sub-agents file directly as well.
+
+To list all configured sub-agent from the command line
+
+without starting an interactive session,
+
+we just have to run the command cloud agents.
+
+Now let's try to understand what type of scope
+
+we can provide to the sub-agent.
+
+From the agent interface,
+
+we know we can provide scope either project or user,
+
+but apart from that,
+
+we can also provide a scope at organization level as well.
+
+This is going to have the highest priority.
+
+Whoever is the admin of your organization,
+
+they need to deploy sub-agents by using managed settings.
+
+So these sub-agents can be leveraged
+
+by all the employees in an organization.
+
+Next, we can also use the CLI flag
+
+when we are trying to start a cloud code session.
+
+To this CLI flag,
+
+we can pass the sub-agent configurations in a JSON format.
+
+I'm going to show you an example in a few minutes.
+
+So whatever agents configuration
+
+that we provide to this CLI flag,
+
+they're going to create sub-agents
+
+that has a scope to the current session alone.
+
+This scope has second highest priority.
+
+Next, we have current project scope
+
+followed by user project scope.
+
+And the last scope is plugins.
+
+So when we install a plugin or enable a plugin,
+
+it may also provide some agents
+
+which can be leveraged by the cloud code.
+
+The plugins agents scope is the lowest priority.
+
+Let me scroll down.
+
+And here, they have given an example
+
+on how we can provide agents configuration
+
+by using a CLI flag.
+
+To the command cloud--agents,
+
+we need to pass the JSON.
+
+So if you see here, under this JSON,
+
+they are providing two different sub-agents
+
+with the name code reviewer and debugger.
+
+So these are description, prompt, tools, model,
+
+but the second one,
+
+they didn't provide the optional fields
+
+like tools and model.
+
+If you keep scroll down,
+
+we have instructions on how we can write
+
+a sub-agent file manually.
+
+So writing sub-agent file is not a complex process.
+
+It's just a markdown file with a front matter and a body.
+
+And at the front matter,
+
+we can provide fields like name, description,
+
+tools, model, along with the prompt
+
+that is specific to the sub-agent.
+
+Apart from these fields and at the front matter,
+
+we can use many other fields.
+
+Out of all these fields,
+
+name, description are mandatory
+
+and remaining all the fields,
+
+they are optional in nature. By using tools,
+
+we can provide the tools that a sub-agent can use.
+
+Next, by using disallow tools,
+
+we can provide tools to deny,
+
+removed from inherited or specified list.
+
+We know the purpose of model.
+
+Next, we have permission mode.
+
+Using these, we can set a permission mode.
+
+Next, we have max turns, skills, MCP servers, hooks.
+
+By using these skills,
+
+we can load a specific set of skills
+
+into the sub-agent's context at startup.
+
+The full skill content is injected,
+
+not just made available for invocation.
+
+Sub-agents don't inherit skills
+
+from the parent conversation.
+
+We can also provide MCP servers to the sub-agent.
+
+There is an example in this documentation.
+
+I'll show you that in few minutes.
+
+Next, we can provide some hooks as well.
+
+We can configure persistent memory.
+
+We can use this background to control
+
+whether the sub-agent can be invoked in background or not.
+
+Next, we have effort.
+
+Using this effort,
+
+we can set effort level when this sub-agent is active.
+
+We have isolation, color, initial prompt.
+
+So feel free to leverage any of these fields
+
+based upon your requirements.
+
+Next, if I keep scrolling down,
+
+there is an example on scoping MCP servers to a sub-agent.
+
+If I scroll down here,
+
+along with the name and description this time,
+
+they have an example using MCP servers field
+
+in the front matter.
+
+To this, we need to provide MCP server configuration,
+
+like this is the name of the server,
+
+and this is the type, command, and arguments.
+
+In case you already have some MCP server configured
+
+by using mcp.json
+
+or any of the approaches that we discussed previously,
+
+you can directly refer the MCP server name
+
+by using the syntax.
+
+Next, we have hooks-related example as well.
+
+If I keep scrolling down,
+
+so there are some examples here.
+
+Sub-agent name is db-reader,
+
+and it is going to use bash tools.
+
+Now coming to the hooks,
+
+under this field, they have configured a hook
+
+with the event type as pretool-use,
+
+matcher as bash,
+
+and this is the actual hook.
+
+The hook type is command,
+
+and this is the command it is going to execute.
+
+So behind the scenes,
+
+it is going to execute the shell script
+
+whenever Cloud Code is trying to invoke a tool of type bash.
+
+So this is the shell script.
+
+Inside the shell script, they are checking
+
+if the sub-agent is trying to execute
+
+any of the SQL scripts other than select queries,
+
+then the action will be continue.
+
+If you keep scrolling down,
+
+we have some important information.
+
+For example, here they have given
+
+on how sub-agents are going to be invoked.
+
+Cloud automatically delegates tasks
+
+based upon the task description in our request.
+
+We already discussed about this,
+
+but in case if you want to specifically invoke a sub-agent
+
+from your prompt,
+
+you just have to use these @symbol
+
+along with the agent name.
+
+Whereas for the natural language,
+
+there is no special syntax,
+
+name the sub-agent,
+
+and Cloud typically delegates the work.
+
+For example, here they have used natural language
+
+like use the test-runner sub-agent to fix failing test.
+
+In case if you want to manually mention the sub-agent,
+
+then you can use this syntax.
+
+We already saw an example of this in the previous lecture.
+
+Next, we have information on how we can run sub-agents
+
+in foreground or background.
+
+The sub-agents that are running in the foreground,
+
+they block the main conversation until complete.
+
+Permission prompts and clarifying questions
+
+are passed through to you.
+
+Whereas sub-agents that are running in the background,
+
+they run concurrently while you continue working
+
+before launching Cloud Code prompts
+
+for any tool permissions the sub-agent will need,
+
+ensuring it has all necessary approvals upfront.
+
+Once running, the sub-agent inherits these permissions
+
+and auto-denies anything not pre-approved.
+
+If a background sub-agent needs to ask clarifying question,
+
+that tool call fails, but the sub-agent continues.
+
+Cloud decides whether to run sub-agents in the foreground
+
+or background based upon the task.
+
+We can also ask Cloud to run these in the background,
+
+or we can use control B to background a running task.
+
+In case if you want to disable
+
+all background task functionality,
+
+we just have to use this environment variable
+
+inside the settings.json file.
+
+To this, we need to set value one,
+
+which will force Cloud Code to always use a sub-agents
+
+in the foreground.
+
+Next, we have important documentation
+
+around the common patterns.
+
+So these are the patterns
+
+that you need to consider sub-agents.
+
+The first pattern is isolate high-volume operations.
+
+In case if your task requires
+
+producing large amounts of output,
+
+like running tests, fetching documentation,
+
+or processing log files,
+
+they're going to consume significant context.
+
+By delegating these to a sub-agent,
+
+the verbose output stays in the sub-agent's context,
+
+while only the relevant summary
+
+returns to your main conversation.
+
+The next pattern is run parallel research.
+
+For independent investigations,
+
+we can span multiple sub-agents to work simultaneously.
+
+So here they have given an example,
+
+research the authentication database
+
+and the APM modules in parallel using separate sub-agents.
+
+So each sub-agent explore its area independently,
+
+then Cloud synthesizes the findings.
+
+This works best when the research paths
+
+don't depend on each other.
+
+The next pattern is around the chain sub-agents.
+
+For multi-step workflows,
+
+we can ask Cloud to use sub-agents in a sequence.
+
+Each sub-agent completes its task
+
+and returns results to Cloud,
+
+which then pass relevant context to the next sub-agent.
+
+So here there is an example,
+
+use the code reviewer sub-agent to find performance issues,
+
+then use the optimizer sub-agent to fix them.
+
+So here, two sub-agents,
+
+they are going to work on my task,
+
+but they have to run in a sequence, but not parallelly.
+
+When you have time,
+
+please explore this entire documentation.
+
+It has very good information about sub-agents.
+
+Towards the end, we have some examples as well.
+
+For example, there'll be a code reviewer sub-agent,
+
+which is going to review our code.
+
+Next, we have debugger sub-agent,
+
+and at last we have database query validator sub-agent as well.
+
+So all of them, they are pretty simple sub-agents.
+
+My humble request is,
+
+try creating sub-agents specific to your scenario.
+
+You can try all the demos that we discussed.
+
+Along with that, please try the sub-agents
+
+provided in the official documentation as well.
+
+
+
+56. Parallel Minds, One Goal - Claude Code Agent Teams Explained & Demoed
+Just below these create custom sub-agents, we have a link with the name run-agent-teams.
+
+Let me click on the same.
+
+This page explains on how we can orchestrate teams of Claude Code sessions.
+
+Agent teams let you coordinate multiple Claude Code instances working together.
+
+One session act as a team lead, coordinating work, assigning tasks, and synthesizing results.
+
+Sub-agents work independently, each in its own context window and communicate directly
+
+with each other.
+
+I know this is very confusing.
+
+Let me show you a diagram which explain you the difference between sub-agents and agent teams.
+
+Let me click on this image.
+
+At the left side, we have a diagram explaining on how sub-agents works.
+
+And on the right hand side, we have agents teams.
+
+First, let's try to understand how these sub-agents works.
+
+Inside a Claude Code session, which is going to act as a main agent, based upon the prompt
+
+that we give, it can spawn multiple sub-agents and all these sub-agents, they can work parallelly
+
+or sequentially based upon the instructions or the tasks that we give.
+
+We know the beauty of the sub-agents.
+
+They're going to work on the task in their own context window.
+
+And whatever results or the summary that they have, they will report back to the main agent.
+
+So here the main agent is nothing but the Claude Code original session where we have
+
+provided our initial prompt.
+
+But coming to the agent teams, they are going to work very similar to sub-agents and each
+
+of these teammates is sub-agent itself.
+
+But the difference between sub-agents and agent teams is inside agent teams, all these
+
+teammates, they can communicate with each other.
+
+At the starting, we are going to have main agent, which is nothing but our Claude Code session.
+
+It is going to act as a team lead and this team lead, it will spawn required teammates,
+
+which are nothing but sub-agents and it is going to assign tasks.
+
+So whatever tasks that are assigned, it will be distributed among multiple teammates based
+
+upon their expertise.
+
+When this shared task list is being executed by these teammates, they can also communicate
+
+with each other.
+
+Apart from communicating with each other, these teammates, they can also claim additional
+
+tasks when they are free.
+
+If I go back to the documentation here, they clearly highlighted sub-agents only report
+
+results back to the main agent and never talk to each other.
+
+Whereas in agent teams, teammates share a task list.
+
+From this task list, they are going to claim work and communicate directly with each other.
+
+In a scenario where a coordination is required between multiple teammates are in between
+
+multiple sub-agents, then using agent teams is recommended.
+
+So here they have given some explanation around the differences between them.
+
+In terms of context, both sub-agents and agent teams, they are going to have their own context window.
+
+Coming to the communication, the sub-agents are going to report results back to the main
+
+agent only, whereas teammates message each other directly.
+
+Next around the coordination, the main agent manages all work, whereas inside the agent
+
+teams, the shared task list will be distributed among themselves with the self-coordination.
+
+All the teammates are going to communicate with each other saying that, hey buddy, I'm
+
+going to take this task because I have expertise in this domain.
+
+So this kind of communication will happen between the teammates of the agent teams.
+
+So sub-agents, they are best to suit for focused tasks where only the results matter,
+
+but not the coordination, whereas agent teams, they are suitable for complex work requiring
+
+discussion and collaboration.
+
+Coming to the token cost, for the sub-agent, it will be lower because the results will
+
+be summarized back to the main context and the main agent, it will simply summarize the
+
+output from all the sub-agents.
+
+Whereas inside the agent teams, the token cost will be higher because each team is a
+
+separate Claude instance and they are going to communicate with each other.
+
+There'll be a lot of coordination effort as well between these teammates.
+
+That's why I always try to prefer sub-agents.
+
+If your task can be achieved without any coordination between the sub-agents, because your task
+
+can be completed with a minimum number of tokens.
+
+But if you have a scenario where you need the coordination between the multiple sub-agents
+
+or multiple teammates, then feel free to go with the agent teams.
+
+But the caveat here is the token consumption will be higher because it adds some extra
+
+layers of coordination and communication between the teammates.
+
+When I'm recording this video, this feature is in experimental status and disabled by
+
+default to enable this.
+
+I need to add this environment variable under the settings.json.
+
+If I scroll down, they have given a sample configuration as well.
+
+I need to copy this.
+
+Inside my project, I need to open settings.json and here, just after this enabled plugins
+
+and above the hooks, I'm going to mention the new configuration followed by comma.
+
+In case while you are watching this video, this feature is fully released, then you don't
+
+need to mention this environment variable.
+
+Please follow the instructions mentioned inside the official documentation.
+
+So after adding these configuration, I need to restart my Claude session because we added
+
+a new environment variable inside the Claude settings.json.
+
+Let me start a new session.
+
+Now what I'll do is, I will give a prompt to the Claude Code to start a agent team.
+
+Let me send this prompt.
+
+So this is the prompt that I have given, create an agent team to review the job portal codebase for bugs.
+
+It has to spawn three teammates, a security reviewer focused on auth, credentials and
+
+local storage security in these two files.
+
+Next I have a bug investigator tracing the employee job application flow, and I'm also
+
+requesting to spawn a teammate focusing on coding standards.
+
+For all these tasks, we already have some existing sub-agents.
+
+I'm trying to use all of them except the performance sub-agent, remaining all three will be leveraged
+
+by the Claude Code.
+
+Have each team report their findings to each other, prepare a report, don't make any changes.
+
+This is my complete prompt.
+
+I will attach this prompt to this video.
+
+In case if you require this, please use the same.
+
+The Claude Code, it launched all the three agents running in parallel.
+
+So all of them, they are running in the background.
+
+They will communicate with each other about their findings.
+
+And if required, they will distribute any new tasks among themselves based upon the
+
+bandwidth that they have.
+
+So now if I try to run the same agents command this time, you will see these three sub-agents
+
+are working behind the scenes.
+
+But this time the only difference is they are working as a team.
+
+They are communicating with each other.
+
+So one of the agent completed a task.
+
+Let me go back to the main window.
+
+Bug investigator is done, 10 findings waiting for the security reviewer and standard reviewer
+
+to finish before compiling the full report.
+
+The remaining two agents as well, they completed their tasks.
+
+Now my main agent, which is acting as a team lead, it is going to summarize all the output
+
+from all the teammates or the sub-agents.
+
+This is the output that I got from the main agent or from the team lead.
+
+I hope you are clear on how to leverage these agent teams.
+
+The only difference between agent teams and sub-agents is, inside the agent teams, the
+
+teammates, they can communicate with each other and share the task list among themselves.
+
+And here the main agent, it is going to act as a team lead to which all these teammates
+
+they are going to report about their result or status.
+
+
+
+
