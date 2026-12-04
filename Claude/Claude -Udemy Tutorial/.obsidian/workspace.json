@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Section 007/Claude Code Sub-Agents and Agent Teams Tutorial.md",
+                "file": "Section 008/Claude Code Sandboxing with Docker Sandboxes Tutorial.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Claude Code Sub-Agents and Agent Teams Tutorial"
+              "title": "Claude Code Sandboxing with Docker Sandboxes Tutorial"
             }
           }
         ]
@@ -188,12 +188,13 @@
       "bases:Create new base": false
     }
   },
-  "active": "c5b7262554f12ec0",
+  "active": "ff458c71a933a1e2",
   "lastOpenFiles": [
+    "Section 007/Claude Code Sub-Agents and Agent Teams Tutorial.md",
+    "Pasted image 20261204220241.png",
     "Section 008/Transcript.txt",
     "Section 008",
     "Section 006/Claude Code MCP and Loop Tutorial.md",
-    "Section 007/Claude Code Sub-Agents and Agent Teams Tutorial.md",
     "Section 007/Unconfirmed 399350.crdownload",
     "Section 007/Transcript.txt",
     "Section 007",
@@ -205,7 +206,6 @@
     "Section 004/Claude Code - Rules, Memory, Skills and Commands.md",
     "Section 005/Unconfirmed 271621.crdownload",
     "Section 005/transcript.txt",
-    "Section 005",
     "Pasted image 20261127200215.png",
     "Pasted image 20261127193323.png",
     "Pasted image 20261127191227.png",
@@ -219,7 +219,6 @@
     "Pasted image 20261127131838.png",
     "Section 01/mastering_claude_code_setup_modes_permissions_customization.md",
     "Section 01/Section 001 Claude Code Setup Modes.md",
-    "Pasted image 20261127115235.png",
     "Section 01/01 Claude Code -- Section 1 Tutorial## Setup, Modes, Permissions & Customization.md",
     "Welcome.md"
   ]

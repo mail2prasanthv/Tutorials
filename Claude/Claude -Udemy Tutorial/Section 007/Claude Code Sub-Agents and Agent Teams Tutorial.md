@@ -481,6 +481,7 @@ Don't make any changes.
 > [!tip] Rule of thumb
 > **Prefer sub-agents** if the task can be done without coordination between agents; it costs fewer tokens. Choose **agent teams** only when agents genuinely need to coordinate with one another, accepting the higher token consumption.
 
+![[Pasted image 20261204220241.png]]
 ---
 
 ## Cheat Sheet
