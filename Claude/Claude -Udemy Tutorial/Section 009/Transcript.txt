@@ -1,0 +1,512 @@
+61. Teaching Claude Code How to Talk to You - Mastering Output Styles - Theory
+Inside this lecture, let's try to understand the output styles that are supported by Claude Code.
+
+Using these output styles, we should be able to control on how the output is being generated
+
+by the Claude Code.
+
+You may think why output style matters when we are interacting with the Claude Code.
+
+Let me ask you something.
+
+Have you ever worked with the two different senior developers, one who explains everything
+
+step by step and the other who just says done and move on.
+
+Both are brilliant.
+
+Both write great code.
+
+But the way they communicate is completely different.
+
+And depending on where you are in your career journey, you probably prefer one over the other.
+
+Now here is the thing.
+
+Claude Code is brilliant too.
+
+But out of the box, it talks to everyone the same way.
+
+Whether you are a beginner trying to understand a language or a senior architect who just
+
+wants the code with zero fluff.
+
+And that's a problem.
+
+But regardless of who is the end user, the Claude Code will try to generate the same kind
+
+of response, same tone, same level of detail.
+
+And that's a problem because communication is not one size fits all.
+
+Think about this way.
+
+You walk into a restaurant and you ordered a coffee.
+
+At one place, the baristas just hands you the cup, quite efficient and done.
+
+And another place, they tell you this is a single origin Ethiopian blend, light roast
+
+with the notes of blueberry and chocolate.
+
+This time also same coffee, but completely different experience.
+
+And depending on your mood, you might prefer either one.
+
+Output style in Claude Code is exactly that choice.
+
+It lets you tell Claude Code how to talk to you.
+
+Want a detailed explanation with analogies?
+
+You can have that.
+
+Want short nonsense senior developer energy?
+
+You can have that too.
+
+Want Claude Code to respond like a teaching assistant who explains the why behind every decision? Absolutely.
+
+You can have that as well.
+
+And the best part?
+
+Changing the output style does not change Claude's intelligence or capability.
+
+It's the same powerful brain behind the scenes.
+
+You're just tuning how it express itself.
+
+By default, when I'm recording this lecture, Claude Code supports these four different output styles.
+
+You can select any of these output styles based upon your requirements.
+
+The steps to select the output style is first, you need to run the config command, which
+
+is going to display the settings window under the config tab.
+
+You need to look for a setting with the name output style.
+
+Under this setting, it is going to show you what is the current selected output style.
+
+If you select the setting and press enter, this kind of window is going to appear where
+
+you can select one of the output styles provided by the Claude Code.
+
+So let's try to understand what are these different output styles and when to use them.
+
+By default, the default output style is going to be used by the Claude Code.
+
+As part of these output style, the Claude Code, it is always going to provide you concise,
+
+efficient and minimal explanations inside the output that it generates.
+
+This is best for experienced developers who want the speed.
+
+Most of the times, this default output style should be more than enough, but there are
+
+other output styles as well, which will be useful in some specific scenarios.
+
+For example, this proactive output style, when you activate this behind the scenes,
+
+the Claude Code, it is going to make reasonable assumptions and prefers actions over planning.
+
+Many times when you give a task to the Claude Code, it will keep on asking you questions
+
+like whether I should go with the approach one or approach two, whether I should generate
+
+test code as well, whether I should execute the test cases.
+
+So these kinds of questions will not be asked if you select the proactive output style.
+
+As part of this style, the Claude Code will be proactive and it will make some reasonable
+
+assumptions based upon the experience that it has while working with you.
+
+This style is best when you want Claude Code to just do the work instead of stopping and
+
+asking your opinion each and every time.
+
+Next, we have explanatory output style.
+
+When you activate this style, Claude Code, it is going to add insight to blocks, explaining
+
+why it made certain choices, why it developed certain code.
+
+This is best in the scenarios if you are new to your project, and if you are still learning
+
+their code base, and if you're still learning the project patterns and such scenarios, using
+
+these style is recommended because at every point of time, Claude Code is going to provide
+
+its insight saying that I have taken this decision or I have considered this choice
+
+for so and so reason, which will improve your knowledge as well.
+
+Next, we have learning output style.
+
+This is going to work very similar to explanatory on top of the insight blocks that it generates.
+
+The Claude Code, it is also give some assignments to you by having to-do markers in the code
+
+that it generates.
+
+So basically it is going to do all the heavy lifting, but any small task it is going to
+
+assign to you and the same details will be shared in the response as well.
+
+As a developer, it will be your responsibility to complete those to-do tasks in case we are
+
+not comfortable completing them.
+
+You can always ask Claude Code to complete those to-dos on your behalf as well.
+
+This learning output style will be more useful for the junior developers who are learning
+
+new languages or who would like to develop the code by using pair programming concept.
+
+You're going to work with Claude Code, which is going to act as your pair programmer, though
+
+it is going to do heavy lifting, but few of the tasks it is going to assign to you.
+
+If you're trying to learn some framework or language, or if you are new to some project,
+
+I would always recommend you choosing either these explanatory or learning so that you
+
+your onboarding experience into that project will be smooth as Claude Code is continuously
+
+educating you about the code base.
+
+Otherwise, if you are a senior developer or an expert, you can always go with either default
+
+or proactive styles.
+
+In case if these default provided output styles is not sufficient to you, you can always develop
+
+your own custom output style as well.
+
+A custom output style lets you control how Claude responds.
+
+You can define instructions in a small markdown file.
+
+These instructions are automatically added to Claude system prompt.
+
+This helps keep responses consistent across sessions.
+
+Let's try to understand how to create a custom output style.
+
+As I said before, you need to create a markdown file inside these markdown file.
+
+First, you need to write a front matter.
+
+So anything that is mentioned in between these three hyphens, we call it as front matter
+
+throughout this course.
+
+We're going to explore a lot, many advanced concepts, every concepts that we're going to discuss.
+
+They require a markdown file with the same syntax first, there'll be a front matter followed
+
+by there'll be a body inside the markdown file.
+
+So under the front matter, we need to provide the name for the custom output style that
+
+we're trying to create here.
+
+The name I have given as custom, but this name can be anything.
+
+And after the name, you should also provide description under this description.
+
+You're going to give a brief description about your style.
+
+So whatever you define inside the front matter that is in between these symbols, this is
+
+like a label on a jar.
+
+It tells the Claude Code what's inside without opening or reading the body of the entire
+
+content of the markdown file.
+
+After the front matter, we need to define body under this body.
+
+We can write actual rules and behaviors.
+
+We want to Claude to follow.
+
+This is where you write your custom instructions in a markdown format.
+
+We're going to see a demo of this as well in a few seconds, but here you may have a question. Okay.
+
+Once I created a markdown file, where do I save it?
+
+You can save your markdown files under a folder called output-styles.
+
+So this folder, you can maintain at the user level as well.
+
+When I say user level, it can be maintained under your user home directory, or you can
+
+also maintain the same output styles directory under the project level as well.
+
+Under your project root folder, you need to create .claude.
+
+And under this, you need to create a folder with the name output-styles.
+
+If you are mentioning these at the user level, then whatever output style that you create,
+
+it is going to be applied for all your projects.
+
+It's like a global setting on your phone.
+
+It works everywhere.
+
+Whereas with the project level output style, it is going to be applicable only for a given
+
+specific project.
+
+It is like a rule that only applies inside one classroom.
+
+These are the practical use cases on when you may need to create a custom output style.
+
+If you want a reviewer who gives short direct code review commands with no extra explanation,
+
+then you can create your own custom output style.
+
+The same applies for in the scenarios where you want beginner friendly helper, strict linter.
+
+So based upon your use cases, feel free to create one of these custom output style.
+
+I'm going to show you one of the interesting custom output style as well as part of the demo.
+
+Let's continue this discussion in the next lecture.
+
+62. Teaching Claude Code How to Talk to You - Mastering Output Styles - Demo
+
+Inside my Claude Code session, I'm going to run a slash command config, which will open these settings.
+
+Under config, we're going to have this search box here.
+
+Let's search for output style.
+
+As you can see, the default style is selected.
+
+If I press enter, it's going to show me all the options that I have around the output style.
+
+Let's try to see that demo of accelerometry and learning.
+
+For the proactive, you need to take some complex tasks.
+
+And if that task involves some decision making, then Claude Code will assume some choices and
+
+will finish the work proactively.
+
+Since LLM is purely non-deterministic in nature, I cannot really show you the demo of proactive,
+
+but I hope you understand how proactive output style works.
+
+For our demos, let me select this explanatory output style.
+
+As soon as I select that style, a settings.local.json file is created.
+
+Under this, a setting is created with the key output style and the value as explanatory.
+
+In case if I want other team members also to use this output style, then I need to move
+
+the same setting into the settings.json and push into the GitHub repo.
+
+It's up to me where I want to maintain this output style, whether I want to maintain at
+
+the user level or project level or at local scope.
+
+For our demos, I'll go with the local scope.
+
+After selecting these output style, this time what I'll do is I'll give a prompt saying
+
+that help me creating a Java file that prints hello world as the output.
+
+So here I'm taking some simple Java example, but feel free to change this to whatever language
+
+that you are comfortable.
+
+As soon as I press enter, this time you will see some insights will be added by my Claude Code.
+
+Let me approve this bash command.
+
+After a few seconds, the Java file is created and it is compiled as well.
+
+That's why we're able to see .class file as well.
+
+But this time, if you observe the output, we have some details on how the file works.
+
+So it is trying to explain me what is the purpose of this code that it has written public class HelloWorld.
+
+What is the purpose of these method?
+
+So this method is going to act as a fixed entry point signature.
+
+Next we have explanation about this statement.
+
+As you can see, it is trying to educate me by providing more insights.
+
+Let's see the demo of learning as well.
+
+For that, what I have to do, I have to run the config command followed by, I need to
+
+search for output styles here.
+
+I'm going to select learning as soon as I set the output style to learning inside the
+
+settings.local.json, the output style is updated to learning.
+
+Let me remove these two files that got created just now so that I can send the same prompt again.
+
+So I will send the same prompt, help me creating a Java file that prints a hello world as the
+
+output and build a util method inside it.
+
+I'm trying to give some complex prompts so that it will give some assignments to me as well.
+
+If I press enter behind the scenes, the work will start.
+
+After a few seconds, the class is generated, but this time it gives some assignment to me as well.
+
+First, it is trying to explain to me what is a util method followed by it gave some assignment.
+
+If I go to this HelloWorld.java here, you will be able to see there is a TODO statement.
+
+It gave an assignment to me.
+
+That's why it mentioned human.
+
+So implement this utility method.
+
+It should return the string hello and whatever name that it receives.
+
+This confirms as part of the learning output style, we are always going to get some small
+
+assignments and this will be super useful for the junior developers who are trying to
+
+learn a specific language or specific framework.
+
+Now let's try to build our own custom output style for that.
+
+As I said before, under these .claude folder, we need to create another sub folder with
+
+the name output-styles.
+
+Inside this, we can create any number of markdown files with the style name.
+
+I'll try to create a new file under this folder with the name ruthless-reviewer.md.
+
+The content of this file, I'm going to upload to this lecture.
+
+So you don't have to type this entire content, feel free to download and reuse the same.
+
+Inside markdown file, first we should have front matter.
+
+So whatever you define between these two symbols, we call that as front matter.
+
+Here we need to provide two different fields.
+
+The first one is name.
+
+It has to be the same key followed by description.
+
+For the name, I can give any name.
+
+This will become my custom output style name.
+
+The name is ruthless-reviewer, and this is the description, brutally honest senior
+
+engineer code review, no sugarcoating, direct language, CVRT related issues, fixed differences.
+
+So these details will give high level summary about my custom output style to the Claude Code.
+
+But in order to give more details on how this custom style should work, we need to give
+
+other entire details just below the front matter.
+
+Here again, I'm trying to paste few lines of text.
+
+This content says, you are a ruthless, no-nonsense principal software engineer with 20 plus years
+
+of experience reviewing mission-critical code at FAANG scale companies.
+
+These are the core rules, be direct, never say great job, structure every answer using
+
+this exact format.
+
+Every review should have CVRT, location, issue, explanation, suggested fix.
+
+If multiple issues found, list them numbered or bulleted under categories based upon security
+
+performance, correctness, style, or maintainability.
+
+Always check for security holes, race conditions, and other resource leaks, bad error handling,
+
+tight coupling, magic numbers, or strings.
+
+Prefer simplicity.
+
+If the code is actually excellent, say no major issues, minor nits only.
+
+Keep tool usage like fileops, bash, git intact, but report results ruthlessly.
+
+You never apologize for being direct.
+
+The goal is zero-defect, production-ready code.
+
+So this kind of output style is going to be very useful.
+
+If someone wants to give review comments without any sugarcoating.
+
+The same we are going to leverage and see the demo as well.
+
+Once we save this file, this time, this output style will be detected after restarting my Claude session.
+
+So what I'll do is, first I have to exit from my existing session, followed by I'm going
+
+to start a new session.
+
+But before that, here I have some invalid text.
+
+Let me delete this.
+
+Now I will start Claude session.
+
+If I execute the config command this time, under the output style, you will be able to
+
+see a new custom output style introduced.
+
+So this is the style name, and this is the summary of the style.
+
+So this summary is coming from the front matter description field that we have provided.
+
+Let me select this, followed by I'm going to ask to review the code of this project.
+
+But before that, let me delete this HelloWorld.java so that it won't get confused about the Java content.
+
+Review the code present in this project.
+
+If I press enter, the review will start and the output will be ruthless without sugarcoating.
+
+After a couple of minutes, I got the output and each of the review comment, as you can
+
+see it followed the template that we have given.
+
+So first CVRT is mentioned, location and issue, followed by explanation and suggested fix.
+
+If you read any of these review comments, everything is going to be ruthless.
+
+There won't be any sugarcoating.
+
+And how that we achieved?
+
+By using our own custom output style.
+
+Very few Claude Code users knows about these output styles.
+
+I'm very happy that you gained this knowledge.
+
+Please make sure you are leveraging these output styles in your real-time projects.
+
+
